@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A Long-Horizon AI Experiment in Mathematical Discovery</title>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@500;600;700&amp;family=Source+Sans+3:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --blue: #003d7c;
+      --orange: #ef7c00;
+      --paper: #f7f9fb;
+      --white: #fff;
+      --ink: #102c49;
+      --muted: #53718c;
+      --stage-bg: #dfe5eb;
+      --display: "IBM Plex Sans", Arial, sans-serif;
+      --body: "Source Sans 3", Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { width: 100%; height: 100%; overflow: hidden; background: var(--stage-bg); }
+    .deck-viewport { position: fixed; inset: 0; overflow: hidden; background: var(--stage-bg); }
+    .deck-stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: hidden; transform-origin: 0 0; }
+    .slide { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: hidden; visibility: hidden; opacity: 0; pointer-events: none; background: var(--paper); font-family: var(--body); }
+    .slide.active, .slide.visible { visibility: visible; opacity: 1; pointer-events: auto; z-index: 1; }
+    .paper { background: var(--paper); color: var(--ink); }
+    .blue { background: var(--blue); color: var(--white); }
+
+    .topline { position: absolute; left: 94px; right: 94px; top: 58px; height: 4px; background: var(--blue); }
+    .blue .topline { background: rgba(255,255,255,.78); }
+    .eyebrow { position: absolute; left: 94px; top: 82px; font: 800 19px/1 var(--display); letter-spacing: 3.6px; text-transform: uppercase; color: var(--blue); }
+    .blue .eyebrow { color: var(--white); }
+    .index { position: absolute; right: 94px; top: 80px; font: 800 19px/1 var(--display); letter-spacing: 3px; color: var(--orange); }
+    .page { position: absolute; right: 94px; bottom: 62px; font: 800 17px/1 var(--display); color: var(--blue); }
+    .blue .page, .page.on-dark { color: rgba(255,255,255,.78); }
+    .reveal { opacity: 0; transform: translateY(20px); transition: opacity .35s ease, transform .35s ease; }
+    .visible .reveal { opacity: 1; transform: none; }
+
+    /* Slide 2: a number and a process, not a row of UI cards. */
+    .s2-title { position: absolute; left: 94px; top: 142px; width: 1580px; font: 700 68px/1.02 var(--display); letter-spacing: -1.4px; word-spacing: .09em; color: var(--blue); }
+    .s2-title span { color: var(--orange); }
+    .s2-number { position: absolute; left: 94px; top: 336px; font: 900 176px/.78 var(--display); letter-spacing: -12px; color: var(--blue); }
+    .s2-number-label { position: absolute; left: 102px; top: 497px; width: 430px; font: 900 30px/1.03 var(--display); text-transform: uppercase; color: var(--ink); }
+    .s2-accent { position: absolute; left: 94px; top: 612px; width: 444px; height: 12px; background: var(--orange); }
+    .s2-cells { position: absolute; left: 94px; top: 662px; width: 445px; height: 165px; display: grid; grid-template-columns: repeat(15, 1fr); grid-template-rows: repeat(6, 1fr); gap: 7px; }
+    .s2-cells span { background: #c8dbea; }
+    .s2-cells span:nth-child(-n+73) { background: var(--blue); }
+    .s2-cells span:nth-child(17), .s2-cells span:nth-child(38), .s2-cells span:nth-child(67) { background: var(--orange); }
+    .s2-process { position: absolute; left: 676px; right: 94px; top: 382px; display: grid; grid-template-columns: 1fr 88px 1fr 88px 1fr; align-items: center; }
+    .s2-step { font: 900 41px/.98 var(--display); letter-spacing: -1.6px; text-transform: uppercase; color: var(--blue); }
+    .s2-step.notation { text-transform: none; }
+    .s2-step.center { color: var(--orange); }
+    .s2-arrow { color: var(--orange); font: 900 52px/1 var(--display); text-align: center; }
+    .s2-rule { position: absolute; left: 676px; right: 94px; top: 588px; height: 5px; background: var(--blue); }
+    .s2-targets { position: absolute; left: 676px; top: 642px; display: flex; align-items: baseline; gap: 24px; color: var(--blue); }
+    .s2-targets strong { font: 900 91px/.85 var(--display); letter-spacing: -5px; }
+    .s2-targets span { width: 520px; font: 800 28px/1.16 var(--body); }
+    .s2-defs { position: absolute; left: 676px; top: 638px; width: 1030px; display: grid; gap: 13px; color: var(--blue); }
+    .s2-defs p { display: grid; grid-template-columns: 104px 1fr; align-items: baseline; }
+    .s2-defs strong { font: 900 35px/1 var(--display); color: var(--orange); }
+    .s2-defs span { font: 800 28px/1.15 var(--body); }
+    .s2-quote { position: absolute; left: 676px; top: 785px; width: 1130px; display: grid; gap: 10px; font: 800 24px/1.18 var(--body); color: var(--muted); }
+    .s2-quote strong { color: var(--orange); }
+
+    /* Slide 7: documented control path, abstracted away from machine details. */
+    .s7-title { position: absolute; left: 94px; top: 145px; width: 1610px; font: 700 69px/1.02 var(--display); letter-spacing: -1.5px; word-spacing: .09em; }
+    .s7-title span { color: var(--orange); }
+    .s7-bridge { position: absolute; left: 98px; top: 310px; display: flex; align-items: center; gap: 18px; font: 800 22px/1.1 var(--display); letter-spacing: 1.8px; text-transform: uppercase; color: rgba(255,255,255,.78); }
+    .s7-bridge::before { content: ""; width: 44px; height: 9px; background: var(--orange); }
+    .s7-path { position: absolute; left: 94px; right: 94px; top: 442px; display: grid; grid-template-columns: 1fr 94px 1fr 94px 1fr; align-items: start; }
+    .s7-stage { position: relative; min-height: 285px; padding-top: 25px; border-top: 5px solid rgba(255,255,255,.68); }
+    .s7-stage .num { display: block; margin-bottom: 24px; font: 900 21px/1 var(--display); letter-spacing: 2.5px; color: var(--orange); }
+    .s7-stage h3 { font: 900 48px/.96 var(--display); letter-spacing: -2px; text-transform: uppercase; color: var(--white); }
+    .s7-stage p { margin-top: 29px; max-width: 410px; font: 700 27px/1.23 var(--body); color: rgba(255,255,255,.74); }
+    .s7-arrow { padding-top: 82px; text-align: center; color: var(--orange); font: 900 58px/1 var(--display); }
+    .s7-takeaway { position: absolute; left: 94px; right: 94px; top: 842px; padding-top: 26px; border-top: 8px solid var(--orange); font: 900 38px/1.02 var(--display); letter-spacing: -1px; text-transform: uppercase; color: var(--white); }
+    .s7-takeaway span { color: var(--orange); }
+
+    /* Slide 14: thesis first; evidence acts as a footnote, not three cards. */
+    .s14-orange { position: absolute; right: 0; top: 0; width: 570px; height: 1080px; background: var(--orange); }
+    .s14-title { position: absolute; left: 94px; top: 147px; width: 1260px; font: 700 78px/1.01 var(--display); letter-spacing: -1.7px; word-spacing: .09em; color: var(--blue); }
+    .s14-reasons { position: absolute; left: 98px; top: 480px; width: 1010px; display: grid; gap: 27px; }
+    .s14-reason { display: grid; grid-template-columns: 78px 1fr; align-items: baseline; font: 800 27px/1.2 var(--body); color: var(--ink); }
+    .s14-reason strong { font: 900 26px/1 var(--display); letter-spacing: 2px; color: var(--orange); }
+    .s14-proof { position: absolute; left: 98px; bottom: 102px; width: 1030px; padding-top: 25px; border-top: 4px solid var(--blue); font: 800 21px/1.2 var(--body); color: var(--muted); }
+    .s14-proof strong { color: var(--blue); }
+    .s14-conclusion { position: absolute; right: 62px; top: 166px; width: 440px; font: 900 44px/1.04 var(--display); letter-spacing: -1.7px; text-transform: uppercase; color: var(--white); }
+    .s14-conclusion::before { content: ""; display: block; width: 118px; height: 12px; margin-bottom: 42px; background: var(--blue); }
+    .s14-unit { position: absolute; right: 62px; bottom: 112px; width: 440px; font: 800 22px/1.2 var(--body); color: rgba(255,255,255,.88); }
+    .s14-unit strong { display: block; margin-bottom: 12px; font: 900 21px/1 var(--display); letter-spacing: 2px; text-transform: uppercase; color: var(--blue); }
+
+    /* Shared editorial title system. */
+    .title { position: absolute; left: 94px; top: 145px; width: 1640px; font: 700 68px/1.02 var(--display); letter-spacing: -1.5px; word-spacing: .09em; color: var(--blue); }
+    .title.long { font-size: 62px; width: 1680px; }
+    .title.compact { font-size: 58px; width: 1690px; }
+    .blue .title { color: var(--white); }
+    .orange-text { color: var(--orange); }
+
+    /* Slide 1. */
+    .cover-blue { position: absolute; right: 0; top: 0; width: 205px; height: 1080px; background: var(--blue); }
+    .cover-blue::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 258px; background: var(--orange); }
+    .cover-rule { position: absolute; left: 94px; top: 78px; width: 184px; height: 11px; background: var(--orange); }
+    .cover-title { position: absolute; left: 94px; top: 176px; width: 1520px; font: 700 75px/1.035 var(--display); letter-spacing: -1.8px; word-spacing: .08em; color: var(--blue); }
+    .cover-title span { color: var(--orange); }
+    .cover-speakers { position: absolute; left: 98px; bottom: 118px; font: 700 28px/1 var(--body); color: var(--ink); }
+
+    /* Slide 3. */
+    .s3-expectation { position: absolute; left: 98px; top: 320px; right: 94px; display: flex; align-items: center; gap: 27px; font: 700 27px/1.15 var(--body); color: rgba(255,255,255,.86); }
+    .s3-expectation strong { flex: 0 0 auto; font: 700 20px/1 var(--display); letter-spacing: 2.5px; text-transform: uppercase; color: var(--orange); }
+    .s3-expectation .arr { color: var(--orange); font: 700 39px/1 var(--display); }
+    .s3-what { position: absolute; left: 98px; top: 438px; font: 700 20px/1 var(--display); letter-spacing: 2.5px; text-transform: uppercase; color: var(--orange); }
+    .s3-metrics { position: absolute; left: 94px; right: 94px; top: 500px; display: grid; grid-template-columns: 1fr 84px 1fr 84px 1.12fr; align-items: start; }
+    .s3-metric { min-height: 270px; padding-right: 28px; border-top: 6px solid rgba(255,255,255,.72); }
+    .s3-metric .when { display: block; margin-top: 27px; font: 700 18px/1 var(--display); letter-spacing: 2.2px; text-transform: uppercase; color: var(--orange); }
+    .s3-metric strong { display: block; margin-top: 27px; font: 700 73px/.9 var(--display); letter-spacing: -3px; color: var(--white); }
+    .s3-metric p { margin-top: 22px; max-width: 485px; font: 600 25px/1.2 var(--body); color: rgba(255,255,255,.76); }
+    .s3-arrow { padding-top: 90px; color: var(--orange); text-align: center; font: 700 53px/1 var(--display); }
+    .s3-caveat { position: absolute; left: 94px; right: 185px; bottom: 103px; font: 600 21px/1.25 var(--body); color: rgba(255,255,255,.78); }
+
+    /* Slide 4. */
+    .s4-images { position: absolute; left: 94px; right: 94px; top: 295px; bottom: 105px; display: grid; grid-template-columns: 1.46fr 1fr; gap: 40px; align-items: center; }
+    .s4-images figure { margin: 0; filter: drop-shadow(0 18px 24px rgba(16,44,73,.12)); }
+    .s4-images img { display: block; width: 100%; height: auto; }
+
+    /* Slide 5. */
+    .s5-columns { position: absolute; left: 94px; right: 94px; top: 337px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; }
+    .s5-col { min-height: 390px; padding: 0 48px 0 0; }
+    .s5-col + .s5-col { border-left: 3px solid #b6cadb; padding-left: 49px; }
+    .s5-col h3 { min-height: 104px; font: 700 49px/.96 var(--display); letter-spacing: -1.5px; color: var(--blue); }
+    .s5-col h3.long-name { font-size: 41px; line-height: 1.02; }
+    .s5-col h3 .model-name { display: block; margin-top: 10px; font-size: 23px; line-height: 1; letter-spacing: -.2px; white-space: nowrap; }
+    .s5-col:last-child h3 { color: var(--orange); }
+    .s5-col .mode { margin-top: 16px; font: 700 18px/1 var(--display); letter-spacing: 2px; text-transform: uppercase; color: var(--orange); }
+    .s5-col .flow { margin-top: 48px; font: 700 28px/1.28 var(--body); color: var(--ink); }
+    .s5-survival { position: absolute; left: 94px; right: 94px; top: 785px; padding-top: 23px; border-top: 5px solid var(--blue); display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px; }
+    .s5-survival p { font: 600 22px/1.2 var(--body); color: var(--muted); }
+    .s5-survival strong { display: block; margin-bottom: 8px; font: 700 17px/1 var(--display); letter-spacing: 2px; text-transform: uppercase; color: var(--orange); }
+    .s5-note { position: absolute; left: 94px; bottom: 76px; font: 600 21px/1.2 var(--body); color: var(--muted); }
+
+    /* Slide 6. */
+    .s6-definition { position: absolute; left: 98px; top: 304px; font: 600 25px/1.2 var(--body); color: rgba(255,255,255,.82); }
+    .s6-definition strong { color: var(--orange); }
+    .s6-track { position: absolute; left: 94px; right: 94px; top: 462px; display: grid; grid-template-columns: 1fr 63px 1fr 63px 1.3fr 63px 1fr 63px 1.05fr; align-items: start; }
+    .s6-stage { min-height: 226px; position: relative; padding-top: 31px; border-top: 6px solid rgba(255,255,255,.66); }
+    .s6-stage::before { content: ""; position: absolute; left: 0; top: -13px; width: 20px; height: 20px; border-radius: 50%; background: var(--orange); }
+    .s6-stage h3 { font: 700 30px/1.02 var(--display); letter-spacing: -.6px; text-transform: uppercase; color: var(--white); }
+    .s6-stage.problem h3 { color: var(--orange); }
+    .s6-stage p { margin-top: 22px; max-width: 360px; font: 600 20px/1.2 var(--body); color: rgba(255,255,255,.72); }
+    .s6-arrow { padding-top: 61px; text-align: center; color: var(--orange); font: 700 46px/1 var(--display); }
+    .s6-conclusion { position: absolute; left: 94px; right: 94px; top: 774px; padding-top: 27px; border-top: 9px solid var(--orange); font: 700 36px/1.08 var(--display); color: var(--white); }
+    .s6-bridge { position: absolute; left: 94px; top: 916px; font: 700 23px/1.15 var(--body); color: rgba(255,255,255,.86); }
+    .s6-bridge strong { color: var(--orange); text-transform: uppercase; letter-spacing: 1.2px; }
+
+    /* Slide 8. */
+    .s8-bluefield { position: absolute; left: 810px; right: 0; top: 0; bottom: 0; background: var(--blue); }
+    .s8-title { position: absolute; left: 94px; top: 148px; width: 650px; font: 700 63px/1.02 var(--display); letter-spacing: -1.5px; word-spacing: .08em; color: var(--blue); }
+    .s8-work { position: absolute; left: 98px; top: 520px; width: 570px; }
+    .s8-label { font: 700 19px/1 var(--display); letter-spacing: 2.3px; text-transform: uppercase; color: var(--orange); }
+    .s8-work ul { margin-top: 31px; list-style: none; }
+    .s8-work li { margin: 17px 0; font: 700 29px/1.12 var(--body); color: var(--ink); }
+    .s8-work li::before { content: "—"; margin-right: 16px; color: var(--orange); }
+    .s8-candidate { position: absolute; left: 700px; top: 527px; width: 220px; color: var(--orange); font: 700 18px/1.15 var(--display); letter-spacing: 1.2px; text-transform: uppercase; transform: rotate(-90deg); transform-origin: center; }
+    .s8-gate { position: absolute; left: 894px; top: 164px; width: 650px; color: var(--white); }
+    .s8-gate h3 { font: 700 48px/1 var(--display); letter-spacing: -1px; }
+    .s8-gate ol { margin: 46px 0 0 38px; }
+    .s8-gate li { margin: 18px 0; padding-left: 10px; font: 700 27px/1.15 var(--body); }
+    .s8-output { position: absolute; left: 894px; right: 94px; top: 698px; padding-top: 29px; border-top: 10px solid var(--orange); color: var(--white); }
+    .s8-output strong { display: block; font: 700 43px/1.02 var(--display); }
+    .s8-output p { margin-top: 16px; font: 600 24px/1.2 var(--body); color: rgba(255,255,255,.78); }
+    .s8-bottom { position: absolute; left: 94px; bottom: 75px; width: 650px; font: 700 22px/1.2 var(--body); color: var(--muted); }
+
+    /* Slide 9: experiment-library mechanism. */
+    .s9-flow { position: absolute; left: 94px; right: 94px; top: 354px; display: grid; grid-template-columns: .75fr 80px 1.25fr 80px .82fr; align-items: center; }
+    .s9-side h3 { font: 700 42px/1 var(--display); color: var(--white); }
+    .s9-side p { margin-top: 31px; max-width: 380px; font: 600 25px/1.24 var(--body); color: rgba(255,255,255,.72); }
+    .s9-arrow { text-align: center; color: var(--orange); font: 700 51px/1 var(--display); }
+    .s9-record { min-height: 430px; padding: 38px 42px; background: var(--orange); color: var(--white); }
+    .s9-record h3 { font: 700 42px/1 var(--display); }
+    .s9-fields { margin-top: 33px; display: grid; grid-template-columns: 1fr 1fr; gap: 0 34px; }
+    .s9-fields span { padding: 18px 0 13px; border-bottom: 3px solid rgba(255,255,255,.74); font: 700 24px/1 var(--body); }
+    .s9-provenance { margin-top: 31px; font: 600 21px/1.2 var(--body); color: rgba(255,255,255,.9); }
+    .s9-bottom { position: absolute; left: 94px; right: 94px; top: 865px; padding-top: 22px; border-top: 5px solid rgba(255,255,255,.62); font: 600 22px/1.2 var(--body); color: rgba(255,255,255,.8); }
+
+    /* Mathematical-stage styling used by Slide 10. */
+    .s9-stage { min-height: 225px; padding-top: 20px; border-top: 7px solid var(--blue); }
+    .s9-stage:nth-of-type(2) { border-color: var(--orange); }
+    .s9-stage .tag { display: block; font: 800 17px/1 var(--display); letter-spacing: 2px; color: var(--orange); }
+    .s9-stage h3 { margin-top: 22px; font: 700 35px/1 var(--display); letter-spacing: -.8px; color: var(--blue); }
+    .s9-stage .math { display: block; margin-top: 20px; font: 700 28px/1.05 var(--display); color: var(--orange); }
+    .s9-stage p { margin-top: 15px; max-width: 375px; font: 600 21px/1.16 var(--body); color: var(--muted); }
+    /* Slide 10: library-retrieved group-action search. */
+    .s10m-title { width: 1720px; font-size: 64px; }
+    .s10m-algo { position: absolute; left: 94px; right: 94px; top: 337px; display: grid; grid-template-columns: 1fr 70px 1.08fr 70px 1.04fr; align-items: start; }
+    .s10m-algo .s9-stage { min-height: 260px; }
+    .s10m-algo .s9-stage h3 { font-size: 36px; line-height: 1.02; }
+    .s10m-algo .s9-stage .math { font-size: 29px; }
+    .s10m-algo .s9-stage p { max-width: 480px; font-size: 22px; line-height: 1.18; }
+    .s10m-algo .arrow { align-self: center; text-align: center; color: var(--orange); font: 800 52px/1 var(--display); }
+    .s10m-example { position: absolute; left: 94px; right: 94px; top: 650px; display: grid; grid-template-columns: 1.45fr 1fr 1fr 1fr; align-items: end; gap: 28px; padding-top: 22px; border-top: 4px solid #bfd0de; }
+    .s10m-example .scope { display: block; margin-bottom: 10px; font: 800 16px/1 var(--display); letter-spacing: 1.8px; text-transform: uppercase; color: var(--orange); }
+    .s10m-example strong { font: 700 32px/1 var(--display); color: var(--blue); }
+    .s10m-example strong b { font-size: 43px; color: var(--orange); }
+    .s10m-example span { font: 700 25px/1 var(--display); color: var(--orange); white-space: nowrap; }
+    .s10m-result { position: absolute; left: 94px; right: 94px; top: 805px; display: flex; align-items: end; gap: 58px; padding-top: 20px; border-top: 8px solid var(--orange); }
+    .s10m-result-number { min-width: 560px; }
+    .s10m-result strong { font: 800 92px/.9 var(--display); letter-spacing: -2px; color: var(--orange); }
+    .s10m-result .scope { display: block; margin-bottom: 13px; font: 800 17px/1 var(--display); letter-spacing: 2px; text-transform: uppercase; color: var(--orange); }
+    .s10m-result p { max-width: 920px; padding-bottom: 2px; font: 700 37px/1.03 var(--display); color: var(--blue); }
+
+    /* Slide 11. */
+    .s11-right { position: absolute; left: 960px; right: 0; top: 0; bottom: 0; background: var(--blue); }
+    .s11-title { position: absolute; left: 94px; top: 147px; width: 790px; font: 700 71px/1.02 var(--display); letter-spacing: -1.5px; color: var(--blue); }
+    .s11-half { position: absolute; top: 370px; width: 715px; }
+    .s11-half.left { left: 94px; color: var(--blue); }
+    .s11-half.right { left: 1080px; color: var(--white); }
+    .s11-half h3 { font: 700 43px/1 var(--display); }
+    .s11-sequence { margin-top: 67px; }
+    .s11-sequence .step { font: 700 31px/1.12 var(--body); }
+    .s11-sequence .down { margin: 28px 0; font: 700 46px/1 var(--display); color: var(--orange); }
+    .s11-half.right .step { color: rgba(255,255,255,.9); }
+    .s11-divider { position: absolute; left: 910px; top: 330px; bottom: 110px; width: 8px; background: var(--orange); }
+
+    /* Slide 12. */
+    .s12-columns { position: absolute; left: 94px; right: 94px; top: 370px; display: grid; grid-template-columns: repeat(3, 1fr); }
+    .s12-item { min-height: 355px; padding-right: 47px; }
+    .s12-item + .s12-item { border-left: 3px solid rgba(255,255,255,.42); padding-left: 48px; }
+    .s12-item .num { font: 700 22px/1 var(--display); letter-spacing: 2.4px; color: var(--orange); }
+    .s12-item h3 { margin-top: 32px; font: 700 57px/.94 var(--display); color: var(--white); }
+    .s12-item p { margin-top: 40px; max-width: 430px; font: 600 27px/1.22 var(--body); color: rgba(255,255,255,.74); }
+    .s12-bottom { position: absolute; left: 94px; right: 94px; top: 822px; padding-top: 28px; border-top: 11px solid var(--orange); font: 700 34px/1.08 var(--display); color: var(--white); }
+
+    /* Slide 13. */
+    .s13-orange { position: absolute; right: 0; top: 0; bottom: 0; width: 600px; background: var(--orange); }
+    .s13-title { position: absolute; left: 94px; top: 145px; width: 1170px; font: 700 64px/1.02 var(--display); letter-spacing: -1.5px; word-spacing: .08em; color: var(--blue); }
+    .s13-stages { position: absolute; left: 98px; top: 405px; width: 1030px; display: grid; grid-template-columns: 1fr 90px 1.1fr; align-items: start; }
+    .s13-stage .label { font: 700 20px/1 var(--display); letter-spacing: 2px; text-transform: uppercase; color: var(--orange); }
+    .s13-stage h3 { margin-top: 24px; font: 700 42px/1 var(--display); color: var(--blue); }
+    .s13-stage ul { margin: 31px 0 0 24px; }
+    .s13-stage li { margin: 16px 0; padding-left: 7px; font: 600 24px/1.18 var(--body); color: var(--muted); }
+    .s13-arrow { padding-top: 88px; text-align: center; font: 700 53px/1 var(--display); color: var(--orange); }
+    .s13-raw { position: absolute; left: 98px; bottom: 94px; width: 1010px; padding-top: 24px; border-top: 4px solid var(--blue); font: 700 22px/1.2 var(--body); color: var(--muted); }
+    .s13-raw strong { color: var(--orange); }
+    .s13-consequence { position: absolute; right: 58px; top: 165px; width: 475px; color: var(--white); }
+    .s13-consequence::before { content: ""; display: block; width: 120px; height: 12px; margin-bottom: 47px; background: var(--blue); }
+    .s13-consequence .label { font: 700 20px/1 var(--display); letter-spacing: 2px; text-transform: uppercase; color: var(--blue); }
+    .s13-consequence p { margin-top: 30px; font: 700 39px/1.09 var(--display); }
+
+    /* Slide 15. */
+    .s15-mark { position: absolute; left: 94px; top: 94px; width: 185px; height: 12px; background: var(--orange); }
+    .s15-title { position: absolute; left: 94px; top: 315px; font: 700 150px/.9 var(--display); letter-spacing: -4px; color: var(--white); }
+    .s15-rule { position: absolute; left: 94px; top: 532px; width: 640px; height: 18px; background: var(--orange); }
+    .s15-footer { position: absolute; left: 94px; right: 94px; bottom: 84px; display: flex; justify-content: space-between; gap: 70px; font: 600 20px/1.25 var(--body); color: rgba(255,255,255,.78); }
+    .s15-footer .talk { max-width: 1050px; }
+
+    /* Reference appendix: lists and rules, never citation cards. */
+    .refs-title { position: absolute; left: 94px; top: 145px; width: 1600px; font: 700 64px/1.02 var(--display); letter-spacing: -1.4px; color: var(--blue); }
+    .backup { position: absolute; right: 94px; top: 232px; font: 700 16px/1 var(--display); letter-spacing: 2px; text-transform: uppercase; color: var(--orange); }
+    .refs { position: absolute; left: 94px; right: 94px; top: 285px; bottom: 92px; display: grid; grid-template-columns: 1fr 1fr; gap: 0 54px; }
+    .refs.six { grid-template-rows: repeat(3, 1fr); }
+.refs.four { grid-template-rows: repeat(2, 1fr); }
+    .refs.five { grid-template-rows: repeat(3, 1fr); }
+    .ref { position: relative; padding: 28px 10px 20px 70px; border-top: 3px solid #b8ccdb; }
+    .ref::before { content: attr(data-ref); position: absolute; left: 0; top: 28px; font: 700 21px/1 var(--display); color: var(--orange); }
+    .ref a { color: inherit; text-decoration: none; }
+    .ref strong { font: 700 22px/1.18 var(--display); color: var(--blue); }
+    .ref p { margin-top: 9px; font: 600 18px/1.22 var(--body); color: var(--muted); }
+    .ref .qualifier { color: #8d4a07; font-weight: 700; }
+    .ref.span { grid-column: 1 / -1; }
+
+    @media print {
+      html, body { width: 1920px; height: auto; overflow: visible; background: #fff; }
+      .deck-viewport { position: static; overflow: visible; background: #fff; }
+      .deck-stage { position: static; width: auto; height: auto; transform: none !important; }
+      .slide { position: relative; display: block !important; visibility: visible !important; opacity: 1 !important; pointer-events: auto !important; width: 1920px; height: 1080px; break-after: page; }
+      .reveal { opacity: 1 !important; transform: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="deck-viewport">
+    <main class="deck-stage" id="deckStage">
+      <section class="slide paper active" data-title="Title">
+        <div class="cover-blue"></div><div class="cover-rule reveal"></div>
+        <h1 class="cover-title reveal">A Long-Horizon AI Experiment in <span>Mathematical Discovery:</span><br>The Story Behind a 3rd-Place Finish among 256 Teams in IGP24</h1>
+        <p class="cover-speakers reveal">Zhai Jun · Tang Guodong · Luo Zhikang</p>
+      </section>
+
+      <section class="slide paper" data-title="Challenge">
+        <div class="topline"></div><p class="eyebrow">IGP24 · THE TASK</p><p class="index">02 · 18</p>
+        <h1 class="s2-title reveal">The challenge: fill <span>165,836 (24Tt, r) targets</span>—one verified degree-24 polynomial per target.</h1>
+        <p class="s2-number reveal">25,000</p><p class="s2-number-label reveal">transitive permutation groups of degree 24</p>
+        <div class="s2-accent"></div><div class="s2-cells" aria-label="target cells"></div>
+        <div class="s2-process reveal"><p class="s2-step notation">(24Tt, r)<br>TARGET</p><p class="s2-arrow">→</p><p class="s2-step center">Integer<br>polynomial</p><p class="s2-arrow">→</p><p class="s2-step">Computer-algebra<br>check</p></div>
+        <div class="s2-rule"></div>
+        <div class="s2-defs reveal"><p><strong>24Tt</strong><span>one of 25,000 transitive Galois-group labels</span></p><p><strong>r</strong><span>signature: number of real roots</span></p></div>
+        <p class="s2-quote reveal"><span><strong>Classical IGP:</strong> Every finite group should occur as a Galois group over ℚ — still open.</span><span><strong>Competition outcome:</strong> All 25,000 degree-24 groups were realized; the signature grid was not complete at the deadline.</span></p><p class="page">02 / 18</p>
+      </section>
+
+      <section class="slide blue" data-title="Low-hanging fruit">
+        <div class="topline"></div><p class="eyebrow">IGP24 · IN RETROSPECT</p><p class="index">03 · 18</p>
+        <h1 class="title long reveal">Almost the entire target grid was <span class="orange-text">low-hanging fruit.</span></h1>
+        <p class="s3-expectation reveal"><strong>Tao's expectation</strong><span>black-box breadth search</span><span class="arr">→</span><span>difficult remainder</span><span class="arr">→</span><span>conceptual, human-driven phase</span></p>
+        <p class="s3-what reveal">What happened</p>
+        <div class="s3-metrics reveal">
+          <section class="s3-metric"><span class="when">Group coverage at deadline</span><strong>25,000<br>/ 25,000</strong><p>24Tt labels realized</p></section><p class="s3-arrow">→</p>
+          <section class="s3-metric"><span class="when">Signature coverage at deadline</span><strong>163,956<br>/ 165,836</strong><p>(24Tt, r) pairs covered; 1,880 remained</p></section><p class="s3-arrow">→</p>
+          <section class="s3-metric"><span class="when">Two days later</span><strong>+598</strong><p>additional pairs reported by Raja Moreno; all independently verified by Jun with a computer algebra system. The methods were mathematically familiar.</p></section>
+        </div>
+        <p class="s3-caveat reveal">This does not establish that the final 1,282 cells were easy. It shows that a substantial part of the apparent hard tail immediately fell to familiar methods.</p><p class="page">03 / 18</p>
+      </section>
+
+      <section class="slide paper" data-title="Our result">
+        <div class="topline"></div><p class="eyebrow">IGP24 · S17</p><p class="index">04 · 18</p>
+        <h1 class="title reveal">Our result</h1>
+        <div class="s4-images reveal"><figure><img src="assets/figures/slide04-score-curves.jpg" alt="Official IGP24 score curves"></figure><figure><img src="assets/figures/slide04-final-leaderboard.jpg" alt="Official IGP24 final leaderboard"></figure></div>
+        <p class="page">04 / 18</p>
+      </section>
+
+      <section class="slide paper" data-title="Three systems">
+        <div class="topline"></div><p class="eyebrow">THE EXPERIMENT</p><p class="index">05 · 18</p>
+        <h1 class="title long reveal">The campaign used three distinct AI-agent systems.</h1>
+        <div class="s5-columns reveal">
+          <section class="s5-col"><h3>EvE</h3><p class="mode">Selection across generations</p><p class="flow">write complete search programs<br>→ run and score them<br>→ retain better code and guidance</p></section>
+          <section class="s5-col"><h3 class="long-name">Ultra (GPT-5.6 Sol)</h3><p class="mode">One long conversation</p><p class="flow">work directly on the campaign<br>→ context is compacted<br>→ salvage exact outputs, reset, restart</p></section>
+          <section class="s5-col"><h3 class="long-name">Multi-role Agent Ensembles<span class="model-name">(DeepSeek-v4-Flash-0731)</span></h3><p class="mode">Persistent project state</p><p class="flow">role workspaces + shared services<br>+ retained evidence<br>persist outside conversations</p></section>
+        </div>
+        <div class="s5-survival reveal"><p><strong>What survives</strong>selected programs and reusable guidance.</p><p><strong>What survives</strong>only what the operator extracts before restart.</p><p><strong>What survives</strong>persistent artifacts and services.</p></div>
+        <p class="s5-note reveal">The difference is how work survives—not a simple “small → large → better” progression.</p><p class="page">05 / 18</p>
+      </section>
+
+      <section class="slide blue" data-title="Ultra compaction">
+        <div class="topline"></div><p class="eyebrow">ULTRA · FAILURE MODE</p><p class="index">06 · 18</p>
+        <h1 class="title compact reveal">Once Ultra's context was compacted, its research quality deteriorated.</h1>
+        <p class="s6-definition reveal"><strong>Compaction:</strong> older conversation is compressed so the agent can continue within its context limit.</p>
+        <div class="s6-track reveal">
+          <section class="s6-stage"><h3>Productive autonomous run</h3></section><p class="s6-arrow">→</p>
+          <section class="s6-stage problem"><h3>Context compaction</h3></section><p class="s6-arrow">→</p>
+          <section class="s6-stage"><h3>Research degrades</h3><p>lost detail · distorted priorities · stale methods return</p></section><p class="s6-arrow">→</p>
+          <section class="s6-stage"><h3>Salvage verified outputs</h3></section><p class="s6-arrow">→</p>
+          <section class="s6-stage"><h3>Clean reset and restart</h3></section>
+        </div>
+        <p class="s6-conclusion reveal">The long horizon existed at the project level—not inside one uninterrupted model context.</p>
+        <p class="s6-bridge reveal"><strong>Design response →</strong> move the campaign state outside the agent.</p><p class="page">06 / 18</p>
+      </section>
+
+      <section class="slide blue" data-title="External state">
+        <div class="topline"></div><p class="eyebrow">CONTROLLED STATE</p><p class="index">07 · 18</p>
+        <h1 class="s7-title reveal">Agents explored freely; shared state changed only through <span>controlled updates.</span></h1>
+        <p class="s7-bridge reveal">Design response to Ultra: move continuity outside the conversation</p>
+        <div class="s7-path reveal"><section class="s7-stage"><span class="num">OPEN-ENDED</span><h3>Role work</h3><p>Mathematical ideas, code, and proposed experiments.</p></section><p class="s7-arrow">→</p><section class="s7-stage"><span class="num">CONTROLLED</span><h3>Update gate</h3><p>Ownership, duplication, target relevance, budget, and provenance checks.</p></section><p class="s7-arrow">→</p><section class="s7-stage"><span class="num">PERSISTENT</span><h3>Campaign state</h3><p>Queued work, verified results, and reusable records.</p></section></div>
+        <p class="s7-takeaway reveal">A conversation could end; <span>the controlled project state remained.</span></p><p class="page">07 / 18</p>
+      </section>
+
+      <section class="slide paper" data-title="Verification">
+        <div class="s8-bluefield"></div><div class="topline"></div><p class="eyebrow">RESEARCH + VERIFICATION</p><p class="index">08 · 18</p>
+        <h1 class="s8-title reveal">Agents proposed candidates; exact algebra decided what counted.</h1>
+        <section class="s8-work reveal"><p class="s8-label">Open-ended AI work</p><ul><li>Search papers</li><li>Propose constructions</li><li>Write computer-algebra code</li><li>Interpret failures</li></ul></section>
+        <p class="s8-candidate reveal">candidate polynomial + expected (24Tt, r) pair →</p>
+        <section class="s8-gate reveal"><p class="s8-label">Deterministic acceptance</p><h3>Exact verification gate</h3><ol><li>Monic degree 24</li><li>Irreducible</li><li>Computed 24Tt label</li><li>Computed signature r</li><li>Pair still scoreable</li></ol></section>
+        <section class="s8-output reveal"><strong>Verified pair enters S17's submission ledger</strong><p>Code and provenance remain in our records.</p></section>
+        <p class="s8-bottom reveal">AI judgment chose what to try; deterministic checks decided what was true.</p><p class="page on-dark">08 / 18</p>
+      </section>
+
+      <section class="slide blue" data-title="Experiment library">
+        <div class="topline"></div><p class="eyebrow">EXPERIMENT LIBRARY</p><p class="index">09 · 18</p>
+        <h1 class="title reveal">How the experiment library worked</h1>
+        <div class="s9-flow reveal">
+          <section class="s9-side"><h3>Completed experiment</h3><p>A role finishes a run or mathematical test.</p></section><p class="s9-arrow">→</p>
+          <section class="s9-record"><h3>Structured record</h3><div class="s9-fields"><span>Method</span><span>Inputs</span><span>Code</span><span>Outcome</span><span>Targets tested</span><span>Failure scope</span></div><p class="s9-provenance">Source and provenance stay attached so later roles can inspect the evidence.</p></section><p class="s9-arrow">→</p>
+          <section class="s9-side"><h3>Focused evidence brief</h3><p>A later agent retrieves only the evidence relevant to its job.</p></section>
+        </div>
+        <p class="s9-bottom reveal">A useful negative record says exactly what failed—and what the failure does not rule out.</p><p class="page">09 / 18</p>
+      </section>
+
+      <section class="slide paper" data-title="Scaled group-action search">
+        <div class="topline"></div><p class="eyebrow">ONE LIBRARY-RETRIEVED METHOD · REUSED AT SCALE</p><p class="index">10 · 18</p>
+        <h1 class="title s10m-title reveal">One stored search scaled across source polynomials and index-24 subgroups</h1>
+        <div class="s10m-algo reveal">
+          <section class="s9-stage"><span class="tag">REUSE THE STORED METHOD</span><h3>Replay it on many verified source polynomials</h3><span class="math">f<sub>i</sub> ↦ (L<sub>i</sub>, G<sub>i</sub>, c<sub>i</sub>)</span><p>splitting field, Galois group, complex conjugation</p></section><p class="arrow">→</p>
+          <section class="s9-stage"><span class="tag">EXACT COMBINATORIAL SEARCH</span><h3>Branch over index-24 subgroups</h3><span class="math">H ≤ G<sub>i</sub>, &nbsp;[G<sub>i</sub>:H] = 24</span><p>each H gives a 24-point coset action and a fixed field E = L<sub>i</sub><sup>H</sup></p></section><p class="arrow">→</p>
+          <section class="s9-stage"><span class="tag">FIELD → POLYNOMIAL → CHECK</span><h3>Construct and certify each candidate</h3><span class="math">E = ℚ(α), &nbsp;g = minpoly<sub>ℚ</sub>(α)</span><p>compute Gal(g) and its number r of real roots</p></section>
+        </div>
+        <div class="s10m-example reveal"><div><span class="scope">Worked source · one polynomial</span><strong><b>6</b> distinct (24Tt, r) pairs</strong></div><span>24T8201: r = 6, 18</span><span>24T9260: r = 0, 12</span><span>24T9290: r = 0, 12</span></div>
+        <div class="s10m-result reveal"><div class="s10m-result-number"><span class="scope">Full reuse run · many source polynomials</span><strong>1,157</strong></div><p>distinct verified (24Tt, r) pairs added to our team's bank</p></div>
+        <p class="page">10 / 18</p>
+      </section>
+
+      <section class="slide paper" data-title="Allocation">
+        <div class="s11-right"></div><div class="topline"></div><p class="eyebrow">DECISION PATHS</p><p class="index">11 · 18</p>
+        <h1 class="s11-title reveal">Who decided what to work on?</h1><div class="s11-divider"></div>
+        <section class="s11-half left reveal"><h3>Individual research role</h3><div class="s11-sequence"><p class="step">Own completion results</p><p class="down">↓</p><p class="step">Scale, diagnose, or stop within its assigned direction</p></div></section>
+        <section class="s11-half right reveal"><h3>Coordinator</h3><div class="s11-sequence"><p class="step">Aggregate pipeline summaries</p><p class="down">↓</p><p class="step">Assign or redirect duties<br>Set priorities and compute budgets</p></div></section>
+        <p class="page on-dark">11 / 18</p>
+      </section>
+
+      <section class="slide blue" data-title="From IGP24 to AI4Math">
+        <div class="topline"></div><p class="eyebrow">THE BRIDGE · IGP24 → AI4MATH</p><p class="index">12 · 18</p>
+        <h1 class="title reveal">IGP24 scored verified polynomials. Cumulative research needs all three outputs.</h1>
+        <div class="s12-columns reveal"><section class="s12-item"><span class="num">SCORED BY IGP24</span><h3>Result</h3><p>One verified polynomial for one (24Tt, r) target.</p></section><section class="s12-item"><span class="num">REUSED IN LATER SEARCHES</span><h3>Method</h3><p>The program that generates a family of candidates.</p></section><section class="s12-item"><span class="num">GUIDES LATER SEARCHES</span><h3>Understanding</h3><p>Which targets the construction can reach—and why.</p></section></div>
+        <p class="s12-bottom reveal">The shift: from counting verified hits to preserving what the next search can reuse.</p><p class="page">12 / 18</p>
+      </section>
+
+      <section class="slide paper" data-title="Industrialisation">
+        <div class="s13-orange"></div><div class="topline"></div><p class="eyebrow">FROM IGP24 TO AI4MATH</p><p class="index">13 · 18</p>
+        <h1 class="s13-title reveal">The Industrialisation of Mathematical Attempts</h1>
+        <div class="s13-stages reveal"><section class="s13-stage"><p class="label">IGP24</p><h3>Made the distinction visible</h3><ul><li>Exact checks made verified-result counts easy to measure.</li><li>Code and records determined whether a construction could be reused.</li></ul></section><p class="s13-arrow">→</p><section class="s13-stage"><p class="label">Across AI4Math</p><h3>Attempts multiply</h3><ul><li>Proof plans</li><li>Candidate constructions</li><li>Parameter sweeps</li><li>Critiques and counterexamples</li></ul></section></div>
+        <p class="s13-raw reveal"><strong>Raw output counts results</strong>—not what the research organization preserved.</p>
+        <section class="s13-consequence reveal"><p class="label">Consequence</p><p>The useful unit must be larger than an attempt: a checked result with enough method, evidence, and context for later research to build on it.</p></section><p class="page">13 / 18</p>
+      </section>
+
+      <section class="slide paper" data-title="Autonomous institutes">
+        <div class="s14-orange"></div><div class="topline"></div><p class="eyebrow">OUR VIEW</p><p class="index">14 · 18</p>
+        <h1 class="s14-title reveal">Autonomous Research Institutes Are an Imperative</h1>
+        <div class="s14-reasons reveal"><p class="s14-reason"><strong>01</strong><span>Models and conversations are temporary; research programmes are not.</span></p><p class="s14-reason"><strong>02</strong><span>Cheap parallel attempts need differentiated agendas, evidence-based allocation, and reliable verification.</span></p><p class="s14-reason"><strong>03</strong><span>Results become cumulative only when methods, failures, and evidence survive and guide later work.</span></p></div>
+        <p class="s14-proof reveal"><strong>Early evidence:</strong> Co-Scientist · TNLean · S17 — related directions, not perfect equivalents.</p>
+        <p class="s14-conclusion reveal">The long-lived unit of AI-assisted research should be the institute—not the model or the conversation.</p><p class="s14-unit reveal"><strong>What persists</strong>agendas · evidence · verification · shared state</p><p class="page">14 / 18</p>
+      </section>
+
+      <section class="slide blue" data-title="Questions">
+        <div class="s15-mark"></div><h1 class="s15-title reveal">Questions?</h1><div class="s15-rule"></div>
+        <div class="s15-footer reveal"><p class="talk">A Long-Horizon AI Experiment in Mathematical Discovery: The Story Behind a 3rd-Place Finish among 256 Teams in IGP24</p><p>Zhai Jun · Tang Guodong · Luo Zhikang</p></div><p class="page">15 / 18</p>
+      </section>
+
+      <section class="slide paper" data-title="IGP24 references">
+        <div class="topline"></div><p class="eyebrow">REFERENCES</p><p class="index">16 · 18</p><h1 class="refs-title reveal">IGP24 and campaign sources</h1><p class="backup">Backup · excluded from talk timing</p>
+        <div class="refs four reveal">
+          <article class="ref" data-ref="01"><a href="https://github.com/SAIRcompetition/IGP24-public/blob/main/competition/rules/overview.md"><strong>SAIR Competition. “Inverse Galois Problem (IGP24): Competition Overview.”</strong></a><p>IGP24 Public Repository, 2026.</p></article>
+          <article class="ref" data-ref="02"><a href="https://competition.sair.foundation/competitions/igp24/evaluation-setup"><strong>SAIR Competition. “IGP24 Evaluation Setup” and “IGP24 Discoveries.”</strong></a><p>Competition documentation, 2026.</p></article>
+          <article class="ref" data-ref="03"><a href="https://terrytao.wordpress.com/2026/06/16/third-sair-competition-inverse-galois-challenge/comment-page-1/"><strong>Terence Tao. “Third SAIR Competition: Inverse Galois Challenge.”</strong></a><p>What's New, 16 June 2026.</p></article>
+          <article class="ref" data-ref="04"><a href="https://github.com/scaling-group/eve"><strong>Scaling Group. Evolutionary Ensemble of Agents (EvE).</strong></a><p>Software repository, 2026.</p></article>
+        </div><p class="page">16 / 18</p>
+      </section>
+
+      <section class="slide paper" data-title="AI4Math references">
+        <div class="topline"></div><p class="eyebrow">REFERENCES</p><p class="index">17 · 18</p><h1 class="refs-title reveal">AI4Math and industrialisation sources</h1><p class="backup">Backup · excluded from talk timing</p>
+        <div class="refs five reveal">
+          <article class="ref" data-ref="01"><a href="https://arxiv.org/abs/2602.10177"><strong>Tony Feng et al. “Towards Autonomous Mathematics Research.”</strong></a><p>arXiv:2602.10177, 2026.</p></article>
+          <article class="ref" data-ref="02"><a href="https://arxiv.org/abs/2605.22763"><strong>George Tsoukalas et al. “Advancing Mathematics Research with AI-Driven Formal Proof Search.”</strong></a><p>arXiv:2605.22763, 2026.</p></article>
+          <article class="ref" data-ref="03"><a href="https://arxiv.org/abs/2607.07779"><strong>Eric Jiang et al. “From Solvers to Research.”</strong></a><p>Large Language Model-Driven Formal Mathematics at the Research Frontier. arXiv:2607.07779, 2026.</p></article>
+          <article class="ref" data-ref="04"><a href="https://arxiv.org/abs/2608.16753"><strong>Terence Tao. “Mathematics in the Age of AI.”</strong></a><p>arXiv:2608.16753; submitted to the Proceedings of the ICM 2026.</p></article>
+          <article class="ref span" data-ref="05"><a href="https://arxiv.org/abs/2607.15164"><strong>Emmanuel Jeannot. “The Industrialization of Research: On AI-Driven Science and Its Consequences.”</strong></a><p>arXiv:2607.15164 / Inria RR-9623, 2026.</p></article>
+        </div><p class="page">17 / 18</p>
+      </section>
+
+      <section class="slide paper" data-title="Research organization references">
+        <div class="topline"></div><p class="eyebrow">REFERENCES</p><p class="index">18 · 18</p><h1 class="refs-title reveal">Persistent research-organisation sources</h1><p class="backup">Backup · excluded from talk timing</p>
+        <div class="refs five reveal">
+          <article class="ref" data-ref="01"><a href="https://doi.org/10.1038/s41586-026-10644-y"><strong>Juraj Gottweis et al. “Accelerating Scientific Discovery with Co-Scientist.”</strong></a><p>Nature, 2026. DOI: 10.1038/s41586-026-10644-y.</p></article>
+          <article class="ref" data-ref="02"><a href="https://arxiv.org/abs/2607.07857"><strong>Sirui Lu, Erickson Tjoa, and J. Ignacio Cirac. “Multi-agent Autoformalization of Tensor Network Theory.”</strong></a><p>arXiv:2607.07857, 2026.</p></article>
+          <article class="ref" data-ref="03"><a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7163458"><strong>Phillip Kerger. “MATEK.”</strong></a><p>Open orchestration framework for agentic mathematical research with persistent knowledge graphs. SSRN, 2026.</p><p class="qualifier">Recent and preliminary; no controlled evaluation of mathematical-discovery performance.</p></article>
+          <article class="ref" data-ref="04"><a href="https://arxiv.org/abs/2605.31468"><strong>Weitong Qian et al. “AutoSci.”</strong></a><p>A memory-centric agentic system for the full scientific research lifecycle. arXiv:2605.31468, 2026.</p></article>
+          <article class="ref span" data-ref="05"><a href="https://doi.org/10.1038/s44387-026-00102-5"><strong>Qile Jiang and George Karniadakis. “AgenticSciML.”</strong></a><p>Collaborative Multi-Agent Systems for Emergent Discovery in Scientific Machine Learning. npj Artificial Intelligence 2, 57 (2026). DOI: 10.1038/s44387-026-00102-5.</p></article>
+        </div><p class="page">18 / 18</p>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const cellHost = document.querySelector('.s2-cells');
+    for (let i = 0; i < 90; i += 1) cellHost.appendChild(document.createElement('span'));
+
+    class Presentation {
+      constructor() {
+        this.slides = [...document.querySelectorAll('.slide')];
+        this.currentSlide = 0;
+        this.stage = document.getElementById('deckStage');
+        this.scale();
+        window.addEventListener('resize', () => this.scale());
+        document.addEventListener('keydown', (event) => {
+          if (['ArrowRight', 'ArrowDown', 'PageDown', ' '].includes(event.key)) this.showSlide(this.currentSlide + 1);
+          if (['ArrowLeft', 'ArrowUp', 'PageUp'].includes(event.key)) this.showSlide(this.currentSlide - 1);
+        });
+        this.showSlide(0);
+      }
+      scale() {
+        const factor = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+        const x = (window.innerWidth - 1920 * factor) / 2;
+        const y = (window.innerHeight - 1080 * factor) / 2;
+        this.stage.style.transform = `translate(${x}px, ${y}px) scale(${factor})`;
+      }
+      showSlide(index) {
+        this.currentSlide = Math.max(0, Math.min(index, this.slides.length - 1));
+        this.slides.forEach((slide, i) => {
+          slide.classList.toggle('active', i === this.currentSlide);
+          slide.classList.toggle('visible', i === this.currentSlide);
+        });
+      }
+    }
+    window.presentation = new Presentation();
+  </script>
+</body>
+</html>
