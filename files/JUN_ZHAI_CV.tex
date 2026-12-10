@@ -1,0 +1,116 @@
+\documentclass[10pt,letterpaper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext}
+\usepackage{microtype}
+\usepackage[top=0.55in,bottom=0.55in,left=0.6in,right=0.6in]{geometry}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{linkblue}{HTML}{1B4965}
+\hypersetup{
+  colorlinks=true,
+  urlcolor=linkblue,
+  pdftitle={Jun Zhai - CV},
+  pdfauthor={Jun Zhai}
+}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+
+\titleformat{\section}
+  {\normalsize\bfseries\MakeUppercase}
+  {}{0em}{}
+  [\vspace{-0.7em}\rule{\linewidth}{0.45pt}]
+\titlespacing*{\section}{0pt}{11pt}{5.5pt}
+
+\setlist[itemize]{
+  leftmargin=1.3em,
+  itemsep=2.5pt,
+  topsep=3pt,
+  parsep=0pt,
+  partopsep=0pt
+}
+
+\newcommand{\entry}[2]{%
+  \noindent\textbf{#1}\hfill #2\par%
+}
+
+\newcommand{\subentry}[2]{%
+  \noindent\textit{#1}\hfill #2\par%
+}
+
+\begin{document}
+
+\begin{center}
+  {\LARGE\bfseries Jun Zhai}\\[4pt]
+  \small
+  Singapore $\cdot$ \href{mailto:zhai@u.nus.edu}{zhai@u.nus.edu} $\cdot$ +65 9173 8251\\[2pt]
+  \href{https://jun2028.github.io/academic/}{jun2028.github.io} $\cdot$
+  \href{https://github.com/Jun2028}{GitHub: Jun2028} $\cdot$
+  \href{https://www.linkedin.com/in/zhai-jun/}{LinkedIn}
+\end{center}
+
+\section{Education}
+
+\entry{National University of Singapore}{Singapore}
+\subentry{PhD Student in Mathematics, NUS Research Scholarship}{Aug 2024 -- Present}
+Advisor: Prof.\ \href{https://scaling-group.github.io/}{Liu Yang}, co-advisor: Prof.\ \href{https://sites.google.com/view/xinliangan/about-me}{Xinliang An}.
+
+\vspace{5pt}
+\subentry{BSc in Mathematics and Physics}{Aug 2020 -- May 2024}
+Honours with Highest Distinction, Special Programme in Mathematics, Dean's Lists (top 5\%).\\
+Honours thesis: \textit{Large Cardinals}. Advisor: Prof.\ \href{https://en.wikipedia.org/wiki/Chong_Chi_Tat}{Chi Tat Chong}.
+
+\section{Research Experience}
+
+\entry{Zhejiang Lab}{Hangzhou, China}
+\subentry{Summer Researcher in AI for Mathematics}{Summer 2026}
+Joint NUS and Zhejiang Lab research with Profs.\ \href{https://scaling-group.github.io/}{Liu Yang}, \href{https://blog.nus.edu.sg/matzhlei/}{Lei Zhang} and teams from both institutions.
+\begin{itemize}
+  \item Core contributor to an AI mathematics agent that solved at least two open problems in representation theory, with solutions verified by Prof.\ \href{https://blog.nus.edu.sg/matzhlei/}{Lei Zhang}.
+  \item Designed agent workflows and system architecture, integrating the Codex agent harness and MCP tools.
+  \item Developed agent skills and GUI components for reasoning and proof search.
+\end{itemize}
+
+\section{Research Competition and Leadership}
+
+\entry{\href{https://competition.sair.foundation/competitions/igp24}{SAIR IGP24 Inverse Galois Problem Challenge}}{}
+Competition co-organized by Fields Medallist Terence Tao.\par
+\subentry{Team Lead}{Summer 2026}
+\begin{itemize}
+  \item Led team S17 to 3rd place among 256 participants, directing mathematical search and compute allocation.
+  \item Collaborated with other teams to solve the previously open degree-24 existence case of the inverse Galois problem.
+  \item Built Python multi-agent workflows and parallel computer-algebra pipelines for automated polynomial search and verification.
+\end{itemize}
+
+\section{Papers}
+
+Zongmin Yu, \textbf{Jun Zhai} (co-first author), and Liu Yang.
+\textit{Agentic Symbolic Search: Approximating Solutions of PDEs Beyond Hand-crafted Expressions, Meshes, and Neural Networks}.
+Submitted to \textit{npj Artificial Intelligence}. \href{https://arxiv.org/abs/2606.20467}{arXiv:2606.20467}.
+
+\section{Additional Research and Teaching}
+
+\entry{NUS, Teaching Assistant}{2023 -- Present}
+Support teaching and assessment in machine learning, calculus, linear algebra, and quantitative finance.
+
+\vspace{5pt}
+\entry{Tokyo Institute of Technology, YSEP Research}{2023}
+Pseudospheres and B\"acklund transforms. Supervisor: Prof.\ \href{https://strdb.s.isct.ac.jp/html/100001210_en.html}{Kotaro Yamada}.
+
+\vspace{5pt}
+\entry{NUS, Advanced UROPS in Mathematics}{2022}
+Gauss sums and the Weil representation. Supervisor: Prof.\ \href{https://blog.nus.edu.sg/lokehy/}{Hung Yean Loke}.
+
+\section{Skills and Honours}
+
+\textbf{Technical:} Python, PyTorch, Lean 4 (Mathlib contributor), Mathematica, MATLAB, \LaTeX, Git.\\
+\textbf{Languages:} Chinese (native), English (fluent).\\
+\textbf{Undergraduate scholarships:} Tin Ka Ping Foundation Scholarship and Tham Kai Shui Excelsior Scholarship.
+
+\end{document}
