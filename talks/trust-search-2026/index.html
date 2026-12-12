@@ -5329,8 +5329,8 @@ cc66a977c1ef546d4c57cd2b288879c7ceac38788d99c8d7f4c041cbf66e2659  strategy.md --
   </section>
 
   <section hidden aria-labelledby="retry-title">
-    <h2 id="retry-title">Noticing is not steering: guided retries match plain sampling</h2>
-    <p class="deckline">Four ways to act after a failure, each against a plain baseline: continuing saves tokens per solve, yet steering stays within noise.</p>
+    <h2 id="retry-title">Noticing is not steering: fresh draws beat local recovery</h2>
+    <p class="deckline">Four ways to act after a failure, each against a plain baseline: continuing cuts solves in half, and even Lean’s error trails a fresh draw.</p>
     <div class="retry-layout">
       <figure>
         <svg class="chart" viewBox="0 0 860 474" role="img" aria-label="Four steered decisions against their baselines.">
@@ -5365,8 +5365,8 @@ cc66a977c1ef546d4c57cd2b288879c7ceac38788d99c8d7f4c041cbf66e2659  strategy.md --
       </figure>
       <div class="retry-right">
         <div class="card warn">
-          <h3>Continuing saves tokens, not noise-free wins</h3>
-          <p>8 continuations used 36% of 4 fresh draws’ tokens (72k vs 92k per solve); repair and tree selection stay within noise of random.</p>
+          <h3>Failed prefixes trap recovery</h3>
+          <p>Continuing solves 36 vs 79 (with 36% of the tokens; 72k vs 92k per solve); repair and tree selection stay within noise of random.</p>
         </div>
         <div class="card">
           <h3>Lean’s error does help a rewrite</h3>
@@ -5751,13 +5751,13 @@ cc66a977c1ef546d4c57cd2b288879c7ceac38788d99c8d7f4c041cbf66e2659  strategy.md --
           <th scope="row">3 · At an error</th>
           <td>Token probability, hidden state, attention</td>
           <td>Tactic name <strong class="good">17%</strong> less likely than the same tactic earlier; vs passing attempts, state moves <strong class="good">8–15%</strong> more, attention <strong class="good">0.8–2.3 pts</strong> more to the prompt</td>
-          <td>These marks flag where a proof breaks, yet state and attention shifts vanish or reverse within one attempt.</td>
+          <td>Signals shift across attempts, yet vanish or reverse within one proof—no unified error detector emerges.</td>
         </tr>
         <tr>
           <th scope="row">4 · Next move</th>
           <td>Steering retries; asking for a disproof</td>
           <td>Continue <strong class="bad">36</strong> vs fresh <strong>79</strong> of 200 (at 36% tokens); steered repair/search within noise; disproof <strong class="good">10 of 60</strong> flawed, <strong>0 of 60</strong> true</td>
-          <td>Continuing cuts tokens per solve (72k vs 92k), yet steering never beats blind sampling; negation checks catch flawed specs.</td>
+          <td>Failed prefixes poison retries—fresh draws beat local recovery, while negation checks catch flawed specs.</td>
         </tr>
       </tbody>
     </table>
@@ -5769,8 +5769,8 @@ cc66a977c1ef546d4c57cd2b288879c7ceac38788d99c8d7f4c041cbf66e2659  strategy.md --
     <ol class="qrows">
       <li><div class="qnum"><span style="display:inline;font:inherit;color:inherit;margin:0;white-space:nowrap">91–93% <small>vs</small> 46–55%</span><span>pre-gen difficulty vs token confidence</span></div><div><p class="stance-claim">Prompt states route task difficulty (91–93%); output confidence cannot verify answers (46–55%).</p><p class="qopen"><b>Debate:</b> Prompt familiarity from pretraining, or self-knowledge?</p></div></li>
       <li><div class="qnum">62–67%<span>5-word agreement (+10/94 on DeepSeek)</span></div><div><p class="stance-claim">Consensus outranks log-probs, yet echoes rather than verifies.</p><p class="qopen"><b>Debate:</b> How do we stop consensus voting from burying rare valid proofs?</p></div></li>
-      <li><div class="qnum">10 <small>of</small> 60<span>disproved · 0/60 true controls</span></div><div><p class="stance-claim">Broken statements mislead sound verifiers unless tested first.</p><p class="qopen"><b>Debate:</b> Should benchmarks run spec refutation as preprocessing?</p></div></li>
-      <li><div class="qnum">72k <small>vs</small> 92k<span>continue vs fresh tokens/solve · repair 7.5% vs 6.4%</span></div><div><p class="stance-claim">Local error signals flag failure without buying repair.</p><p class="qopen"><b>Debate:</b> Are internal failure signals purely retrospective?</p></div></li>
+      <li><div class="qnum">10 <small>of</small> 60<span>disproved · 0/60 true controls</span></div><div><p class="stance-claim">Unfaithful specs create phantom failures even under sound verifiers.</p><p class="qopen"><b>Debate:</b> Should benchmarks run spec refutation as preprocessing?</p></div></li>
+      <li><div class="qnum">36 <small>vs</small> 79<span>continue vs fresh · repair 7.5% vs 6.4%</span></div><div><p class="stance-claim">Failed prefixes poison retries, and internal error signals cannot buy repair.</p><p class="qopen"><b>Debate:</b> Are internal failure signals purely retrospective?</p></div></li>
     </ol>
     <p class="closing-note">Code, slides, and Lean 4 disproof certificates: <strong>github.com/Jun2028/LeanSignal</strong> · Questions?</p>
   </section>
