@@ -71,12 +71,16 @@
   .provers b { color: var(--ink); }
   .refs { position: absolute; left: 4rem; right: 4rem; bottom: 2.75rem; font-size: .72rem; line-height: 1.25; white-space: nowrap; color: var(--reference); }
   .loop { margin-top: .5rem; margin-bottom: .3rem; }
-  .prompt-layout { display: grid; grid-template-columns: 1.58fr 1.15fr; gap: 2rem; margin-top: .5rem; align-items: start; }
-  .prompt-layout figure .chart { max-height: 23.2rem; width: auto; max-width: 100%; }
+  .prompt-layout { display: grid; grid-template-columns: 1.58fr 1.15fr; gap: 2rem; margin-top: .35rem; align-items: start; }
+  .prompt-layout figure .chart { max-height: 22.8rem; width: auto; max-width: 100%; }
   .prompt-layout figure .key { margin-left: 3.1rem; margin-bottom: .35rem; }
   .prompt-layout figcaption { margin-left: 3.1rem; }
-  .prompt-notes { display: flex; flex-direction: column; gap: .6rem; margin-top: 0; }
-  .prompt-notes > .chart { max-height: 13.5rem; }
+  .prompt-notes { display: flex; flex-direction: column; gap: .42rem; margin-top: 0; }
+  .prompt-notes > .chart { max-height: 11.6rem; }
+  .prompt-notes .caption { margin-top: .15rem; font-size: 1.04rem; line-height: 1.24; }
+  .prompt-notes .card { padding: .48rem .85rem; }
+  .prompt-notes .card h3 { font-size: 1.14rem; margin-bottom: .14rem; }
+  .prompt-notes .card p { font-size: 1.04rem; line-height: 1.24; }
   .key { display: flex; flex-wrap: wrap; gap: .35rem 1.15rem; font-size: 1.16rem; }
   .key b { white-space: nowrap; }
   .key .solved { color: var(--pass); }
@@ -186,16 +190,16 @@
   .questions li { padding: 1.15rem .5rem 1rem 0; border-top: 1px solid var(--rule);
                   font: 1.85rem/1.18 Georgia, serif; letter-spacing: -.02em; }
   .questions li span { display: block; margin-top: .42rem; font: 400 1.15rem/1.28 "Segoe UI", Arial, sans-serif; color: var(--muted); }
-  .qrows { list-style: none; padding: 0; margin: .85rem 0 0; }
-  .qrows li { display: grid; grid-template-columns: 17.5rem 1fr; gap: 1.6rem; align-items: center; padding: .58rem 0; border-top: 1px solid var(--rule); }
+  .qrows { list-style: none; padding: 0; margin: 1.15rem 0 0; }
+  .qrows li { display: grid; grid-template-columns: 18rem 1fr; gap: 1.8rem; align-items: center; padding: .82rem 0; border-top: 1px solid var(--rule); }
   .qrows li:last-child { border-bottom: 1px solid var(--rule); }
-  .qnum { font: 1.92rem/1 Georgia, serif; color: var(--mint); letter-spacing: -.02em; }
-  .qnum small { font-size: 1.15rem; color: var(--muted); }
-  .qnum span { display: block; margin-top: .32rem; font: 400 .94rem/1.2 "Segoe UI", Arial, sans-serif; color: var(--muted); letter-spacing: 0; }
-  .qrows p.stance-claim { font-size: 1.34rem; font-weight: 650; line-height: 1.22; color: var(--ink); }
-  .qrows p.qopen { font-size: 1.07rem; line-height: 1.28; color: var(--muted); margin-top: .22rem; }
-  .qrows p.qopen b { color: var(--mint); margin-right: .1rem; }
-  .closing-note { margin-top: .75rem; font-size: 1.1rem; color: var(--muted); }
+  .qnum { font: 2.05rem/1 Georgia, serif; color: var(--mint); letter-spacing: -.02em; }
+  .qnum small { font-size: 1.2rem; color: var(--muted); }
+  .qnum span { display: block; margin-top: .34rem; font: 400 .96rem/1.2 "Segoe UI", Arial, sans-serif; color: var(--muted); letter-spacing: 0; }
+  .qrows p.stance-claim { font-size: 1.52rem; font-weight: 650; line-height: 1.22; color: var(--ink); }
+  .qrows p.qopen { font-size: 1.14rem; line-height: 1.28; color: var(--muted); margin-top: .26rem; }
+  .qrows p.qopen b { color: var(--mint); margin-right: .12rem; }
+  .closing-note { margin-top: .95rem; font-size: 1.14rem; color: var(--muted); }
   footer { position: absolute; z-index: 2; inset: auto 4rem .8rem; display: flex; align-items: center; justify-content: space-between; gap: .8rem; font-size: .92rem; color: #6b7a74; }
   footer::before { content: ""; flex: 1; border-top: 1px solid var(--rule); }
   nav { display: flex; gap: .2rem; }
@@ -5071,8 +5075,13 @@ cc66a977c1ef546d4c57cd2b288879c7ceac38788d99c8d7f4c041cbf66e2659  strategy.md --
           <h3>Payoff at a tight budget</h3>
           <p>With 10% of the generation tokens that 16 attempts per theorem cost, spending them in order of predicted solve chance per token solves <strong>38 (Goedel) / 33 (DeepSeek) more</strong> of 244 than equal shares.</p>
         </div>
+        <div class="card">
+          <h3>Proving changes; difficulty reading barely does</h3>
+          <p>Post-training lifts miniF2F-test proving from <strong>2%</strong> (Qwen3-8B at init, pass@1 w/ tools) to <strong>82%</strong> (@16) / <strong>84.6%</strong> (@32); difficulty AUROC stays <strong>91% → 92%</strong>.</p>
+        </div>
       </aside>
     </div>
+    <p class="refs">Qwen3-8B init (2%, miniF2F-test pass@1 w/ Lean tools): Narozniak et al., arXiv:2605.30861 · Goedel-Prover-V2-8B (84.6% pass@32): Lin et al., arXiv:2508.03613</p>
   </section>
 
   <section hidden aria-labelledby="attempt-title">
@@ -5753,15 +5762,15 @@ cc66a977c1ef546d4c57cd2b288879c7ceac38788d99c8d7f4c041cbf66e2659  strategy.md --
   </section>
 
   <section hidden aria-labelledby="questions-title">
-    <h2 id="questions-title">Four takeaways—and claims to debate—for trustworthy search</h2>
+    <h2 id="questions-title">Four takeaways to debate for trustworthy search</h2>
     <p class="deckline">Translating Lean 4 (task spec + sound oracle) back to verifier-free agentic search:</p>
     <ol class="qrows">
-      <li><div class="qnum"><span style="display:inline;font:inherit;color:inherit;margin:0;white-space:nowrap">91–93% <small>vs</small> 46–55%</span><span>pre-gen difficulty vs post-hoc token confidence</span></div><div><p class="stance-claim">Route compute before writing; stop trusting token uncertainty after.</p><p class="qopen">Token probs, DeepConf, and probes rank correctness near chance—even across 35k API proofs. <b>Debate:</b> Do difficulty probes measure self-knowledge, or only familiar prompt surface?</p></div></li>
-      <li><div class="qnum">62–67%<span>5-word agreement (+10/94 on DeepSeek)</span></div><div><p class="stance-claim">Consensus beats log-probs everywhere, but it is an echo chamber—not truth.</p><p class="qopen">Sibling similarity lifts ranking above token scores, yet Goedel stays within noise and rare valid proofs get voted out. <b>Debate:</b> When does consensus amplify shared errors?</p></div></li>
-      <li><div class="qnum">10 <small>of</small> 60<span>audited-false disproved; 0/60 false alarms</span></div><div><p class="stance-claim">Verify the specification first; a sound oracle amplifies broken specs.</p><p class="qopen">Asking an 8B prover to disprove unsolved items beats blind resampling once &gt;4–5% of statements are flawed. <b>Debate:</b> Should benchmarks run spec falsification as preprocessing?</p></div></li>
-      <li><div class="qnum">36 <small>vs</small> 79<span>continue vs fresh; repair 7.5% vs 6.4%</span></div><div><p class="stance-claim">Noticing where a trace breaks does not buy repair.</p><p class="qopen">Provers flinch at errors (−17% token prob, +8–15% state move, +0.8–2.3 pts attention), yet continuation, error rewrites, and repair lose to or tie fresh draws. <b>Debate:</b> Are internals purely retrospective?</p></div></li>
+      <li><div class="qnum"><span style="display:inline;font:inherit;color:inherit;margin:0;white-space:nowrap">91–93% <small>vs</small> 46–55%</span><span>pre-gen difficulty vs token confidence</span></div><div><p class="stance-claim">Route before writing; stop trusting token uncertainty after.</p><p class="qopen"><b>Debate:</b> Prompt familiarity from pretraining, or self-knowledge?</p></div></li>
+      <li><div class="qnum">62–67%<span>5-word agreement (+10/94 on DeepSeek)</span></div><div><p class="stance-claim">Consensus beats log-probs, yet echoes rather than verifies.</p><p class="qopen"><b>Debate:</b> How do we stop consensus voting from burying rare valid solutions?</p></div></li>
+      <li><div class="qnum">10 <small>of</small> 60<span>disproved · 0/60 false alarms</span></div><div><p class="stance-claim">Verify the spec first; a sound oracle amplifies broken goals.</p><p class="qopen"><b>Debate:</b> Should benchmarks run spec refutation as preprocessing?</p></div></li>
+      <li><div class="qnum">36 <small>vs</small> 79<span>continue vs fresh · repair 7.5% vs 6.4%</span></div><div><p class="stance-claim">Noticing where a trace breaks does not buy repair.</p><p class="qopen"><b>Debate:</b> Are internal failure signals purely retrospective?</p></div></li>
     </ol>
-    <p class="closing-note">Code, slides, and verified Lean 4 disproof certificates: <strong>github.com/Jun2028/LeanSignal</strong> · Which claim breaks first outside formal math?</p>
+    <p class="closing-note">Code, slides, and Lean 4 disproof certificates: <strong>github.com/Jun2028/LeanSignal</strong> · Questions?</p>
   </section>
 
   <footer>
