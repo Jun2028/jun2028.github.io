@@ -5390,13 +5390,13 @@ cc66a977c1ef546d4c57cd2b288879c7ceac38788d99c8d7f4c041cbf66e2659  strategy.md --
 
   <section hidden aria-labelledby="evolve-title">
     <h2 id="evolve-title">Can we evolve a better search score?</h2>
-    <p class="deckline">In an earlier exploratory study, we evolved a branch-ranking formula from Lean-checked search logs. It found proofs sooner, yet left final coverage flat.</p>
+    <p class="deckline">Instead of hand-picked rules, we also evolved a symbolic proof-ranking formula from Lean-checked search logs. It finds proofs sooner, yet leaves final coverage flat.</p>
     <div class="evolve-pipe">
-      <div class="evolve-step"><strong>1 · Collect trajectories</strong><span>AlphaEvolve-style loop (OpenEvolve) mutates Lean proofs in an archive, logging 130k checked branches.</span></div>
+      <div class="evolve-step"><strong>1 · Collect search logs</strong><span>An AlphaEvolve-style loop (OpenEvolve) iteratively edits Lean proofs, logging 130k checked attempts.</span></div>
       <div class="evolve-arr" aria-hidden="true">→</div>
-      <div class="evolve-step"><strong>2 · Evolve the formula</strong><span>An LLM mutates symbolic scores over log-probs, Lean progress, goals, and length to rank winning branches.</span></div>
+      <div class="evolve-step"><strong>2 · Evolve the formula</strong><span>An LLM mutates symbolic scores over log-probs, Lean progress, goals, and length to rank promising proofs.</span></div>
       <div class="evolve-arr" aria-hidden="true">→</div>
-      <div class="evolve-step"><strong>3 · Redeploy online</strong><span>Plug the evolved formula back in to pick which unfinished branch gets the next edit (1,000 steps).</span></div>
+      <div class="evolve-step"><strong>3 · Redeploy online</strong><span>Use the evolved formula to pick which failed proof gets the next edit (up to 1,000 steps per theorem).</span></div>
     </div>
     <div class="evolve-layout">
       <figure>
@@ -5430,7 +5430,7 @@ cc66a977c1ef546d4c57cd2b288879c7ceac38788d99c8d7f4c041cbf66e2659  strategy.md --
             <text x="376" y="286">100</text>
             <text x="668" y="286">1,000</text>
           </g>
-          <text x="394" y="307" class="label" text-anchor="middle">Archive edit iteration (log scale)</text>
+          <text x="394" y="307" class="label" text-anchor="middle">Proof-edit step per theorem (log scale)</text>
           <polygon points="120,143.2 266,116.2 376,110.8 668,78.4 668,83.8 376,132.4 266,170.2 120,202.6" fill="var(--mint)" fill-opacity="0.11"/>
           <polyline fill="none" stroke="var(--neutral)" stroke-width="3" stroke-dasharray="6 4" points="120,202.6 266,170.2 376,132.4 668,83.8"/>
           <polyline fill="none" stroke="var(--mint)" stroke-width="4" points="120,143.2 266,116.2 376,110.8 668,78.4"/>
@@ -5464,13 +5464,13 @@ cc66a977c1ef546d4c57cd2b288879c7ceac38788d99c8d7f4c041cbf66e2659  strategy.md --
       <div class="evolve-right">
         <div class="card accent">
           <h3>What the evolved score bought</h3>
-          <p>Offline branch-ranking AUC jumped from <strong>0.705 to 0.812</strong>. Online, it found shared proofs <strong>25 iterations faster</strong> on average (29 faster vs 7 slower).</p>
+          <p>Offline proof-ranking AUC jumped from <strong>0.705 to 0.812</strong>. Online, it found shared proofs <strong>25 iterations faster</strong> on average (29 faster vs 7 slower).</p>
         </div>
         <div class="card warn">
           <h3>Where it hit the wall</h3>
-          <p>Final coverage stayed flat (<strong>114 vs 113</strong> of 244, 46.7% vs 46.3%). The formula reordered branches inside that regime, yet overfit its search distribution and added no proof truth.</p>
+          <p>Final coverage stayed flat (<strong>114 vs 113</strong> of 244, 46.7% vs 46.3%). The formula reordered edits inside that regime, yet overfit its search distribution and added no proof truth.</p>
         </div>
-        <p class="caption">That ceiling motivated opening up the provers directly across all four decisions in this talk.</p>
+        <p class="caption">Neither hand-picked scores (Slide 8) nor an evolved formula turns failed proofs into new solved theorems.</p>
       </div>
     </div>
     <p class="refs">AlphaEvolve · Novikov et al., 2025 · OpenEvolve · Sharma, 2025</p>
