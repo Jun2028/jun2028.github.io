@@ -6,7 +6,9 @@
 <title>What the Output Leaves Out: Looking Inside Lean Provers</title>
 <style>
   :root {
-    font-size: min(1.25vw, 2.222222dvh);
+    font-size: 16px;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
     font-family: "Segoe UI", Arial, sans-serif;
     background: #ffffff;
     --background: #ffffff;
@@ -22,8 +24,8 @@
     --highlight: #fdeee8;
   }
   * { box-sizing: border-box; }
-  body { margin: 0; display: grid; place-items: center; height: 100dvh; overflow: hidden; color: var(--ink); }
-  main { width: 80rem; height: 45rem; position: relative; background: var(--background); overflow: hidden; }
+  body { margin: 0; position: relative; width: 100vw; height: 100dvh; overflow: hidden; color: var(--ink); }
+  main { width: 80rem; height: 45rem; position: fixed; left: 0; top: 0; transform: translate(var(--deck-x, 0px), var(--deck-y, 0px)) scale(var(--deck-scale, 1)); transform-origin: 0 0; background: var(--background); overflow: hidden; }
   section { position: absolute; inset: 0; padding: 2.5rem 4rem 3.45rem; }
   h1, h2, h3, p, figure { margin: 0; }
   h1, h2 { font-family: Georgia, "Times New Roman", serif; font-weight: 500; letter-spacing: -.045em; }
@@ -5783,6 +5785,18 @@ cc66a977c1ef546d4c57cd2b288879c7ceac38788d99c8d7f4c041cbf66e2659  strategy.md --
   </footer>
 </main>
 <script>
+  function syncScale() {
+    const w = document.documentElement.clientWidth || window.innerWidth;
+    const h = document.documentElement.clientHeight || window.innerHeight;
+    const scale = Math.min(w / 1280, h / 720);
+    const rootStyle = document.documentElement.style;
+    rootStyle.setProperty('--deck-scale', String(scale));
+    rootStyle.setProperty('--deck-x', ((w - 1280 * scale) / 2) + 'px');
+    rootStyle.setProperty('--deck-y', ((h - 720 * scale) / 2) + 'px');
+  }
+  syncScale();
+  window.addEventListener('resize', syncScale);
+
   const deck = document.querySelector('main');
   const slides = [...deck.querySelectorAll('section')];
   const number = document.querySelector('#slide-number');
