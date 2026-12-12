@@ -5142,7 +5142,7 @@ cc66a977c1ef546d4c57cd2b288879c7ceac38788d99c8d7f4c041cbf66e2659  strategy.md --
 <circle cx="652.8" cy="293.0" r="6" fill="var(--background)" stroke="var(--pass)" stroke-width="2.4"/>
 <text x="704" y="299.0" class="tiny" style="font-weight:700">62% / 67%</text>
 </svg>
-        <figcaption class="caption">Share of (passing, failing) attempt pairs at the same theorem where the passing one scores higher. miniF2F test mixed theorems are up to 121 (Goedel) and 94 (DeepSeek). The API row covers 63 theorems, one dot per score.</figcaption>
+        <figcaption class="caption">Share of (passing, failing) attempt pairs at the same theorem where the passing one scores higher. miniF2F test mixed theorems are up to 121 (Goedel) and 94 (DeepSeek). Scoring by the single worst line still gets 54% (Goedel) and 53% (DeepSeek). The API row covers 63 theorems, one dot per score.</figcaption>
       </figure>
       <div class="attempt-right">
         <div class="card accent">
@@ -5233,8 +5233,8 @@ cc66a977c1ef546d4c57cd2b288879c7ceac38788d99c8d7f4c041cbf66e2659  strategy.md --
       </figure>
       <aside class="token-right side">
         <p class="stat">−17%</p>
-        <p>In a separate within-proof test, the model found a rejected tactic’s name <strong>17% less likely</strong> per token than the same tactic where Lean accepted it earlier (330 attempts, both provers).</p>
-        <p class="caption">At the line itself, the chart’s <strong>87.4% vs 94.7%</strong>.</p>
+        <p>Within one proof, a rejected tactic’s name is <strong>17% less likely</strong> per token than where Lean accepted it earlier (330 attempts, both provers).</p>
+        <p class="caption">Line average is <strong>87.4% vs 94.7%</strong>. Scoring whole proofs by their worst line still gets <strong>54% / 53%</strong> because passing proofs hesitate too.</p>
       </aside>
     </div>
   </section>
