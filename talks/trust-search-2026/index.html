@@ -248,14 +248,14 @@ cc66a977c1ef546d4c57cd2b288879c7ceac38788d99c8d7f4c041cbf66e2659  strategy.md --
 <main aria-label="TRUST-Search workshop slides">
   <section class="cover" aria-labelledby="title">
     <h1 id="title">What the Output<br>Leaves Out<span>Looking Inside Lean Provers</span></h1>
-    <p class="sub">Internals read problem difficulty, not proof truth—verify or refute specs instead</p>
+    <p class="sub">A prover’s internals know which theorems are hard, not which proofs are right</p>
     <p class="author">ZHAI Jun · National University of Singapore</p>
     <p class="venue">TRUST-Search 2026 · SIGIR-AP · github.com/Jun2028/LeanSignal</p>
   </section>
 
   <section hidden aria-labelledby="loop-title">
     <h2 id="loop-title">Proof search as four decisions</h2>
-    <p class="deckline">Why Lean 4 for <strong>TRUST-Search</strong>: a sound oracle lets us test whether verifier-free confidence, consensus, and internals actually track truth.</p>
+    <p class="deckline">At each decision, does the model know something its written proof leaves out? Lean says who is right.</p>
     <svg class="chart loop" viewBox="0 0 1152 162" role="img" aria-label="A theorem (decision 1) goes to the LLM prover, which writes N attempts. Lean 4 checks them (decision 2). Rejected proofs fail at a line (decision 3), triggering retry, repair, or proving ¬P (decision 4).">
       <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10Z" fill="var(--reference)"/></marker></defs>
       <g fill="none" stroke="var(--reference)" stroke-width="2" marker-end="url(#arrow)">
@@ -5075,7 +5075,7 @@ cc66a977c1ef546d4c57cd2b288879c7ceac38788d99c8d7f4c041cbf66e2659  strategy.md --
         <p class="caption">All predict Goedel’s outcomes, except the 93%: DeepSeek’s state predicting DeepSeek’s.</p>
         <div class="card accent">
           <h3>Payoff at a tight budget</h3>
-          <p>At 10% of 16-attempt tokens, spending in order of predicted solve chance per token solves <strong>38 (Goedel, +14 over statement + length) / 33 (DeepSeek) more</strong> of 244 than equal shares.</p>
+          <p>With 10% of the generation tokens that 16 attempts per theorem cost, spending them in order of predicted solve chance per token solves <strong>38 (Goedel) / 33 (DeepSeek) more</strong> of 244 than equal shares.</p>
         </div>
         <div class="card">
           <h3>Difficulty comes from pretraining, not proof RL</h3>
@@ -5088,7 +5088,7 @@ cc66a977c1ef546d4c57cd2b288879c7ceac38788d99c8d7f4c041cbf66e2659  strategy.md --
 
   <section hidden aria-labelledby="attempt-title">
     <h2 id="attempt-title">After writing, token probabilities cannot tell which proof passes</h2>
-    <p class="deckline">Within one theorem, neither log-probs nor probes—even an attempt-trained MLP on Lean Workbook (49%)—separate passing proofs from failing ones; only 5-gram agreement beats length.</p>
+    <p class="deckline">Among attempts at the same theorem, how often does a passing attempt score above a failing one? Only agreement between attempts beats length.</p>
     <div class="attempt-layout">
       <figure>
         <svg class="chart" viewBox="0 0 790 368" role="img" aria-label="Within-theorem AUC of six signals, per prover.">
@@ -5230,8 +5230,8 @@ cc66a977c1ef546d4c57cd2b288879c7ceac38788d99c8d7f4c041cbf66e2659  strategy.md --
   </section>
 
   <section hidden aria-labelledby="state-title">
-    <h2 id="state-title">Cross-attempt error jumps vanish inside a single proof</h2>
-    <p class="deckline">Across attempts, deepest-layer state and attention shift at rejected lines—yet both vanish or reverse within one proof and act independently.</p>
+    <h2 id="state-title">Hidden state jumps and attention shifts at the rejected line</h2>
+    <p class="deckline">Both deepest-layer marks separate the failure from passing attempts—yet vanish or reverse inside one proof, and act independently.</p>
     <div class="err-combined">
       <div class="err-col">
         <h3>Hidden-state move · +8–15% vs passing attempts</h3>
@@ -5325,12 +5325,12 @@ cc66a977c1ef546d4c57cd2b288879c7ceac38788d99c8d7f4c041cbf66e2659  strategy.md --
         <p class="caption">Deepest layer puts 47–63% on the prompt preamble, 17–28% on earlier proof, and only 0.2–1.0% on the theorem statement. Against accepted same-tactic lines earlier in one proof, preamble share reverses (−0.8 pts at first site).</p>
       </div>
     </div>
-    <div class="err-takeaway"><strong>Not one clean error detector:</strong> Pair-by-pair across 4 miniF2F sets, state and attention marks show no detectable dependence (excess −1.9 to +1.8 pts; token &amp; state coincide on 44–50% of pairs). Noticeable locally, not a unified representation.</div>
+    <div class="err-takeaway"><strong>Two separate marks:</strong> Pair-by-pair across 4 miniF2F sets, state and attention marks show no detectable dependence (excess −1.9 to +1.8 pts; token &amp; state coincide on 44–50% of pairs). Noticeable locally, not a unified mechanism.</div>
   </section>
 
   <section hidden aria-labelledby="retry-title">
-    <h2 id="retry-title">Steered recovery stalls: even Lean’s error trails a fresh draw</h2>
-    <p class="deckline">Four ways to act after a failure against blind sampling: continuing trims tokens per solve but halves solved theorems (36 vs 79), and repair/search signals stay in noise.</p>
+    <h2 id="retry-title">Noticing is not steering: no signal beats a plain baseline</h2>
+    <p class="deckline">Four ways to use what the prover knows after a failure, each against its plain baseline. None beats it.</p>
     <div class="retry-layout">
       <figure>
         <svg class="chart" viewBox="0 0 860 474" role="img" aria-label="Four steered decisions against their baselines.">
@@ -5365,8 +5365,8 @@ cc66a977c1ef546d4c57cd2b288879c7ceac38788d99c8d7f4c041cbf66e2659  strategy.md --
       </figure>
       <div class="retry-right">
         <div class="card warn">
-          <h3>Half the solves at 36% of the tokens</h3>
-          <p>Continuing ends runs earlier (72k vs 92k tokens per solve) yet loses 43 of 79 solvable theorems; repair (7.5% vs 6.4%) and tree focus (257 vs 251) stay within noise.</p>
+          <h3>Continuing is cheaper, not better</h3>
+          <p>8 continuations used 36% of the tokens of 4 fresh draws, so the budgets differ; per solved attempt, 72k vs 92k tokens.</p>
         </div>
         <div class="card">
           <h3>Lean’s error does help a rewrite</h3>
@@ -5379,8 +5379,8 @@ cc66a977c1ef546d4c57cd2b288879c7ceac38788d99c8d7f4c041cbf66e2659  strategy.md --
   </section>
 
   <section hidden aria-labelledby="false-title">
-    <h2 id="false-title">An 8B prover disproves 10 mis-formalised statements</h2>
-    <p class="deckline">Instead of asking the prover to judge its own proofs, flip the prompt to ¬P so Lean checks a counterexample (Ground False finds 3–74% unfaithful in 7 benchmarks).</p>
+    <h2 id="false-title">Even a weak prover disproves 10 mis-formalised statements</h2>
+    <p class="deckline">If an outdated 8B prover finds these in ProofNet#, other formalisations hide many more: the Ground False audit puts 3–74% of statements unfaithful across seven other benchmarks.</p>
     <div class="false-layout">
       <figure>
         <svg class="chart" style="max-height:24rem;width:auto;max-width:100%" viewBox="0 0 469.5 423.0" role="img" aria-label="308 never-proved ProofNet# statements: 10 disproved, 50 more mis-formalised, 248 correct.">
@@ -5751,13 +5751,13 @@ cc66a977c1ef546d4c57cd2b288879c7ceac38788d99c8d7f4c041cbf66e2659  strategy.md --
           <th scope="row">3 · At an error</th>
           <td>Token probability, hidden state, attention</td>
           <td>Tactic name <strong class="good">17%</strong> less likely than the same tactic earlier; vs passing attempts, state moves <strong class="good">8–15%</strong> more, attention <strong class="good">0.8–2.3 pts</strong> more to the prompt</td>
-          <td>Signals shift across attempts, yet vanish or reverse within one proof—no unified error detector emerges.</td>
+          <td>These marks flag where a proof breaks, yet state and attention shifts vanish or reverse within one attempt.</td>
         </tr>
         <tr>
           <th scope="row">4 · Next move</th>
           <td>Steering retries; asking for a disproof</td>
-          <td>Continue <strong class="bad">36</strong> vs fresh <strong>79</strong> of 200 (at 36% tokens); steered repair/search within noise; disproof <strong class="good">10 of 60</strong> flawed, <strong>0 of 60</strong> true</td>
-          <td>Continuing cuts solve count despite lower tokens/solve; steering fails, while negation checks catch flawed specs.</td>
+          <td>Continue <strong class="bad">36</strong> vs fresh <strong>79</strong> of 200; steered repair and search within noise; disproof <strong class="good">10 of 60</strong> mis-formalised, <strong>0 of 60</strong> correct</td>
+          <td>Fresh draws beat guided retries, and negation checks expose flawed statements.</td>
         </tr>
       </tbody>
     </table>
@@ -5765,12 +5765,12 @@ cc66a977c1ef546d4c57cd2b288879c7ceac38788d99c8d7f4c041cbf66e2659  strategy.md --
 
   <section hidden aria-labelledby="questions-title">
     <h2 id="questions-title">Four takeaways to debate for trustworthy search</h2>
-    <p class="deckline">Translating Lean 4 (task spec + sound oracle) back to verifier-free agentic search:</p>
+    <p class="deckline">What Lean 4 separates when a sound oracle checks every attempt:</p>
     <ol class="qrows">
-      <li><div class="qnum"><span style="display:inline;font:inherit;color:inherit;margin:0;white-space:nowrap">91–93% <small>vs</small> 46–55%</span><span>pre-gen difficulty vs token confidence</span></div><div><p class="stance-claim">Prompt states route task difficulty (91–93%); output confidence cannot verify answers (46–55%).</p><p class="qopen"><b>Debate:</b> Prompt familiarity from pretraining, or self-knowledge?</p></div></li>
-      <li><div class="qnum">62–67%<span>5-word agreement (+10/94 on DeepSeek)</span></div><div><p class="stance-claim">Consensus outranks log-probs, yet echoes rather than verifies.</p><p class="qopen"><b>Debate:</b> When does agreement track truth vs shared failure (still 27 of 94 missed)?</p></div></li>
-      <li><div class="qnum">10 <small>of</small> 60<span>disproved · 0/60 true controls</span></div><div><p class="stance-claim">Unfaithful specs create phantom failures even under sound verifiers.</p><p class="qopen"><b>Debate:</b> Should benchmarks run spec refutation as preprocessing?</p></div></li>
-      <li><div class="qnum">36 <small>vs</small> 79<span>continue vs fresh · repair 7.5% vs 6.4%</span></div><div><p class="stance-claim">Failed prefixes stall recovery, and cross-attempt error shifts vanish within a proof.</p><p class="qopen"><b>Debate:</b> Should agents reset bad trajectories rather than patching them?</p></div></li>
+      <li><div class="qnum"><span style="display:inline;font:inherit;color:inherit;margin:0;white-space:nowrap">91–93% <small>vs</small> 46–55%</span><span>pre-gen difficulty vs token confidence</span></div><div><p class="stance-claim">Pre-generation routing beats post-hoc token confidence.</p><p class="qopen"><b>Debate:</b> Prompt familiarity from pretraining, or self-knowledge?</p></div></li>
+      <li><div class="qnum">62–67%<span>5-word agreement (+10/94 on DeepSeek)</span></div><div><p class="stance-claim">Consensus outranks log-probs, yet echoes rather than verifies.</p><p class="qopen"><b>Debate:</b> When does agreement amplify shared mistakes instead of truth?</p></div></li>
+      <li><div class="qnum">10 <small>of</small> 60<span>disproved · 0/60 false alarms</span></div><div><p class="stance-claim">Broken statements mislead sound verifiers unless tested first.</p><p class="qopen"><b>Debate:</b> Should benchmarks run spec refutation as preprocessing?</p></div></li>
+      <li><div class="qnum">36 <small>vs</small> 79<span>continue vs fresh · repair 7.5% vs 6.4%</span></div><div><p class="stance-claim">Local error signals flag failure without buying repair.</p><p class="qopen"><b>Debate:</b> Are internal failure signals purely retrospective?</p></div></li>
     </ol>
     <p class="closing-note">Code, slides, and Lean 4 disproof certificates: <strong>github.com/Jun2028/LeanSignal</strong> · Questions?</p>
   </section>
