@@ -5396,7 +5396,7 @@ cc66a977c1ef546d4c57cd2b288879c7ceac38788d99c8d7f4c041cbf66e2659  strategy.md --
       <div class="evolve-arr" aria-hidden="true">→</div>
       <div class="evolve-step"><strong>2 · Evolve the formula</strong><span>An LLM mutates symbolic scores over log-probs, Lean progress, goals, and length to rank promising proofs.</span></div>
       <div class="evolve-arr" aria-hidden="true">→</div>
-      <div class="evolve-step"><strong>3 · Redeploy online</strong><span>Use the evolved formula to pick which failed proof gets the next edit (up to 1,000 steps per theorem).</span></div>
+      <div class="evolve-step"><strong>3 · Run live search</strong><span>Use the evolved formula to pick which failed proof gets the next edit (up to 1,000 steps per theorem).</span></div>
     </div>
     <div class="evolve-layout">
       <figure>
@@ -5459,12 +5459,12 @@ cc66a977c1ef546d4c57cd2b288879c7ceac38788d99c8d7f4c041cbf66e2659  strategy.md --
             <text x="668" y="107">113</text>
           </g>
         </svg>
-        <figcaption class="caption">Online redeployment on miniF2F-valid (244 theorems, GPT-5.4-mini). A fixed weakest-window log-prob heuristic reached 111.</figcaption>
+        <figcaption class="caption">Live search on the same 244 miniF2F-valid theorems (GPT-5.4-mini). A fixed weakest-window log-prob heuristic reached 111.</figcaption>
       </figure>
       <div class="evolve-right">
         <div class="card accent">
           <h3>What the evolved score bought</h3>
-          <p>Offline proof-ranking AUC jumped from <strong>0.705 to 0.812</strong>. Online, it found shared proofs <strong>25 iterations faster</strong> on average (29 faster vs 7 slower).</p>
+          <p>On saved logs, proof-ranking AUC jumped from <strong>0.705 to 0.812</strong>. In live search, it found shared proofs <strong>25 steps faster</strong> on average (29 faster vs 7 slower).</p>
         </div>
         <div class="card warn">
           <h3>Where it hit the wall</h3>
