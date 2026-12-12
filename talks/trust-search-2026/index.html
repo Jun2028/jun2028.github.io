@@ -5737,25 +5737,25 @@ cc66a977c1ef546d4c57cd2b288879c7ceac38788d99c8d7f4c041cbf66e2659  strategy.md --
           <th scope="row">1 · Before writing</th>
           <td>Hidden state at the end of the prompt</td>
           <td>Never solved vs solved, ranked right in <strong class="good">92%</strong> Goedel, <strong class="good">93%</strong> DeepSeek; base Qwen3-8B <strong>91%</strong>; statement text <strong>86%</strong></td>
-          <td>Reads how hard the theorem is; proof training adds nothing measurable.</td>
+          <td>The prompt state reads theorem difficulty; proof training adds nothing measurable.</td>
         </tr>
         <tr>
           <th scope="row">2 · After writing</th>
           <td>Token scores, probe; length; agreement</td>
           <td>Passing vs failing proof, ranked right in <strong class="bad">46–55%</strong>; length <strong>57%</strong>; agreement <strong class="good">62–67%</strong></td>
-          <td>Keeping the attempt most like the others: 67 vs 57 of 94 solved with DeepSeek; with Goedel the gain could be luck.</td>
+          <td>Pool agreement selects 67 vs 57 of 94 on DeepSeek; with Goedel, the gain could be luck.</td>
         </tr>
         <tr>
           <th scope="row">3 · At an error</th>
           <td>Token probability, hidden state, attention</td>
           <td>Tactic name <strong class="good">17%</strong> less likely than the same tactic earlier; vs passing attempts, state moves <strong class="good">8–15%</strong> more, attention <strong class="good">0.8–2.3 pts</strong> more to the prompt</td>
-          <td>Marks where a proof breaks; state and attention marks vanish or reverse within one attempt.</td>
+          <td>These marks flag where a proof breaks, yet state and attention shifts vanish or reverse within one attempt.</td>
         </tr>
         <tr>
           <th scope="row">4 · Next move</th>
           <td>Steering retries; asking for a disproof</td>
           <td>Continue <strong class="bad">36</strong> vs fresh <strong>79</strong> of 200; steered repair and search within noise; disproof <strong class="good">10 of 60</strong> mis-formalised, <strong>0 of 60</strong> correct</td>
-          <td>Start fresh. Check the statement itself.</td>
+          <td>Fresh draws beat guided retries, and negation checks expose flawed statements.</td>
         </tr>
       </tbody>
     </table>
