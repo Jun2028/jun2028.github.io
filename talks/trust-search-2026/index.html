@@ -5343,34 +5343,42 @@ cc66a977c1ef546d4c57cd2b288879c7ceac38788d99c8d7f4c041cbf66e2659  strategy.md --
     <p class="deckline">Four ways to act on error signals or Lean’s message after failure. None beats fresh draws or random choice.</p>
     <div class="retry-layout">
       <figure>
-        <svg class="chart" viewBox="0 0 860 474" role="img" aria-label="Four steered decisions against their baselines.">
-<circle cx="420" cy="10" r="6.5" fill="var(--mint)"/><text x="432" y="16" class="tiny">the row’s method</text>
-<circle cx="600" cy="10" r="6" fill="var(--background)" stroke="var(--ink)" stroke-width="2.2"/><text x="612" y="16" class="tiny">baseline</text>
-<line x1="410.0" y1="36" x2="410.0" y2="424" class="grid"/><text x="410.0" y="444" class="tiny" text-anchor="middle">0%</text>
-<line x1="506.7" y1="36" x2="506.7" y2="424" class="grid"/><text x="506.7" y="444" class="tiny" text-anchor="middle">20%</text>
-<line x1="603.3" y1="36" x2="603.3" y2="424" class="grid"/><text x="603.3" y="444" class="tiny" text-anchor="middle">40%</text>
-<line x1="700.0" y1="36" x2="700.0" y2="424" class="grid"/><text x="700.0" y="444" class="tiny" text-anchor="middle">60%</text>
-<text x="555" y="466" class="axis-note" text-anchor="middle">share that passes Lean</text>
-<text x="0" y="78.0" class="label" style="fill:var(--ink)">Continue from the rejected line</text><text x="0" y="97.0" class="axis-note">Goedel · 200 rejected attempts, miniF2F test</text><text x="0" y="114.0" class="axis-note">baseline: fresh draws</text>
-<line x1="497.0" y1="84.0" x2="600.9" y2="84.0" stroke="var(--ink)" stroke-width="2" opacity=".35"/>
-<circle cx="600.9" cy="84.0" r="6" fill="var(--background)" stroke="var(--ink)" stroke-width="2.2"/>
-<circle cx="497.0" cy="84.0" r="7.5" fill="var(--mint)"/>
-<text x="614.9" y="89.0" class="tiny" style="font-weight:700">36 vs 79 solved</text>
-<text x="0" y="174.0" class="label" style="fill:var(--ink)">Rewrite, shown Lean’s error</text><text x="0" y="193.0" class="axis-note">Goedel · 826 failed attempts</text><text x="0" y="210.0" class="axis-note">baseline: one fresh draw (estimated)</text>
-<line x1="439.3" y1="180.0" x2="460.6" y2="180.0" stroke="var(--ink)" stroke-width="2" opacity=".35"/>
-<circle cx="460.6" cy="180.0" r="6" fill="var(--background)" stroke="var(--ink)" stroke-width="2.2" stroke-dasharray="3 2"/>
-<circle cx="439.3" cy="180.0" r="7.5" fill="var(--mint)"/>
-<text x="474.6" y="185.0" class="tiny" style="font-weight:700">50 vs ≈86 pass</text>
-<text x="0" y="270.0" class="label" style="fill:var(--ink)">Repair the most confident failed proof</text><text x="0" y="289.0" class="axis-note">304 failed proofs, 67 theorems</text><text x="0" y="306.0" class="axis-note">baseline: a random one</text>
-<line x1="440.8" y1="276.0" x2="446.1" y2="276.0" stroke="var(--ink)" stroke-width="2" opacity=".35"/>
-<circle cx="440.8" cy="276.0" r="6" fill="var(--background)" stroke="var(--ink)" stroke-width="2.2"/>
-<circle cx="446.1" cy="276.0" r="7.5" fill="var(--mint)"/>
-<text x="460.1" y="281.0" class="tiny" style="font-weight:700">7.5% vs 6.4%</text>
-<text x="0" y="366.0" class="label" style="fill:var(--ink)">Extra tactic samples to the likeliest state</text><text x="0" y="385.0" class="axis-note">472 tactic tree searches</text><text x="0" y="402.0" class="axis-note">baseline: a random state</text>
-<line x1="667.0" y1="372.0" x2="673.2" y2="372.0" stroke="var(--ink)" stroke-width="2" opacity=".35"/>
-<circle cx="667.0" cy="372.0" r="6" fill="var(--background)" stroke="var(--ink)" stroke-width="2.2"/>
-<circle cx="673.2" cy="372.0" r="7.5" fill="var(--mint)"/>
-<text x="687.2" y="377.0" class="tiny" style="font-weight:700">257 vs 251 solved</text>
+        <svg class="chart" viewBox="0 0 860 474" role="img" aria-label="Four steered decisions against their plain baselines as paired horizontal bars.">
+<rect x="370" y="3" width="18" height="12" rx="2" fill="var(--mint)"/><text x="396" y="15" class="tiny" style="font-weight:650;fill:var(--mint)">Steered method</text>
+<rect x="546" y="3" width="18" height="12" rx="2" fill="#cfd7d3" stroke="var(--muted)" stroke-width="1"/><text x="572" y="15" class="tiny" style="fill:var(--muted)">Plain baseline</text>
+<line x1="370.0" y1="36" x2="370.0" y2="424" class="grid"/><text x="370.0" y="444" class="tiny" text-anchor="middle">0%</text>
+<line x1="460.0" y1="36" x2="460.0" y2="424" class="grid"/><text x="460.0" y="444" class="tiny" text-anchor="middle">20%</text>
+<line x1="550.0" y1="36" x2="550.0" y2="424" class="grid"/><text x="550.0" y="444" class="tiny" text-anchor="middle">40%</text>
+<line x1="640.0" y1="36" x2="640.0" y2="424" class="grid"/><text x="640.0" y="444" class="tiny" text-anchor="middle">60%</text>
+<text x="505" y="466" class="axis-note" text-anchor="middle">Share that passes Lean</text>
+
+<text x="0" y="80" class="label" style="fill:var(--ink);font-weight:600">Continue from the rejected line</text>
+<text x="0" y="100" class="axis-note">Goedel · 200 rejected attempts, miniF2F test</text>
+<rect x="370" y="64" width="81.0" height="18" rx="2" fill="var(--mint)"/>
+<text x="459" y="78" class="tiny" style="font-weight:700;fill:var(--mint)">36 (18%)</text>
+<rect x="370" y="87" width="177.8" height="18" rx="2" fill="#cfd7d3"/>
+<text x="556" y="101" class="tiny" style="fill:var(--muted)"><tspan style="font-weight:700;fill:var(--ink)">79</tspan> (40%) · fresh draws</text>
+
+<text x="0" y="176" class="label" style="fill:var(--ink);font-weight:600">Rewrite, shown Lean’s error</text>
+<text x="0" y="196" class="axis-note">Goedel · 826 failed attempts</text>
+<rect x="370" y="160" width="27.2" height="18" rx="2" fill="var(--mint)"/>
+<text x="405" y="174" class="tiny" style="font-weight:700;fill:var(--mint)">50 (6.1%)</text>
+<rect x="370" y="183" width="47.2" height="18" rx="2" fill="#e5eae7" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="4 2"/>
+<text x="425" y="197" class="tiny" style="fill:var(--muted)"><tspan style="font-weight:700;fill:var(--ink)">≈86</tspan> (10.5%) · fresh draw est.</text>
+
+<text x="0" y="272" class="label" style="fill:var(--ink);font-weight:600">Repair most confident failed proof</text>
+<text x="0" y="292" class="axis-note">304 failed proofs, 67 theorems</text>
+<rect x="370" y="256" width="33.6" height="18" rx="2" fill="var(--mint)"/>
+<text x="412" y="270" class="tiny" style="font-weight:700;fill:var(--mint)">7.5%</text>
+<rect x="370" y="279" width="28.7" height="18" rx="2" fill="#cfd7d3"/>
+<text x="407" y="293" class="tiny" style="fill:var(--muted)"><tspan style="font-weight:700;fill:var(--ink)">6.4%</tspan> · random proof</text>
+
+<text x="0" y="368" class="label" style="fill:var(--ink);font-weight:600">Extra samples to likeliest state</text>
+<text x="0" y="388" class="axis-note">472 tactic tree searches</text>
+<rect x="370" y="352" width="245.0" height="18" rx="2" fill="var(--mint)"/>
+<text x="623" y="366" class="tiny" style="font-weight:700;fill:var(--mint)">257 (54%)</text>
+<rect x="370" y="375" width="239.3" height="18" rx="2" fill="#cfd7d3"/>
+<text x="617" y="389" class="tiny" style="fill:var(--muted)"><tspan style="font-weight:700;fill:var(--ink)">251</tspan> (53%) · random state</text>
 </svg>
       </figure>
       <div class="retry-right">
