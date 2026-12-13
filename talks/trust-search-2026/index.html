@@ -265,7 +265,7 @@ cc66a977c1ef546d4c57cd2b288879c7ceac38788d99c8d7f4c041cbf66e2659  strategy.md --
 
   <section hidden aria-labelledby="loop-title">
     <h2 id="loop-title">Proof search as four decisions</h2>
-    <p class="deckline">Lean 4 gives every attempt a sound verdict. We test what internals know across search, and what to do when they run out.</p>
+    <p class="deckline">Lean 4 is a strict proof compiler that checks every logical step. We test what internals know across search, and what to do when they run out.</p>
     <svg class="chart loop" viewBox="0 0 1152 162" role="img" aria-label="A theorem (decision 1) goes to the LLM prover, which writes N attempts. Lean 4 checks them (decision 2). Rejected proofs fail at a line (decision 3), and when search stalls you steer, redraw fresh, or test ¬P (decision 4).">
       <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10Z" fill="var(--reference)"/></marker></defs>
       <g fill="none" stroke="var(--reference)" stroke-width="2" marker-end="url(#arrow)">
@@ -5783,7 +5783,7 @@ cc66a977c1ef546d4c57cd2b288879c7ceac38788d99c8d7f4c041cbf66e2659  strategy.md --
 
   <section hidden aria-labelledby="questions-title">
     <h2 id="questions-title">Four takeaways to debate for trustworthy search</h2>
-    <p class="deckline">What Lean 4’s sound oracle separates across a full proof search.</p>
+    <p class="deckline">What Lean 4’s exact proof checker separates across a full proof search.</p>
     <ol class="qrows">
       <li><div class="qnum"><span style="display:inline;font:inherit;color:inherit;margin:0;white-space:nowrap">91–93% <small>vs</small> 46–55%</span><span>pre-gen difficulty vs proof truth</span></div><div><p class="stance-claim">Internals route problem difficulty, not proof truth.</p><p class="qopen"><b>Debate</b> · Pretraining familiarity, or prover self-knowledge?</p></div></li>
       <li><div class="qnum">62–67%<span>5-word agreement (+10/94 on DeepSeek)</span></div><div><p class="stance-claim">Consensus outranks log-probs, yet echoes rather than verifies.</p><p class="qopen"><b>Debate</b> · When does agreement amplify shared mistakes instead of truth?</p></div></li>
