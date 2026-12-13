@@ -212,6 +212,8 @@
   .qrows p.qopen { font-size: 1.14rem; line-height: 1.28; color: var(--muted); margin-top: .26rem; }
   .qrows p.qopen b { color: var(--mint); margin-right: .12rem; }
   .closing-note { margin-top: .95rem; font-size: 1.14rem; color: var(--muted); }
+  .ack-note { margin-top: .38rem; font-size: .92rem; line-height: 1.32; color: var(--reference); }
+  .ack-note strong { color: var(--muted); font-weight: 650; }
   footer { position: absolute; z-index: 2; inset: auto 4rem .8rem; display: flex; align-items: center; justify-content: space-between; gap: .8rem; font-size: .92rem; color: #6b7a74; }
   footer::before { content: ""; flex: 1; border-top: 1px solid var(--rule); }
   nav { display: flex; gap: .2rem; }
@@ -5789,6 +5791,7 @@ cc66a977c1ef546d4c57cd2b288879c7ceac38788d99c8d7f4c041cbf66e2659  strategy.md --
       <li><div class="qnum">10 <small>of</small> 60<span>disproved · 0/60 false alarms · 8/60 vs 1/188</span></div><div><p class="stance-claim">When search stalls, Lean-checked disproof beats blind resampling.</p><p class="qopen"><b>Next</b> · Build prove-or-disprove loops that flip to ¬P once retries stall, beyond static pre-filters.</p></div></li>
     </ol>
     <p class="closing-note">Code, slides, and Lean 4 disproof certificates at <strong>github.com/Jun2028/LeanSignal</strong> · Questions?</p>
+    <p class="ack-note"><strong>Acknowledgements</strong> · Advised by Prof. YANG Liu and Prof. AN Xinliang (NUS).<br>Supported by the National Research Foundation, Singapore, under the NRF Fellowship (Project No. NRF-NRFF17-2025-0006).</p>
   </section>
 
   <section hidden aria-labelledby="evolve-title">
