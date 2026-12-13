@@ -5238,11 +5238,11 @@ cc66a977c1ef546d4c57cd2b288879c7ceac38788d99c8d7f4c041cbf66e2659  strategy.md --
   </section>
 
   <section hidden aria-labelledby="state-title">
-    <h2 id="state-title">State and attention move too, as shallow uncoupled traces</h2>
-    <p class="deckline">Hidden state and prompt attention also shift at rejected lines vs passing proofs. Under same-proof controls both disappear, and token, state, and attention do not move together.</p>
+    <h2 id="state-title">State and attention look like error signals, until controlled</h2>
+    <p class="deckline">At first glance both shift at rejected lines vs passing proofs. Compare the same tactic earlier in the same proof, and both vanish or reverse. Token, state, and attention also fire independently.</p>
     <div class="err-combined">
       <div class="err-col">
-        <h3>Hidden-state move · +8–15% vs passing attempts</h3>
+        <h3>Hidden-state move · rejected vs controls</h3>
         <svg class="chart" viewBox="0 0 495 292" role="img" aria-label="Ratio of hidden-state change, rejected over three comparisons, per prover.">
 <text x="0" y="16" class="tiny" style="font-weight:650">Rejected ÷ comparison</text>
 <circle cx="250" cy="11" r="6" fill="var(--ink)"/><text x="260" y="16" class="tiny">Goedel</text>
@@ -5272,7 +5272,7 @@ cc66a977c1ef546d4c57cd2b288879c7ceac38788d99c8d7f4c041cbf66e2659  strategy.md --
         <p class="caption">Across all four miniF2F splits (1,964 vs 3,529 attempts), state moves 8–15% further at rejected lines. DeepSeek’s gap disappears at equal length, and both vanish against the same tactic earlier in the same proof.</p>
       </div>
       <div class="err-col">
-        <h3>Attention to prompt · +0.8 to +2.3 pts vs passing</h3>
+        <h3>Prompt attention · rejected vs passing</h3>
         <svg class="chart" viewBox="0 0 630 256" role="img" aria-label="Rejected and accepted attention to prompt instructions across five sets.">
 <text x="0.00" y="18.00" class="region" text-anchor="start">Share on the prompt before the theorem (%)</text>
 <circle cx="396.00" cy="36.00" r="5" fill="var(--pass)"/>
@@ -5722,7 +5722,7 @@ cc66a977c1ef546d4c57cd2b288879c7ceac38788d99c8d7f4c041cbf66e2659  strategy.md --
             <dt>Textbook</dt><dd>Any prime divisor of x⁴ − x² + 1 is 1 modulo 12.</dd>
             <dt>Lean</dt><dd><code>∀ {p x : ℤ}, Prime p → p ∣ x^4 − x^2 + 1 → p ≡ 1 [ZMOD 12]</code></dd>
             <dt>Gap</dt><dd>p ranges over all integers, so −13 counts as a prime.</dd>
-            <dt>Disproof</dt><dd class="bad">x = 2: −13 divides 13, but −13 ≢ 1 (mod 12).</dd>
+            <dt>Disproof</dt><dd class="bad">At x = 2, −13 divides 13, but −13 ≢ 1 (mod 12).</dd>
           </dl>
         </div>
         <h3 class="false-list-title">All 10, with Goedel’s counterexample</h3>
@@ -5767,7 +5767,7 @@ cc66a977c1ef546d4c57cd2b288879c7ceac38788d99c8d7f4c041cbf66e2659  strategy.md --
           <th scope="row">3 · At an error</th>
           <td>Token probability, hidden state, attention</td>
           <td>Tactic name <strong class="good">17%</strong> less likely than the same tactic earlier. Vs passing attempts, state moves <strong class="good">8–15%</strong> more and attention <strong class="good">0.8–2.3 pts</strong> more to the prompt.</td>
-          <td>Token hesitation holds locally (−17%), yet state &amp; attention vanish within one proof. Friction, not a detector.</td>
+          <td>Token hesitation holds locally (−17%), yet state &amp; attention vanish or reverse within one proof. Friction, not a detector.</td>
         </tr>
         <tr>
           <th scope="row">4 · When search stalls</th>
@@ -5784,7 +5784,7 @@ cc66a977c1ef546d4c57cd2b288879c7ceac38788d99c8d7f4c041cbf66e2659  strategy.md --
     <p class="deckline">Each finding points directly to a concrete next step for trustworthy proof search.</p>
     <ol class="qrows">
       <li><div class="qnum">91–93%<span>pre-gen difficulty (+38/+33)</span></div><div><p class="stance-claim">Prompt states already route compute well, even from a base model.</p><p class="qopen"><b>Next</b> · Use an open base model to route closed or larger provers, and test where familiarity fails on novel theorems.</p></div></li>
-      <li><div class="qnum"><span style="display:inline;font:inherit;color:inherit;margin:0;white-space:nowrap">46–55% <small>vs</small> 62–67%</span><span>internals vs pool agreement</span></div><div><p class="stance-claim">Own confidence sits at chance, while pool agreement lifts selection.</p><p class="qopen"><b>Next</b> · Skip log-prob filtering. When checking is costly, rank by pool agreement and study shared-error failure modes.</p></div></li>
+      <li><div class="qnum"><span style="display:inline;font:inherit;color:inherit;margin:0;white-space:nowrap">46–55% <small>vs</small> 62–67%</span><span>internals vs pool agreement</span></div><div><p class="stance-claim">Own confidence sits at chance, while pool agreement lifts selection.</p><p class="qopen"><b>Next</b> · Skip log-prob filtering in Lean. Where verification is slow or absent, rank by pool agreement and study shared errors.</p></div></li>
       <li><div class="qnum">36 <small>vs</small> 79<span>continue vs fresh · repair 7.5% vs 6.4%</span></div><div><p class="stance-claim">Continuing from a failed prefix traps the prover. Fresh draws win.</p><p class="qopen"><b>Next</b> · Build patch-vs-restart controllers that spot dead-end plans early instead of blindly editing at the error line.</p></div></li>
       <li><div class="qnum">10 <small>of</small> 60<span>disproved · 0/60 false alarms · 8/60 vs 1/188</span></div><div><p class="stance-claim">When search stalls, Lean-checked disproof beats blind resampling.</p><p class="qopen"><b>Next</b> · Build prove-or-disprove loops that flip to ¬P once retries stall, beyond static pre-filters.</p></div></li>
     </ol>
@@ -5867,7 +5867,7 @@ cc66a977c1ef546d4c57cd2b288879c7ceac38788d99c8d7f4c041cbf66e2659  strategy.md --
       <div class="evolve-right">
         <div class="card accent">
           <h3>What it did on saved logs</h3>
-          <p>An 8-feature linear scorer (heaviest on Lean progress vs step and tail confidence vs length) raised saved-log AUC from <strong>0.705 to 0.812</strong> and found shared proofs <strong>25 steps faster</strong> (29 vs 7).</p>
+          <p>An 8-feature linear scorer (heaviest on Lean progress vs step and tail confidence vs length) raised saved-log AUC from <strong>0.705 to 0.812</strong> and found shared proofs <strong>25 steps faster</strong> on average (faster on 29, slower on 7).</p>
         </div>
         <div class="card warn">
           <h3>Why it was not worth it</h3>
