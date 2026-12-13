@@ -5780,13 +5780,13 @@ cc66a977c1ef546d4c57cd2b288879c7ceac38788d99c8d7f4c041cbf66e2659  strategy.md --
   </section>
 
   <section hidden aria-labelledby="questions-title">
-    <h2 id="questions-title">Four takeaways to debate for trustworthy search</h2>
-    <p class="deckline">What Lean 4’s exact proof checker separates across a full proof search.</p>
+    <h2 id="questions-title">Four future directions grounded in these results</h2>
+    <p class="deckline">Each finding points directly to a concrete next step for trustworthy proof search.</p>
     <ol class="qrows">
-      <li><div class="qnum"><span style="display:inline;font:inherit;color:inherit;margin:0;white-space:nowrap">91–93% <small>vs</small> 46–55%</span><span>pre-gen difficulty vs proof truth</span></div><div><p class="stance-claim">Internals route problem difficulty, not proof truth.</p><p class="qopen"><b>Debate</b> · Pretraining familiarity, or prover self-knowledge?</p></div></li>
-      <li><div class="qnum">62–67%<span>5-word agreement (+10/94 on DeepSeek)</span></div><div><p class="stance-claim">Consensus outranks log-probs, yet echoes rather than verifies.</p><p class="qopen"><b>Debate</b> · When does agreement amplify shared mistakes instead of truth?</p></div></li>
-      <li><div class="qnum">36 <small>vs</small> 79<span>continue vs fresh · repair 7.5% vs 6.4%</span></div><div><p class="stance-claim">Local error flinches don’t buy repair. Fresh draws win.</p><p class="qopen"><b>Debate</b> · Are internal failure traces purely retrospective?</p></div></li>
-      <li><div class="qnum">10 <small>of</small> 60<span>disproved · 0/60 false alarms · 8/60 vs 1/188</span></div><div><p class="stance-claim">When search stalls, test the statement, not just the solver.</p><p class="qopen"><b>Debate</b> · Should proof search and benchmarks run ¬P checks before burning more retries?</p></div></li>
+      <li><div class="qnum">91–93%<span>pre-gen difficulty (+38/+33)</span></div><div><p class="stance-claim">Prompt states already route compute well, even from a base model.</p><p class="qopen"><b>Next</b> · Lightweight pre-generation routers to pick draw budget and model size.</p></div></li>
+      <li><div class="qnum"><span style="display:inline;font:inherit;color:inherit;margin:0;white-space:nowrap">46–55% <small>vs</small> 62–67%</span><span>internals vs pool agreement</span></div><div><p class="stance-claim">Own confidence sits at chance, while pool agreement lifts selection.</p><p class="qopen"><b>Next</b> · Verifier-trained proof rankers or multi-model consensus instead of self-confidence.</p></div></li>
+      <li><div class="qnum">36 <small>vs</small> 79<span>continue vs fresh · repair 7.5% vs 6.4%</span></div><div><p class="stance-claim">Continuing from a failed prefix traps the prover. Fresh draws win.</p><p class="qopen"><b>Next</b> · Train directly on backtrack-and-repair traces, or schedule diverse fresh rollouts.</p></div></li>
+      <li><div class="qnum">10 <small>of</small> 60<span>disproved · 0/60 false alarms · 8/60 vs 1/188</span></div><div><p class="stance-claim">When search stalls, Lean-checked disproof beats blind resampling.</p><p class="qopen"><b>Next</b> · Dual prove-and-disprove search loops and automated ¬P benchmark audits.</p></div></li>
     </ol>
     <p class="closing-note">Code, slides, and Lean 4 disproof certificates at <strong>github.com/Jun2028/LeanSignal</strong> · Questions?</p>
   </section>
