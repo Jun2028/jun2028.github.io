@@ -555,7 +555,7 @@
     <div class="max-w-6xl mx-auto">
       <div class="flex flex-wrap items-center justify-between gap-3 mb-6 pb-4 border-b border-slate-800">
         <div class="safe-box">
-          <h2 class="text-xl sm:text-2xl font-extrabold text-white">Seminar Story Arc <em class="em-blue">(20 Coherent Slides)</em></h2>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white">Seminar Story Arc <em class="em-blue">(21 Slides)</em></h2>
           <p class="text-xs sm:text-sm text-slate-400 mt-1">One continuous progression: from the 2026 OpenAI–Hugging Face wake-up call &amp; canonical topologies, through quantitative scaling boundaries and an IGP24 competition case study, to DeepMind’s Ostrom self-governance and scientific discovery workflows.</p>
         </div>
         <button id="btn-grid-close" type="button" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 shrink-0">
@@ -585,12 +585,12 @@
     const ACTS = [
       { id: 0, label: 'Opening & Dilemma', startSlide: 0 },
       { id: 1, label: '1 · When Swarms Work', startSlide: 3 },
-      { id: 2, label: '2 · IGP24 Case Study', startSlide: 5 },
-      { id: 3, label: '3 · Self-Governing Commons', startSlide: 8 },
-      { id: 4, label: '4 · Solvers & Intelligence', startSlide: 16 }
+      { id: 2, label: '2 · IGP24 Case Study', startSlide: 6 },
+      { id: 3, label: '3 · Self-Governing Commons', startSlide: 9 },
+      { id: 4, label: '4 · Solvers & Intelligence', startSlide: 17 }
     ];
 
-    // Precomputed smooth two-peak non-convex search landscape for Slide 5
+    // Precomputed smooth two-peak non-convex search landscape for Slide 6
     const LANDSCAPE_PTS = (() => {
       const pts = [];
       for (let x = 48; x <= 364; x += 4) {
@@ -959,22 +959,100 @@
         `
       },
 
-      // ===================== SLIDE 4: QUANTITATIVE SCALING LAWS (TASK-SPECIFICITY) =====================
+      // ===================== SLIDE 4: WHAT THE AGENTS DID =====================
+      {
+        actId: 1,
+        badge: 'Part 1 · Experimental setup',
+        badgeColor: 'blue',
+        title: 'Which tasks can a team split up?',
+        titleHtml: 'Which tasks can a team <em class="em-blue">split up?</em>',
+        subtitle: 'Kim et al. compared one agent with four team setups on six benchmarks. Each team split the same total reasoning budget that one agent had alone.',
+        source: '<a href="https://arxiv.org/pdf/2512.08296#page=13" target="_blank" rel="noopener noreferrer" class="paper-link">Kim et al., Towards a Science of Scaling Agent Systems · Task descriptions and example runs, pp. 9–14 ↗</a>',
+        notes: 'Take two examples from the study. First, suppose you want to understand a merger. I can go through the company filings while you check the news and a colleague looks at how the business might change. None of us needs to wait for the others to start. Then one person brings the evidence together. Now imagine crafting a wall in Minecraft. You look up the recipe, put the blocks in the right slots and craft the wall. In one team, the manager assigned one agent to look up the recipe, another to check an inventory everyone could already see, and a third to do the crafting. Just assigning the work took several messages. The researchers compared the five setups we just saw, keeping the overall budget fixed. Every exchange between agents uses some of that budget. So what did the extra coordination buy them?',
+        render: () => `
+          <div class="flex-1 flex flex-col gap-4 min-h-0">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 flex-1 min-h-0">
+              <div class="safe-box rounded-xl bg-slate-900/90 border glow-emerald p-5 flex flex-col justify-between gap-3">
+                <div>
+                  <div class="text-xs font-bold uppercase tracking-wider text-emerald-300">Finance Agent · Parallel research</div>
+                  <h2 class="mt-1 text-xl font-bold text-white">Assess a proposed merger</h2>
+                </div>
+                <svg viewBox="0 0 480 154" role="img" aria-label="Agents check regulatory news, company filings and operational impact in parallel. A manager combines their findings." class="w-full max-h-[172px]">
+                  <g fill="none" stroke="#34d399" stroke-width="2">
+                    <path d="M211 24 H241 Q253 24 253 36 V65 Q253 77 265 77 H294 M211 77 H294 M211 130 H241 Q253 130 253 118 V89 Q253 77 265 77"/>
+                    <path d="M286 71 L294 77 L286 83"/>
+                  </g>
+                  <g fill="#0b1e28" stroke="#287e72" stroke-width="1.4">
+                    <rect x="4" y="4" width="207" height="40" rx="8"/>
+                    <rect x="4" y="57" width="207" height="40" rx="8"/>
+                    <rect x="4" y="110" width="207" height="40" rx="8"/>
+                  </g>
+                  <g font-size="13" font-weight="600" fill="#f1f5f9">
+                    <text x="19" y="29"><tspan fill="#6ee7b7">A</tspan><tspan x="42">Check regulatory news</tspan></text>
+                    <text x="19" y="82"><tspan fill="#6ee7b7">B</tspan><tspan x="42">Read company filings</tspan></text>
+                    <text x="19" y="135"><tspan fill="#6ee7b7">C</tspan><tspan x="42">Assess operating risks</tspan></text>
+                  </g>
+                  <rect x="301" y="41" width="175" height="72" rx="10" fill="#064e3b" stroke="#34d399" stroke-width="1.6"/>
+                  <g text-anchor="middle" font-size="14" font-weight="700" fill="#ecfdf5">
+                    <text x="388" y="72">A manager combines</text>
+                    <text x="388" y="91">the findings</text>
+                  </g>
+                </svg>
+                <p class="text-sm leading-relaxed text-slate-200 border-t border-slate-700 pt-3">Each agent can start immediately. The team can check several sources at once before it draws a conclusion.</p>
+              </div>
+              <div class="safe-box rounded-xl bg-slate-900/90 border glow-rose p-5 flex flex-col justify-between gap-3">
+                <div>
+                  <div class="text-xs font-bold uppercase tracking-wider text-rose-300">PlanCraft · Sequential planning</div>
+                  <h2 class="mt-1 text-xl font-bold text-white">Craft a diorite wall in Minecraft</h2>
+                </div>
+                <svg viewBox="0 0 480 154" role="img" aria-label="Look up the recipe, place six blocks in two rows of three and craft the wall. Each step depends on the last." class="w-full max-h-[172px]">
+                  <g fill="#201b2b" stroke="#915065" stroke-width="1.5">
+                    <rect x="4" y="17" width="131" height="120" rx="10"/>
+                    <rect x="174" y="17" width="132" height="120" rx="10"/>
+                    <rect x="345" y="17" width="131" height="120" rx="10"/>
+                  </g>
+                  <g fill="none" stroke="#fda4af" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round">
+                    <path d="M142 77 H166 M159 71 L166 77 L159 83 M313 77 H337 M330 71 L337 77 L330 83"/>
+                    <path d="M50 34 H82 L90 42 V85 H50 Z M82 34 V43 H90 M59 50 H80 M59 60 H80 M59 70 H72"/>
+                    <path d="M379 39 H442 V81 H379 Z M379 53 H442 M379 67 H442 M400 39 V53 M421 39 V53 M390 53 V67 M411 53 V67 M432 53 V67 M400 67 V81 M421 67 V81"/>
+                  </g>
+                  <g fill="#fda4af">
+                    <rect x="208" y="39" width="19" height="19" rx="3"/><rect x="231" y="39" width="19" height="19" rx="3"/><rect x="254" y="39" width="19" height="19" rx="3"/>
+                    <rect x="208" y="62" width="19" height="19" rx="3"/><rect x="231" y="62" width="19" height="19" rx="3"/><rect x="254" y="62" width="19" height="19" rx="3"/>
+                  </g>
+                  <g text-anchor="middle" font-size="13" font-weight="600" fill="#fff1f2">
+                    <text x="69" y="113">Find the recipe</text><text x="240" y="113">Place six blocks</text><text x="410" y="113">Craft the wall</text>
+                  </g>
+                </svg>
+                <p class="text-sm leading-relaxed text-slate-200 border-t border-slate-700 pt-3">Moving a block changes the inventory. Each step needs the latest state, so handing off the task adds work.</p>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 rounded-xl bg-slate-950/70 border border-slate-700 p-4 text-[13.5px] leading-snug text-slate-300">
+              <div><strong class="block mb-1 text-sky-300">BrowseComp-Plus</strong>Combine clues from several websites to answer a question.</div>
+              <div><strong class="block mb-1 text-sky-300">WorkBench</strong>Use office tools to manage email and calendars.</div>
+              <div><strong class="block mb-1 text-sky-300">SWE-bench Verified</strong>Fix a reported GitHub issue and run the project’s tests.</div>
+              <div><strong class="block mb-1 text-sky-300">Terminal-Bench</strong>Use a command line to administer a system or train a model.</div>
+            </div>
+          </div>
+        `
+      },
+
+      // ===================== SLIDE 5: QUANTITATIVE SCALING LAWS (TASK-SPECIFICITY) =====================
       {
         actId: 1,
         badge: 'Part 1 · First Principles: Empirical Scaling Laws',
         badgeColor: 'blue',
-        title: 'Swarms Are Strictly Task-Specific: “More Agents” Averages −0.3%',
-        titleHtml: 'Swarms Are Strictly Task-Specific: “More Agents” <em class="em-amber">Averages −0.3%</em>',
-        subtitle: 'Kim et al. (Google Research, DeepMind & MIT, 2026 · 260 configurations at matched tokens): task structure—not headcount—governs scaling.',
-        subtitleHtml: 'In <a href="https://arxiv.org/abs/2512.08296" target="_blank" rel="noopener noreferrer" class="paper-link font-semibold">Kim et al. (Google Research, DeepMind &amp; MIT, 2026) ↗</a> (260 runs at matched tokens), task structure—not headcount—governs scaling.',
+        title: 'Teams gained up to 80.8% on finance and lost up to 70% on crafting',
+        titleHtml: 'Teams gained up to <em class="em-emerald">80.8% on finance</em> and lost up to <em class="em-rose">70% on crafting</em>',
+        subtitle: 'Kim et al. tested 260 configurations across three model families. The overall mean was −0.3% relative to a single agent.',
+        subtitleHtml: '<a href="https://arxiv.org/pdf/2512.08296#page=13" target="_blank" rel="noopener noreferrer" class="paper-link font-semibold">Kim et al. ↗</a> tested 260 configurations across three model families. The overall mean was <strong class="text-amber-200">−0.3%</strong> relative to a single agent.',
         source: '<a href="https://arxiv.org/abs/2512.08296" target="_blank" rel="noopener noreferrer" class="paper-link">Kim et al. (Google Research, DeepMind & MIT), Towards a Science of Scaling Agent Systems (arXiv:2512.08296, 2026) ↗</a>',
-        notes: 'Now let’s ask our first scientific question: should we put an AI swarm on everything? Absolutely not. Both whether to use multiple agents and which of those five topologies wins are strictly task-specific. Across 260 controlled configurations and three frontier model families at matched total token budgets, Google Research, DeepMind, and MIT found that multi-agent systems average a net gain of negative 0.3%! Look at the centered bar chart: that near-zero mean hides +80.8% gains on cleanly decomposable analysis alongside -70.0% collapses across every multi-agent topology on sequential state planning. Three quantitative boundaries govern when multi-agent scaling works: the ~45% solo-capability threshold, 17.2× unverified error cascades, and 87% out-of-sample predictability from task structure.',
+        notes: 'The average was almost zero. You’d miss the main result if you stopped there. On the finance benchmark, a manager combining several agents’ findings raised the average score from about 35 to 63 out of 100. The green bar shows the relative gain over the solo score. On web research, agents talking directly to each other gained much less. And on the crafting tasks, every team setup lost to a single agent. Independent agents did worst. Even the best team scored about 39 percent below the solo baseline. These bars describe whole benchmarks. The merger and the wall were examples of what the agents did. For a research workflow, ask which pieces we can work on at the same time and which need the result of the previous step. That tells us where a handoff might cost more than it buys.',
         render: () => `
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 flex-1 min-h-0 items-stretch">
             <!-- Left SVG Chart (Centered Vertically & Horizontally) -->
             <div class="lg:col-span-7 safe-box rounded-xl bg-slate-900/90 border glow-blue p-5 flex flex-col justify-between gap-3">
-              <div class="flex flex-wrap items-center justify-between gap-2"><span class="text-xs font-bold uppercase tracking-wider text-sky-300">Multi-Agent Gain vs. Single Agent (Matched Tokens)</span><a href="https://arxiv.org/abs/2512.08296" target="_blank" rel="noopener noreferrer" class="cite-chip">Kim et al. ’26 ↗</a></div>
+              <div class="flex flex-wrap items-center justify-between gap-2"><span class="text-xs font-bold uppercase tracking-wider text-sky-300">Relative change in score vs. one agent</span><a href="https://arxiv.org/abs/2512.08296" target="_blank" rel="noopener noreferrer" class="cite-chip">Kim et al. ’26 ↗</a></div>
               <div class="flex-1 min-h-0 flex items-center justify-center">
                 <svg viewBox="0 0 510 238" class="w-full h-auto max-h-[340px]">
                   <line x1="178" y1="26" x2="178" y2="210" stroke="#1e293b" stroke-width="1" />
@@ -987,29 +1065,29 @@
 
                   <!-- Row 1: +80.8% -->
                   <line x1="166" y1="49" x2="306" y2="49" stroke="#1e293b" stroke-width="1" stroke-dasharray="2,3" />
-                  <text x="158" y="46" text-anchor="end" font-size="10.2" font-weight="700" fill="#f8fafc">Decomposable Analysis</text>
-                  <text x="158" y="59" text-anchor="end" font-size="8.6" fill="#94a3b8">Independent sub-parts merged</text>
+                  <text x="158" y="46" text-anchor="end" font-size="10.2" font-weight="700" fill="#f8fafc">Finance Agent</text>
+                  <text x="158" y="59" text-anchor="end" font-size="8.6" fill="#94a3b8">Centralized team · financial research</text>
                   <rect x="306" y="36" width="129" height="26" rx="5" fill="#065f46" stroke="#34d399" stroke-width="1.8" filter="url(#glow-soft)" />
                   <text x="443" y="53" font-size="11.2" font-weight="800" fill="#6ee7b7">+80.8%</text>
 
                   <!-- Row 2: +9.2% -->
                   <line x1="166" y1="97" x2="306" y2="97" stroke="#1e293b" stroke-width="1" stroke-dasharray="2,3" />
-                  <text x="158" y="94" text-anchor="end" font-size="10.2" font-weight="700" fill="#f8fafc">Open Search &amp; Discovery</text>
-                  <text x="158" y="107" text-anchor="end" font-size="8.6" fill="#94a3b8">Broad multi-path exploration</text>
-                  <rect x="306" y="84" width="18" height="26" rx="4" fill="#1e3a8a" stroke="#60a5fa" stroke-width="1.8" filter="url(#glow-soft)" />
+                  <text x="158" y="94" text-anchor="end" font-size="10.2" font-weight="700" fill="#f8fafc">BrowseComp-Plus</text>
+                  <text x="158" y="107" text-anchor="end" font-size="8.6" fill="#94a3b8">Decentralized team · web search</text>
+                  <rect x="306" y="84" width="14.72" height="26" rx="4" fill="#1e3a8a" stroke="#60a5fa" stroke-width="1.8" filter="url(#glow-soft)" />
                   <text x="332" y="101" font-size="11" font-weight="800" fill="#93c5fd">+9.2%</text>
 
                   <!-- Row 3: -0.3% -->
                   <line x1="166" y1="145" x2="306" y2="145" stroke="#1e293b" stroke-width="1" stroke-dasharray="2,3" />
-                  <text x="158" y="142" text-anchor="end" font-size="10.2" font-weight="600" fill="#cbd5e1">All Interactive Benchmarks</text>
-                  <text x="158" y="155" text-anchor="end" font-size="8.6" fill="#94a3b8">Grand mean across 260 runs</text>
-                  <rect x="303" y="132" width="4" height="26" rx="2" fill="#94a3b8" />
+                  <text x="158" y="142" text-anchor="end" font-size="10.2" font-weight="600" fill="#cbd5e1">All six benchmarks</text>
+                  <text x="158" y="155" text-anchor="end" font-size="8.6" fill="#94a3b8">Mean across team setups</text>
+                  <rect x="305" y="132" width="1" height="26" fill="#94a3b8" />
                   <text x="315" y="149" font-size="10.8" font-weight="700" fill="#fde68a">−0.3%</text>
 
                   <!-- Row 4: -70.0% -->
                   <line x1="166" y1="193" x2="194" y2="193" stroke="#1e293b" stroke-width="1" stroke-dasharray="2,3" />
-                  <text x="158" y="190" text-anchor="end" font-size="10.2" font-weight="700" fill="#f8fafc">Sequential State Planning</text>
-                  <text x="158" y="203" text-anchor="end" font-size="8.6" fill="#94a3b8">Each step depends on prior step</text>
+                  <text x="158" y="190" text-anchor="end" font-size="10.2" font-weight="700" fill="#f8fafc">PlanCraft</text>
+                  <text x="158" y="203" text-anchor="end" font-size="8.6" fill="#94a3b8">Independent agents · crafting</text>
                   <rect x="194" y="180" width="112" height="26" rx="5" fill="#4c0519" stroke="#f43f5e" stroke-width="1.8" filter="url(#glow-soft)" />
                   <text x="314" y="197" font-size="11.2" font-weight="800" fill="#fda4af">−70.0%</text>
 
@@ -1021,7 +1099,7 @@
                 </svg>
               </div>
               <p class="text-[13.5px] text-slate-300 leading-relaxed border-t border-slate-800 pt-2.5">
-                Controlled across <strong>5 architectures</strong> &amp; <strong>3 model families</strong> at equal total tokens: <em class="italic text-slate-200">averaging hides opposite regimes</em>.
+                <strong class="text-rose-200">Every team lost ground on PlanCraft.</strong> The hybrid team came closest to one agent (−39.1%). Independent agents fell furthest behind (−70.0%).
               </p>
             </div>
 
@@ -1029,31 +1107,31 @@
             <div class="lg:col-span-5 flex flex-col justify-between gap-3.5 safe-box">
               <div class="rounded-xl bg-slate-900/90 border border-slate-800 p-4">
                 <div class="flex items-baseline justify-between gap-2">
-                  <span class="text-xs font-bold uppercase tracking-wider text-sky-300">When One Agent Is Already Good</span>
+                  <span class="text-xs font-bold uppercase tracking-wider text-sky-300">Solo success rate</span>
                   <span class="stat-hero em-blue">~45%</span>
                 </div>
                 <p class="text-[13.6px] text-slate-200 mt-1.5 leading-relaxed">
-                  Once a solo agent solves <strong>&gt;45%</strong> of a task alone, adding more agents usually <em class="italic">hurts</em>—message traffic grows fast (~<em>n</em><sup>1.72</sup>) and swamps diversity.
+                  When a solo agent already solved about <strong>45% of cases</strong> or more, teams tended to gain less. This threshold came from these benchmarks.
                 </p>
               </div>
 
               <div class="rounded-xl bg-slate-900/90 border glow-rose p-4">
                 <div class="flex items-baseline justify-between gap-2">
-                  <span class="text-xs font-bold uppercase tracking-wider text-rose-300">Telephone-Game Error Snowball</span>
+                  <span class="text-xs font-bold uppercase tracking-wider text-rose-300">Error amplification</span>
                   <span class="stat-hero em-rose">17.2×</span>
                 </div>
                 <p class="text-[13.6px] text-slate-200 mt-1.5 leading-relaxed">
-                  One wrong early guess multiplies <strong>17.2×</strong> down an unverified agent chain—cut to <strong class="text-emerald-300">4.4×</strong> when an automated check gates each handoff.
+                  Errors spread further when agents worked independently. The measured amplification was <strong>17.2×</strong> the solo baseline, compared with <strong class="text-emerald-300">4.4×</strong> under a manager.
                 </p>
               </div>
 
               <div class="rounded-xl bg-slate-900/90 border border-slate-800 p-4">
                 <div class="flex items-baseline justify-between gap-2">
-                  <span class="text-xs font-bold uppercase tracking-wider text-emerald-300">Predictable Before You Run</span>
+                  <span class="text-xs font-bold uppercase tracking-wider text-emerald-300">Predicting the best setup</span>
                   <span class="stat-hero em-emerald">87%</span>
                 </div>
                 <p class="text-[13.6px] text-slate-200 mt-1.5 leading-relaxed">
-                  Simply measuring how cleanly a task splits into independent pieces predicts the winning setup on <strong>87%</strong> of new tasks.
+                  The model picked the best setup in <strong>87% of test configurations</strong> drawn from these six benchmarks. New domains were outside this test.
                 </p>
               </div>
             </div>
@@ -1061,7 +1139,7 @@
         `
       },
 
-      // ===================== SLIDE 5: MECHANISM — HANDOFF/WRITE CLASHES VS ISOLATED DISCOVERY BRANCHES =====================
+      // ===================== SLIDE 6: MECHANISM — HANDOFF/WRITE CLASHES VS ISOLATED DISCOVERY BRANCHES =====================
       {
         actId: 1,
         badge: 'Part 1 · Mechanism: Why Linear Chains Break vs. How Discovery Compounds',
