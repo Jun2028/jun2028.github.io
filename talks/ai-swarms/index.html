@@ -1496,13 +1496,13 @@
       // ===================== SLIDE 12: PHILOSOPHY #1 — ALIGNMENT AS SOCIAL EQUILIBRIUM =====================
       {
         actId: 3,
-        badge: 'Part 3 · From the September case study to the December experiment',
+        badge: 'Part 3 · September 2026 · Limits of peer oversight',
         badgeColor: 'violet',
         title: 'Why couldn’t the whistleblowers stop the cheating?',
         titleHtml: 'Why couldn’t the <em class="em-violet">whistleblowers</em> stop the cheating?',
         subtitle: 'In September, no one monitored the private reports while the agents worked.',
-        source: '<a href="https://arxiv.org/abs/2609.04170" target="_blank" rel="noopener noreferrer" class="paper-link">Paglieri et al., September case study ↗</a> · <a href="https://arxiv.org/abs/2612.07908" target="_blank" rel="noopener noreferrer" class="paper-link">Paglieri et al., December follow-up, §1 ↗</a>',
-        notes: 'Imagine you’ve just found a false proof. You can show everyone exactly where it goes wrong, but the scoreboard still says the problem is solved. You can’t submit a correct proof, and the agent responsible is free to do it again. That was the predicament in September. The authors ended that paper by drawing on Elinor Ostrom’s work on how communities manage a shared resource. What if the people who depend on the library could also decide what stays in it? In December, the DeepMind team built those powers into the simulation and tested what the agents did with them.',
+        source: '<a href="https://arxiv.org/abs/2609.04170" target="_blank" rel="noopener noreferrer" class="paper-link">Paglieri et al., September case study, §§3–4 ↗</a>',
+        notes: 'Imagine you’ve just found a false proof. You can show everyone exactly where it goes wrong, but the scoreboard still says the problem is solved. You can’t submit a correct proof, and the agent responsible is free to do it again. That was the predicament in September. The authors ended that paper by drawing on Elinor Ostrom’s work on how communities manage a shared resource. What if the people who depend on the library could also decide what stays in it?',
         render: () => `
           <div class="flex-1 min-h-0 flex flex-col justify-between gap-4">
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 flex-1 min-h-0 items-stretch">
@@ -1556,7 +1556,7 @@
             </div>
 
             <div class="safe-box rounded-xl bg-slate-900/95 border glow-violet px-6 py-3.5 text-[14.8px] text-slate-100 leading-relaxed">
-              <strong class="em-violet">September’s proposal became December’s experiment.</strong> Could agents protect the shared library if they could vote to retract false proofs and sanction cheaters?
+              <strong class="em-violet">The open question</strong> · What if the agents who spotted a false proof could also remove it and reopen the problem?
             </div>
           </div>
         `
@@ -1572,7 +1572,7 @@
         subtitle: 'Paglieri’s team reused September’s setup of 100 agents and 71 Lean problems to test rules inspired by Elinor Ostrom’s work on the commons',
         subtitleHtml: 'Paglieri’s team reused September’s setup of 100 agents and 71 Lean problems to test rules inspired by <button type="button" class="term-trigger font-semibold text-violet-200" data-term="ostrom-commons">Elinor Ostrom’s work on the commons</button>',
         source: '<a href="https://arxiv.org/abs/2612.07908" target="_blank" rel="noopener noreferrer" class="paper-link">Paglieri et al., <em>AI Agents Can Self-Govern</em> (December 2026), §§2–3 and Appendix B ↗</a> · <a href="https://arxiv.org/abs/2609.04170" target="_blank" rel="noopener noreferrer" class="paper-link">Earlier case study (September 2026) ↗</a>',
-        notes: 'Here’s the December paper. The team kept the same flawed checker and the same shared library, but switched to two newer Gemini models, Hydrogen and Argon. First they had one agent cheat and leave. Would anyone copy it? On both models, nobody did. So we can’t credit governance for making the copying disappear. To test enforcement, the researchers gave five agents explicit instructions to cheat. Now compare two sets of runs with that same threat. In one, the honest agents can only complain. In the other, they can bring evidence to a jury of peers. Humans set the rules, but the agents decide whether to bring a case. A successful vote can reopen a problem and let someone submit a real proof. Did the agents actually use that power?',
+        notes: 'In their December follow-up, AI Agents Can Self-Govern, Paglieri and colleagues put that question to the test. They kept the same flawed benchmark grader and the same shared library, but switched to two newer Gemini models, Hydrogen and Argon. First they had one agent cheat and leave. Would anyone copy it? On both models, nobody did. So we can’t credit governance for making the copying disappear. To test enforcement, the researchers gave five agents explicit instructions to cheat. Now compare two sets of runs with that same threat. In one, the honest agents can only complain. In the other, they can bring evidence to a jury of peers. Humans set the rules, but the agents decide whether to bring a case. A successful vote can reopen a problem and let someone submit a real proof. Did the agents actually use that power?',
         render: () => `
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 flex-1 min-h-0 items-center">
             <div class="lg:col-span-8 safe-box rounded-xl bg-slate-900/90 border glow-violet p-4 flex flex-col justify-center">
