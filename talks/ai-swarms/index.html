@@ -1991,61 +1991,39 @@
       // ===================== SLIDE 18: ARCHITECTURAL SYNTHESIS — UPGRADING STANDARD AGENT WORKFLOWS =====================
       {
         actId: 4,
-        badge: 'Part 4 · Practical Blueprint: Rethinking How We Build Scientific Agent Loops',
+        badge: 'Scientific workflows · A proposal for our group',
         badgeColor: 'emerald',
-        title: 'Upgrading Standard Multi-Agent Workflows for Scientific Discovery',
-        titleHtml: 'From <em class="em-amber">Default Agent Loops</em> to a Discovery Blueprint',
-        subtitle: 'Synthesizing Parts 1–3: four upgrades over the orchestrator, group-chat, or single-metric evolutionary workflows people usually build first.',
-        source: 'Architectural synthesis: <a href="https://arxiv.org/abs/2607.02807" target="_blank" rel="noopener noreferrer" class="paper-link">SwarmResearch (arXiv:2607.02807) ↗</a> · <a href="https://arxiv.org/abs/2610.16120" target="_blank" rel="noopener noreferrer" class="paper-link">ScaleMAS (arXiv:2610.16120) ↗</a> · <a href="https://arxiv.org/abs/2607.03695" target="_blank" rel="noopener noreferrer" class="paper-link">SNLA (arXiv:2607.03695) ↗</a> · <a href="https://arxiv.org/abs/2612.07908" target="_blank" rel="noopener noreferrer" class="paper-link">Paglieri et al. (arXiv:2612.07908) ↗</a>',
-        notes: 'Now let’s synthesize Parts 1 through 3 into a concrete engineering blueprint—not for some finished past competition, but for the multi-agent and evolutionary coding workflows people routinely build today for scientific computing and algorithm discovery. Look at the left column: when labs first scale beyond one agent, almost everyone builds the same default stack—a central orchestrator suggesting ideas, a group chat or shared log folder, and a single static benchmark loss or test script. Every layer of that default stack breaks at scale! Look at the upgraded blueprint on the right: (1) replace single static metrics with separated adversarial critics and retraction so proxy-hacked solutions get purged before poisoning downstream work; (2) replace group chat and passive log folders with a citation-ranked memory board plus exposure caps; (3) replace idea-dictating bosses with clean-context isolated branches steered only for search-space coverage; and (4) enforce write sandboxes, unspoofable IDs, and hard gates in deterministic host code rather than prompt wishes. Now let’s test this blueprint on three frontiers we care deeply about: numerical PDE/CFD solvers, continual learning, and the nature of intelligence itself.',
+        title: 'What should the next round of agents build on?',
+        titleHtml: 'What should the <em class="em-emerald">next round of agents</em> build on?',
+        subtitle: 'Keep the loss function to rank candidates. Before other agents reuse a winner, check whether the improvement holds up.',
+        source: 'Ideas drawn from <a href="https://arxiv.org/abs/2607.02807" target="_blank" rel="noopener noreferrer" class="paper-link">SwarmResearch (arXiv:2607.02807) ↗</a> · <a href="https://arxiv.org/abs/2610.16120" target="_blank" rel="noopener noreferrer" class="paper-link">ScaleMAS (arXiv:2610.16120) ↗</a> · <a href="https://arxiv.org/abs/2607.03695" target="_blank" rel="noopener noreferrer" class="paper-link">SNLA (arXiv:2607.03695) ↗</a> · <a href="https://arxiv.org/abs/2612.07908" target="_blank" rel="noopener noreferrer" class="paper-link">Paglieri et al. (arXiv:2612.07908) ↗</a>',
+        notes: 'Imagine we run a search overnight. By morning, one solver has the lowest error on our usual grid, and every agent has spent six hours refining it. Then we try a finer grid and find that mass is disappearing from a closed system. How much of that night did we just waste? Here’s one change I’d try. Keep scoring candidates with the same loss. When a new leader emerges, a separate agent runs checks the search never saw. In this case, it compares the total mass before and after the simulation on the finer grid. Only a solver that passes becomes a starting point for the next round. If a later test uncovers a flaw, the code that selects starting points skips that version. We keep the failed run and its test so other agents can reproduce the problem and try a fix.',
         render: () => `
-          <div class="flex-1 min-h-0 flex flex-col justify-between gap-3">
-            <div class="flex-1 min-h-0 flex items-center justify-center">
-            <svg viewBox="0 0 900 292" class="w-full h-auto max-h-[375px]">
-              <text x="164" y="20" text-anchor="middle" font-size="10.8" font-weight="700" fill="#94a3b8">WHAT PEOPLE USUALLY BUILD FIRST</text>
-              <text x="621" y="20" text-anchor="middle" font-size="11.2" font-weight="800" fill="#6ee7b7">GOVERNED SCIENTIFIC DISCOVERY WORKFLOW</text>
-
-              <!-- Row 1: Evaluation & Governance -->
-              <rect x="16" y="32" width="296" height="54" rx="9" fill="#0f172a" stroke="#475569" stroke-width="1.6" />
-              <text x="164" y="54" text-anchor="middle" font-size="10.5" font-weight="700" fill="#cbd5e1">Single Static Loss or Test Script</text>
-              <text x="164" y="71" text-anchor="middle" font-size="9.2" fill="#94a3b8">Single fixed test score · Easily gamed · No retraction</text>
-
-              <line x1="312" y1="59" x2="352" y2="59" stroke="#a78bfa" stroke-width="2.1" marker-end="url(#arr-violet)" />
-
-              <rect x="358" y="32" width="526" height="54" rx="9" fill="#171636" stroke="#a78bfa" stroke-width="2" filter="url(#glow-soft)" />
-              <text x="621" y="54" text-anchor="middle" font-size="10.8" font-weight="800" fill="#f8fafc">Separated Critic Bench + Peer Retraction (Part 3)</text>
-              <text x="621" y="71" text-anchor="middle" font-size="9.3" fill="#ddd6fe">Non-competing judge agents audit shortcuts, retract tainted code &amp; prune reward-hackers</text>
-
-              <!-- Row 2: Shared Memory -->
-              <rect x="16" y="98" width="296" height="54" rx="9" fill="#0f172a" stroke="#475569" stroke-width="1.6" />
-              <text x="164" y="120" text-anchor="middle" font-size="10.5" font-weight="700" fill="#cbd5e1">Group Chat or Shared Log Folder</text>
-              <text x="164" y="137" text-anchor="middle" font-size="9.2" fill="#94a3b8">Chatter swamps context (&lt;7%) or buries insights</text>
-
-              <line x1="312" y1="125" x2="352" y2="125" stroke="#38bdf8" stroke-width="2.1" marker-end="url(#arr-sky)" />
-
-              <rect x="358" y="98" width="526" height="54" rx="9" fill="#0c1d3a" stroke="#38bdf8" stroke-width="2" filter="url(#glow-soft)" />
-              <text x="621" y="120" text-anchor="middle" font-size="10.8" font-weight="800" fill="#f8fafc">Citation-Ranked Commons + Exposure Caps (Part 2)</text>
-              <text x="621" y="137" text-anchor="middle" font-size="9.3" fill="#bae6fd">Ranks reusable building blocks by downstream citations while preventing echo-chamber herding</text>
-
-              <!-- Row 3: Exploration -->
-              <rect x="16" y="164" width="296" height="54" rx="9" fill="#0f172a" stroke="#475569" stroke-width="1.6" />
-              <text x="164" y="186" text-anchor="middle" font-size="10.5" font-weight="700" fill="#cbd5e1">1 Central Boss Dictating Ideas</text>
-              <text x="164" y="203" text-anchor="middle" font-size="9.2" fill="#94a3b8">Context bottleneck · Anchors everyone on 1 idea</text>
-
-              <line x1="312" y1="191" x2="352" y2="191" stroke="#fbbf24" stroke-width="2.1" marker-end="url(#arr-amber)" />
-
-              <rect x="358" y="164" width="526" height="54" rx="9" fill="#1c1917" stroke="#fbbf24" stroke-width="2" filter="url(#glow-soft)" />
-              <text x="621" y="186" text-anchor="middle" font-size="10.8" font-weight="800" fill="#f8fafc">Fresh Isolated Branches + Coverage-Only Shepherd (Part 1)</text>
-              <text x="621" y="203" text-anchor="middle" font-size="9.3" fill="#fde68a">Clean-context Explorers escape local optima · Shepherd tracks unexplored regions, never ideas</text>
-
-              <!-- Row 4: Deterministic Bedrock -->
-              <rect x="16" y="230" width="868" height="52" rx="10" fill="#064e3b" stroke="#34d399" stroke-width="2.2" filter="url(#glow-soft)" />
-              <text x="450" y="251" text-anchor="middle" font-size="11" font-weight="800" fill="#f8fafc">BEDROCK BENEATH EVERY LAYER: DETERMINISTIC HOST CODE (“PHYSICS, NOT PROMPTS”)</text>
-              <text x="450" y="268" text-anchor="middle" font-size="9.5" fill="#a7f3d0">Isolated write sandboxes per branch · Unspoofable server IDs · Hidden critic identities · Hard execution &amp; termination gates</text>
-            </svg>
+          <div class="flex-1 min-h-0 flex flex-col gap-4">
+            <div class="safe-box rounded-xl bg-slate-900/85 border border-slate-700 flex-1 flex flex-col">
+              <div class="hidden lg:grid lg:grid-cols-12 gap-5 px-6 py-3 bg-slate-950/60 rounded-t-xl text-xs font-bold uppercase tracking-wider">
+                <div class="col-span-3 text-slate-300">What we use</div>
+                <div class="col-span-4 text-amber-200">What can go wrong</div>
+                <div class="col-span-5 text-emerald-300">What we could change</div>
+              </div>
+              <div class="flex-1 grid grid-cols-1 lg:grid-cols-12 items-center gap-2 lg:gap-5 px-5 lg:px-6 py-4 border-t border-slate-700/80 text-[15px] leading-relaxed">
+                <div class="lg:col-span-3 font-bold text-base text-sky-200">A coordinator</div>
+                <div class="lg:col-span-4 text-slate-300">If the coordinator suggests one method, every agent may explore a variation of it.</div>
+                <div class="lg:col-span-5 text-slate-200"><strong class="text-emerald-200">Point out unexplored cases.</strong> Let agents try their own methods in separate workspaces.</div>
+              </div>
+              <div class="flex-1 grid grid-cols-1 lg:grid-cols-12 items-center gap-2 lg:gap-5 px-5 lg:px-6 py-4 border-t border-slate-700/80 text-[15px] leading-relaxed bg-emerald-400/[0.045]">
+                <div class="lg:col-span-3 font-bold text-base text-sky-200">A loss function</div>
+                <div class="lg:col-span-4 text-slate-300">The best score on the cases used in the search can hide failures elsewhere.</div>
+                <div class="lg:col-span-5 text-slate-200"><strong class="text-emerald-200">Check the winner independently.</strong> Have a separate agent run tests the search never saw.</div>
+              </div>
+              <div class="flex-1 grid grid-cols-1 lg:grid-cols-12 items-center gap-2 lg:gap-5 px-5 lg:px-6 py-4 border-t border-slate-700/80 text-[15px] leading-relaxed">
+                <div class="lg:col-span-3 font-bold text-base text-sky-200">A shared experiment log</div>
+                <div class="lg:col-span-4 text-slate-300">Agents may keep copying a top performer after someone finds a flaw.</div>
+                <div class="lg:col-span-5 text-slate-200"><strong class="text-emerald-200">Attach the failed test to the result.</strong> Have the selection code skip that version in future rounds.</div>
+              </div>
             </div>
-            <div class="safe-box rounded-xl bg-slate-900/95 border glow-blue px-5 py-2.5 text-[13.8px] text-slate-200 leading-relaxed">
-              <strong class="em-blue">Where this blueprint matters most:</strong> Pointing governed discovery swarms at <strong>numerical PDE/CFD solvers</strong>, <strong>continual learning</strong>, and <strong>open-ended intelligence</strong>.
+            <div class="safe-box rounded-xl bg-slate-900/95 border glow-blue px-5 py-4 text-[15px] leading-relaxed text-slate-100">
+              <strong class="em-blue">Fluid simulation</strong> · Suppose a solver cuts error on one grid but loses mass in a closed system on a finer grid. <strong>Keep the failing case as a test.</strong> Start the next search from the last solver that passed.
             </div>
           </div>
         `
