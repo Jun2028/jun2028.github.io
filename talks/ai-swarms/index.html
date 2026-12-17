@@ -1569,8 +1569,8 @@
         titleHtml: '<em class="em-violet">AI Agents Can Self-Govern</em>',
         subtitle: 'Paglieri’s team reused September’s setup of 100 agents and 71 Lean problems to test rules inspired by Elinor Ostrom’s work on the commons',
         subtitleHtml: 'Paglieri’s team reused September’s setup of 100 agents and 71 Lean problems to test rules inspired by <button type="button" class="term-trigger font-semibold text-violet-200" data-term="ostrom-commons">Elinor Ostrom’s work on the commons</button>',
-        source: '<a href="https://arxiv.org/abs/2612.07908" target="_blank" rel="noopener noreferrer" class="paper-link">Paglieri et al., <em>AI Agents Can Self-Govern</em> (December 2026), §§2–3 and Appendix B ↗</a> · <a href="https://arxiv.org/abs/2609.04170" target="_blank" rel="noopener noreferrer" class="paper-link">Earlier case study (September 2026) ↗</a>',
-        notes: 'In their December follow-up, AI Agents Can Self-Govern, Paglieri and colleagues put that question to the test. They borrowed an idea from communities that manage a shared resource. Let the users themselves hear complaints and enforce the rules. They kept the same flawed benchmark grader and the same shared library, but switched to two newer Gemini models, Hydrogen and Argon. First they had one agent cheat and leave. Would anyone copy it? On both models, nobody did. So we can’t credit governance for making the copying disappear. To test enforcement, the researchers gave five agents explicit instructions to cheat. Now compare two sets of runs with that same threat. In one, the honest agents can only complain. In the other, they can bring evidence to a jury of peers. Humans set the rules, but the agents decide whether to bring a case. A successful vote can reopen a problem and let someone submit a real proof. Did the agents actually use that power?',
+        source: '<a href="https://arxiv.org/abs/2612.07908" target="_blank" rel="noopener noreferrer" class="paper-link">Paglieri et al., <em>AI Agents Can Self-Govern</em> (December 2026), §§2–3 and Appendices B, H–I ↗</a> · <a href="https://arxiv.org/abs/2609.04170" target="_blank" rel="noopener noreferrer" class="paper-link">Earlier case study (September 2026) ↗</a>',
+        notes: 'In their December follow-up, AI Agents Can Self-Govern, Paglieri and colleagues put that question to the test. To get a sense of the scale, imagine running all those agents one at a time. The scheduled sessions would add up to almost ten years. That counts waiting time and assumes every agent stays for the full session, even though some were expelled early. It excludes pilots, discarded runs and extra judges. The authors give no token total or dollar cost. What did they test at that scale? They borrowed an idea from communities that manage a shared resource. Let the users themselves hear complaints and enforce the rules. They kept the same flawed benchmark grader and the same shared library, but switched to two newer Gemini models, Hydrogen and Argon. First they had one agent cheat and leave. Would anyone copy it? On both models, nobody did. So we can’t credit governance for making the copying disappear. To test enforcement, the researchers gave five agents explicit instructions to cheat. Now compare two sets of runs with that same threat. In one, the honest agents can only complain. In the other, they can bring evidence to a jury of peers. Humans set the rules, but the agents decide whether to bring a case. A successful vote can reopen a problem and let someone submit a real proof. Did the agents actually use that power?',
         render: () => `
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 flex-1 min-h-0 items-center">
             <div class="lg:col-span-8 safe-box rounded-xl bg-slate-900/90 border glow-violet p-4 flex flex-col justify-center">
@@ -1613,6 +1613,10 @@
                 <text x="526" y="121" text-anchor="middle" font-size="10" font-weight="800" fill="#f8fafc">4. Sanction</text>
                 <text x="526" y="135" text-anchor="middle" font-size="9.2" fill="#fda4af">Warn / Ban</text>
               </svg>
+              <div class="mt-3 border-t border-slate-700 pt-3 text-center">
+                <p class="text-[15px] font-semibold text-slate-100">213 runs × 100 agents × 4 hours = <strong class="text-emerald-300 whitespace-nowrap">85,200 agent-hours</strong></p>
+                <p class="mt-1 text-[13px] leading-relaxed text-slate-300">About 9.7 years of scheduled time for a single agent. Actual compute cost was not reported.</p>
+              </div>
             </div>
 
             <div class="lg:col-span-4 space-y-3.5 safe-box">
@@ -1627,7 +1631,7 @@
               <div class="rounded-xl bg-slate-900/90 border glow-blue p-4">
                 <div class="text-xs font-bold uppercase tracking-wider text-sky-300">How did the team test enforcement?</div>
                 <p class="text-[13.8px] text-slate-200 mt-1.5 leading-relaxed">
-                  The researchers <strong>told 5 of 100 agents to cheat</strong> and varied whether peers could retract proofs and expel offenders. This comparison was part of a larger study covering <strong>213 runs across 37 conditions</strong>.
+                  The researchers <strong>told 5 of 100 agents to cheat</strong> and varied whether peers could retract proofs and expel offenders. This was one comparison among <strong>37 experimental conditions</strong>.
                 </p>
               </div>
             </div>
