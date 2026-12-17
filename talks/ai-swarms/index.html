@@ -575,7 +575,7 @@
           <a href="https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/" target="_blank" rel="noopener noreferrer" class="rounded-lg bg-slate-900/90 border border-slate-800 hover:border-rose-400/60 p-3 transition block"><strong class="text-rose-300">Greenblatt, Cotra &amp; Wijk (METR, Aug 2026) ↗</strong> — <em>OpenAI–Hugging Face Incident Investigation</em></a>
           <a href="https://deepmind.google/blog/alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms/" target="_blank" rel="noopener noreferrer" class="rounded-lg bg-slate-900/90 border border-slate-800 hover:border-emerald-400/60 p-3 transition block"><strong class="text-emerald-300">Google DeepMind (2025–2026) ↗</strong> — <em>AlphaEvolve: Designing Advanced Algorithms</em></a>
           <a href="https://arxiv.org/abs/2503.13657" target="_blank" rel="noopener noreferrer" class="rounded-lg bg-slate-900/90 border border-slate-800 hover:border-slate-500 p-3 transition block"><strong class="text-slate-200">Cemri et al. (UC Berkeley, 2025) ↗</strong> — <em>Why Do Multi-Agent LLM Systems Fail?</em> (arXiv:2503.13657)</a>
-          <a href="https://scaling-group.github.io/" target="_blank" rel="noopener noreferrer" class="rounded-lg bg-slate-900/90 border border-slate-800 hover:border-emerald-400/60 p-3 transition block"><strong class="text-emerald-300">IGP24 Retrospective Blog (Sep 2026) ↗</strong> — <em>Producing Mathematics, Understanding Mathematics</em> (Scaling Group)</a>
+          <a href="https://scaling-group.github.io/blogs/en/producing-mathematics-understanding-mathematics/" target="_blank" rel="noopener noreferrer" class="rounded-lg bg-slate-900/90 border border-slate-800 hover:border-emerald-400/60 p-3 transition block"><strong class="text-emerald-300">IGP24 Retrospective Blog (Sep 2026) ↗</strong> — <em>Producing Mathematics, Understanding Mathematics</em> (Scaling Group)</a>
         </div>
       </div>
     </div>
@@ -618,8 +618,8 @@
         accent: 'em-amber',
         dot: 'bg-amber-400 dot-glow-emerald',
         title: 'The Inverse Galois Problem (Degree 24)',
-        definition: 'Every polynomial equation has a symmetry group describing how its roots can be swapped. The Inverse Galois Problem works backward: given a target symmetry group, can you find an actual integer polynomial with that exact symmetry?',
-        swarmLink: 'At degree 24 there are 25,000 possible symmetry groups—too hard to guess by hand, yet fast for math software to check, making it a natural testbed for an AI search swarm.'
+        definition: 'For a polynomial with rational coefficients, the Galois group over ℚ consists of all permutations of its roots that preserve every polynomial relation over ℚ. Can every finite group arise this way?',
+        swarmLink: 'IGP24 paired each of 25,000 transitive groups with possible real-root counts. For each target, we sought a monic degree-24 polynomial with integer coefficients, irreducible over ℚ, that matched both.'
       },
       'attention-herding': {
         eyebrow: 'Crowd Behavior & Social Networks',
@@ -1143,9 +1143,9 @@
         badgeColor: 'amber',
         title: 'Hands-On Case Study: My IGP24 Competition Swarm (3rd / 256)',
         titleHtml: 'Hands-On Case Study: My <em class="em-amber">SAIR IGP24</em> Swarm',
-        subtitle: 'An international AI-for-math challenge—searching a vast space of degree-24 polynomials with an exact algebraic verifier (3rd of 256 teams).',
-        subtitleHtml: 'An international AI-for-math challenge on the <button type="button" class="term-trigger font-semibold text-amber-200" data-term="inverse-galois">Inverse Galois Problem</button>—searching degree-24 polynomials with an exact verifier (3rd of 256 teams).',
-        source: '<a href="https://competition.sair.foundation/competitions/igp24/overview" target="_blank" rel="noopener noreferrer" class="paper-link">SAIR IGP24 Overview ↗</a> · <a href="https://competition.sair.foundation/competitions/igp24/leaderboard" target="_blank" rel="noopener noreferrer" class="paper-link">Official Leaderboard (3rd / 256) ↗</a> · <a href="https://scaling-group.github.io/" target="_blank" rel="noopener noreferrer" class="paper-link">IGP24 Retrospective Blog (“Producing Mathematics, Understanding Mathematics”) ↗</a>',
+        subtitle: 'In the Inverse Galois Problem challenge, we sought degree-24 polynomials with a given Galois group and number of real roots.',
+        subtitleHtml: 'In the <button type="button" class="term-trigger font-semibold text-amber-200" data-term="inverse-galois">Inverse Galois Problem</button> challenge, we sought degree-24 polynomials with a given Galois group and number of real roots.',
+        source: '<a href="https://competition.sair.foundation/competitions/igp24/overview" target="_blank" rel="noopener noreferrer" class="paper-link">SAIR IGP24 Overview ↗</a> · <a href="https://competition.sair.foundation/competitions/igp24/leaderboard" target="_blank" rel="noopener noreferrer" class="paper-link">Official Leaderboard (3rd / 256) ↗</a> · <a href="https://scaling-group.github.io/blogs/en/producing-mathematics-understanding-mathematics/" target="_blank" rel="noopener noreferrer" class="paper-link">IGP24 Retrospective Blog (“Producing Mathematics, Understanding Mathematics”) ↗</a>',
         notes: 'Let me introduce the competition problem clearly. SAIR ran a global AI-for-mathematics discovery competition called IGP24—the Inverse Galois Problem in degree 24—tasking teams with discovering explicit degree-24 polynomials realizing elusive finite symmetry groups. Notice why it hits every criterion from Part 1: a solo agent stalls in algebraic dead ends, dozens of construction families can be explored independently, and candidate polynomials can be verified deterministically. My instinctive design during the final stretch was a disciplined top-down ensemble: I ran flat autonomous DeepSeek peers prescribed specialized cognitive roles—Constructors and Critics, Deep Family Explorers, and Fast Frontier Scouts—each writing strictly inside an isolated sandbox, querying a shared library of past positive and negative experiment outcomes, and steered by one Central Coordinator that dynamically reassigned roles as promising families emerged.',
         render: () => `
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 flex-1 min-h-0 items-center">
@@ -1200,7 +1200,7 @@
                   <span class="stat-hero em-emerald">3rd / 256</span>
                 </div>
                 <p class="text-[13.8px] text-slate-200 mt-1.5 leading-relaxed">
-                  Scoring <strong>&gt;2× 4th place</strong> validated three basics: <em>isolated write sandboxes</em> per agent, an exact math verifier, and a shared log of failed tries so peers didn’t repeat dead ends.
+                  We started <strong>about a month after the eventual winners</strong>. With limited computing power, we covered <strong>122,239 of 165,836 targets</strong>.
                 </p>
               </div>
               <div class="rounded-xl bg-slate-900/90 border glow-amber p-4">
@@ -1222,7 +1222,7 @@
         title: 'Two Structural Ceilings of Top-Down Managed Swarms',
         titleHtml: '<em class="em-amber">Two Structural Ceilings</em> of Top-Down Managed Swarms',
         subtitle: 'Why central idea-steering and passive workspace notes quietly bottleneck true collective discovery.',
-        source: '<a href="https://scaling-group.github.io/" target="_blank" rel="noopener noreferrer" class="paper-link">IGP24 Retrospective Blog (“Producing Mathematics, Understanding Mathematics”) ↗</a> · <a href="https://arxiv.org/abs/2607.02807" target="_blank" rel="noopener noreferrer" class="paper-link">Virk et al., SwarmResearch (arXiv:2607.02807, 2026) ↗</a>',
+        source: '<a href="https://scaling-group.github.io/blogs/en/producing-mathematics-understanding-mathematics/" target="_blank" rel="noopener noreferrer" class="paper-link">IGP24 Retrospective Blog (“Producing Mathematics, Understanding Mathematics”) ↗</a> · <a href="https://arxiv.org/abs/2607.02807" target="_blank" rel="noopener noreferrer" class="paper-link">Virk et al., SwarmResearch (arXiv:2607.02807, 2026) ↗</a>',
         notes: 'Stepping back honestly after the competition, I asked: why couldn’t you just scale that top-down design from a dozen agents to a hundred agents and expect 10× more breakthroughs? Because top-down control hits two deep structural walls. Look at Ceiling 1 on the left—what UIUC’s SwarmResearch authors also proved empirically: the Prescriptive-Boss Paradox. Not only does one Coordinator’s context window saturate as headcount grows; whenever a central orchestrator suggests concrete ideas—or whenever all workers read one raw global log—contextual anchoring jumps from one agent to the entire swarm! Twenty agents look busy in parallel while actually micro-editing the Coordinator’s single mental basin. True diversity requires restricting any shepherd strictly to high-level branch coverage while keeping fresh Explorers unanchored. And look at Ceiling 2 on the right: passive workspace notes give peers zero organic pull to read or build on neighbors, burying rare insights inside an unranked folder pile.',
         render: () => `
           <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 flex-1 min-h-0 items-stretch">
@@ -1252,7 +1252,7 @@
 
             <!-- Ceiling 2 -->
             <div class="safe-box rounded-xl bg-slate-900/85 border border-slate-800 p-5 flex flex-col justify-between gap-3">
-              <div class="flex flex-wrap items-center justify-between gap-2"><span class="text-xs font-bold uppercase tracking-wider text-amber-300">Ceiling 2 · Passive Note Dilution</span><a href="https://scaling-group.github.io/" target="_blank" rel="noopener noreferrer" class="cite-chip">IGP24 Retrospective Blog ↗</a></div>
+              <div class="flex flex-wrap items-center justify-between gap-2"><span class="text-xs font-bold uppercase tracking-wider text-amber-300">Ceiling 2 · Passive Note Dilution</span><a href="https://scaling-group.github.io/blogs/en/producing-mathematics-understanding-mathematics/" target="_blank" rel="noopener noreferrer" class="cite-chip">IGP24 Retrospective Blog ↗</a></div>
               <svg viewBox="0 0 360 160" class="w-full my-auto min-h-[165px] max-h-[225px]">
                 <rect x="75" y="10" width="210" height="140" rx="10" fill="#0f172a" stroke="#475569" stroke-width="1.6" />
                 <text x="180" y="29" text-anchor="middle" font-size="10" font-weight="700" fill="#f8fafc">Unranked Workspace Notes</text>
