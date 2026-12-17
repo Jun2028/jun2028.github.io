@@ -355,6 +355,75 @@
       display: none;
     }
 
+    /* Below the slide grid's desktop breakpoint, scroll the slide, not the controls. */
+    #section-picker, #mobile-counter, .phone-label { display: none; }
+    @media screen and (max-width: 1023px) {
+      body { height: 100vh; height: 100dvh; min-height: 0 !important; overflow: hidden; }
+      body > header.no-print, body > footer.no-print { flex: none; flex-wrap: nowrap; padding: 7px 10px; }
+      body > header.no-print { padding-top: max(7px, env(safe-area-inset-top)); }
+      body > footer.no-print { padding-bottom: max(7px, env(safe-area-inset-bottom)); }
+      #act-tabs, #dot-nav, #slide-counter, body > header.no-print kbd, #btn-fs,
+      #btn-notes .full-label, #notes-panel .key-hint, #grid-modal .key-hint { display: none; }
+      #section-picker {
+        display: block; min-width: 0; flex: 1; max-width: 17rem; height: 40px;
+        background: #102344; border: 1px solid #244b80; border-radius: 9px;
+        padding-inline: 8px; color: #bfdbfe; font-size: 13px; font-weight: 650;
+        text-overflow: ellipsis;
+      }
+      #mobile-counter, .phone-label { display: inline; }
+      #mobile-counter { font-size: 13px; color: #cbd5e1; white-space: nowrap; }
+      body > header button, body > footer button, #btn-grid-close { min-height: 40px; }
+      body > footer button { font-size: 14px; padding-inline: 12px; }
+      #viewport-main {
+        min-height: 0; justify-content: flex-start; padding: 8px;
+        overscroll-behavior: contain; scrollbar-gutter: auto;
+      }
+      #stage-wrap { flex: none; margin-block: auto; max-width: 760px; }
+      #slide-shell { min-height: 0; touch-action: pan-y pinch-zoom; }
+      #slide-content, #slide-content .slide-enter { flex: none; }
+      #slide-content { padding: 18px 15px; }
+      #slide-footer { padding: 12px 15px; }
+      #slide-source { max-width: 100%; }
+      #slide-content h1 { font-size: clamp(26px, 8.6vw, 48px); }
+      #slide-content h2 { font-size: clamp(21px, 5.65vw, 27px); line-height: 1.22; }
+      #slide-content h2 + p { font-size: 14px; line-height: 1.45; }
+      #slide-content .p-5 { padding: 15px; }
+      #slide-content .gap-5 { gap: 14px; }
+      #slide-content .stat-hero { font-size: clamp(17px, 5.1vw, 23px); white-space: nowrap; }
+      #slide-content .grid-cols-3 { gap: 7px; grid-template-columns: auto auto 1fr; }
+      #slide-content .items-baseline:has(.stat-hero) { flex-wrap: wrap; gap: 6px 10px; }
+      #slide-content .items-baseline > .stat-hero { margin-left: auto; }
+      #slide-content .flex-col:has(> strong:first-child + em) { display: block; }
+      #slide-content .term-trigger { max-width: 100%; }
+      #slide-content .opacity-0.pointer-events-none { display: none; }
+      #slide-content .my-auto.py-4 { padding-block: 2px; }
+      #slide-content h1 + p, #slide-content h1 + p + div { margin-top: 15px; }
+      #slide-content svg[viewBox="0 0 380 340"] { max-height: min(27dvh, 260px); }
+      .diagram-preview {
+        display: block; width: 100%; min-width: 0; color: #93c5fd;
+        font-size: 12px; font-weight: 600; cursor: zoom-in;
+      }
+      .diagram-preview svg { width: 100%; height: auto; max-height: none; min-height: 0; margin: 0 auto 8px; }
+      #notes-panel { max-height: 35vh; max-height: 35dvh; padding: 10px 16px; overscroll-behavior: contain; }
+      #notes-body { font-size: 15px; }
+      #grid-modal { overscroll-behavior: contain; }
+      #slide-content .slide-enter:has(#concept-scrim) { animation: none; }
+      #concept-scrim { position: fixed; inset: 0; padding: 12px; z-index: 60; background: #050913cc; }
+      #concept-bubble, #spine-bubble { padding: 19px; border-radius: 18px; }
+      #concept-bubble { max-height: 100%; overflow-y: auto; overscroll-behavior: contain; }
+      #concept-bubble h3, #spine-bubble h3 { font-size: 21px; }
+      #btn-close-concept, #btn-close-spine { flex-shrink: 0; min-height: 38px; }
+    }
+    #diagram-viewer {
+      width: 100%; max-width: none; height: 100%; max-height: none;
+      background: #0a1121; color: #dbeafe; padding: 0; border: 0;
+    }
+    #diagram-viewer[open] { display: flex; flex-direction: column; }
+    #diagram-viewer form { display: flex; align-items: center; justify-content: space-between; padding: 8px 14px; font-size: 14px; }
+    #diagram-viewer button { background: #1e3a60; border-radius: 8px; padding: 10px 15px; }
+    #diagram-canvas { flex: 1; overflow: auto; overscroll-behavior: contain; display: flex; }
+    #diagram-canvas svg { flex: none; margin: auto; min-width: 100%; height: auto; max-height: none; max-width: none; }
+
     @media print {
       .no-print { display: none !important; }
       body { overflow: visible !important; height: auto !important; }
@@ -412,11 +481,12 @@
 
   <!-- Top Navigation & Argument Bar -->
   <header class="no-print w-full border-b border-slate-800/90 bg-[#080d1a]/95 backdrop-blur px-3 sm:px-5 py-2 flex flex-wrap items-center justify-between gap-2 z-30">
+    <select id="section-picker" aria-label="Presentation section"></select>
     <div class="flex flex-wrap items-center gap-1 py-0.5" id="act-tabs" role="tablist" aria-label="Presentation Sections"></div>
 
     <div class="flex items-center gap-1.5 sm:gap-2 ml-auto">
       <button id="btn-notes" type="button" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-slate-700/90 bg-slate-900 text-slate-200 hover:bg-slate-800 hover:border-slate-600 transition flex items-center gap-1.5" title="Toggle Speaker Script (Key: N)">
-        <span>Speaker Notes</span>
+        <span class="full-label">Speaker Notes</span><span class="phone-label">Notes</span>
         <kbd class="hidden sm:inline-block px-1.5 py-0.5 text-[10px] rounded bg-slate-800 text-slate-400 mono">N</kbd>
       </button>
       <button id="btn-grid" type="button" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-slate-700/90 bg-slate-900 text-slate-200 hover:bg-slate-800 hover:border-slate-600 transition flex items-center gap-1.5" title="Storyline Overview (Key: O)">
@@ -453,7 +523,7 @@
       <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
         <div class="flex items-center gap-2">
           <span class="inline-block w-2 h-2 rounded-full bg-blue-400 dot-glow-blue"></span>
-          <span class="text-[11px] font-bold uppercase tracking-wider text-blue-300">Speaker Notes (Press N to hide)</span>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-blue-300">Speaker Notes<span class="key-hint"> (Press N to hide)</span></span>
         </div>
         <span id="notes-slide-label" class="text-xs mono text-slate-400"></span>
       </div>
@@ -467,12 +537,18 @@
       ← Previous
     </button>
 
+    <output id="mobile-counter" class="mono" aria-label="Slide"></output>
     <div class="flex items-center gap-1.5 overflow-x-auto py-1 px-1" id="dot-nav" aria-label="Slide Dots"></div>
 
     <button id="btn-next" type="button" class="btn-glow-blue px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-blue-600 hover:bg-blue-500 text-white disabled:opacity-40 disabled:pointer-events-none transition shrink-0" title="Next Slide (Right / Down Arrow / Space)">
       Next →
     </button>
   </footer>
+
+  <dialog id="diagram-viewer" aria-label="Enlarged diagram">
+    <form method="dialog"><span>Drag to explore</span><button>Close</button></form>
+    <div id="diagram-canvas"></div>
+  </dialog>
 
   <!-- Storyline Overview Modal -->
   <div id="grid-modal" class="no-print fixed inset-0 z-50 hidden bg-[#050913]/95 backdrop-blur-md overflow-y-auto p-4 sm:p-8">
@@ -483,7 +559,7 @@
           <p class="text-xs sm:text-sm text-slate-400 mt-1">One continuous progression: from the 2026 OpenAI–Hugging Face wake-up call &amp; canonical topologies, through quantitative scaling boundaries and an IGP24 competition case study, to DeepMind’s Ostrom self-governance and scientific discovery workflows.</p>
         </div>
         <button id="btn-grid-close" type="button" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 shrink-0">
-          Close (Esc)
+          Close<span class="key-hint"> (Esc)</span>
         </button>
       </div>
       <div id="grid-cards" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
@@ -2202,10 +2278,41 @@
       });
     }
 
+    const readingView = matchMedia('(max-width: 1023px)');
+    const picker = document.getElementById('section-picker');
+    const diagram = document.getElementById('diagram-viewer');
+    const canvas = document.getElementById('diagram-canvas');
+    const shortLabels = ['Opening', '1 · Swarms', '2 · IGP24', '3 · Governance', '4 · Intelligence'];
+    ACTS.forEach(act => picker.add(new Option(shortLabels[act.id], act.id)));
+    picker.addEventListener('change', () => goToSlide(ACTS[Number(picker.value)].startSlide));
+    readingView.addEventListener('change', () => {
+      if (diagram.open) diagram.close();
+      renderSlide();
+    });
+
+    function enableDiagramZoom() {
+      contentEl.querySelectorAll('svg[viewBox]:not([aria-hidden])').forEach(svg => {
+        const preview = document.createElement('button');
+        preview.className = 'diagram-preview';
+        preview.type = 'button';
+        preview.setAttribute('aria-label', 'Enlarge diagram');
+        svg.replaceWith(preview);
+        preview.append(svg, '⤢  Enlarge diagram');
+        preview.addEventListener('click', () => {
+          const large = svg.cloneNode(true);
+          large.removeAttribute('class');
+          large.style.width = Math.round(svg.viewBox.baseVal.width * 1.4) + 'px';
+          canvas.replaceChildren(large);
+          diagram.showModal();
+          canvas.scrollTo(0, 0);
+        });
+      });
+    }
+
     function fitPresentationStage() {
       const vw = window.innerWidth;
       const vh = window.innerHeight;
-      if (vw >= 860) {
+      if (!readingView.matches) {
         document.body.classList.add('stage-mode');
         const isFs = Boolean(document.fullscreenElement) || document.body.classList.contains('cinema-mode');
         const topH = isFs ? 0 : (headerEl ? headerEl.offsetHeight : 46);
@@ -2283,10 +2390,13 @@
         </div>
       `;
 
+      picker.value = s.actId;
+      if (readingView.matches && !s.isCover) enableDiagramZoom();
       sourceEl.innerHTML = s.source;
       counterEl.textContent = `${String(currentIdx + 1).padStart(2, '0')} / ${String(SLIDES.length).padStart(2, '0')}`;
       progressEl.style.width = `${((currentIdx + 1) / SLIDES.length) * 100}%`;
 
+      document.getElementById('mobile-counter').textContent = counterEl.textContent;
       notesBody.textContent = s.notes;
       notesSlideLabel.textContent = `Slide ${currentIdx + 1} of ${SLIDES.length}`;
       notesPanel.classList.toggle('hidden', !notesOpen);
@@ -2312,6 +2422,8 @@
       if (next !== currentIdx) {
         spineBubbleOpen = false;
         activeTermKey = null;
+        viewportMainEl.scrollTop = 0;
+        notesPanel.scrollTop = 0;
       }
       currentIdx = next;
       renderSlide();
@@ -2437,7 +2549,7 @@
     }
 
     window.addEventListener('keydown', (e) => {
-      if (e.altKey || e.ctrlKey || e.metaKey) return;
+      if (diagram.open || e.altKey || e.ctrlKey || e.metaKey) return;
       const t = e.target;
       if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.isContentEditable)) return;
 
@@ -2501,17 +2613,46 @@
       }
     }, { capture: true });
 
-    let touchStartX = null;
-    shellEl.addEventListener('touchstart', (e) => {
-      touchStartX = e.touches[0].clientX;
-    }, { passive: true });
-    shellEl.addEventListener('touchend', (e) => {
-      if (touchStartX === null) return;
-      const dx = e.changedTouches[0].clientX - touchStartX;
-      if (Math.abs(dx) > 50) {
-        goToSlide(dx < 0 ? currentIdx + 1 : currentIdx - 1);
+    // Accumulate small trackpad deltas and ignore momentum until the gesture ends.
+    let wheelDelta = 0, lastWheel = 0, turned = false;
+    window.addEventListener('wheel', e => {
+      if (gridOpen || activeTermKey || spineBubbleOpen || diagram.open ||
+          e.ctrlKey || e.metaKey || e.altKey || e.shiftKey || e.composedPath().includes(notesPanel) ||
+          Math.abs(e.deltaX) >= Math.abs(e.deltaY)) return;
+      const now = performance.now();
+      if (now - lastWheel > 180 || wheelDelta * e.deltaY < 0) {
+        wheelDelta = 0;
+        turned = false;
       }
-      touchStartX = null;
+      lastWheel = now;
+      if (turned) return;
+      if (readingView.matches) {
+        const {scrollTop, scrollHeight, clientHeight} = viewportMainEl;
+        if (e.deltaY < 0 ? scrollTop > 1 : scrollTop + clientHeight < scrollHeight - 1) {
+          turned = true; // Let this entire gesture scroll the current slide.
+          return;
+        }
+      }
+      wheelDelta += e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? innerHeight : 1);
+      if (Math.abs(wheelDelta) < 36) return;
+      turned = true;
+      goToSlide(currentIdx + Math.sign(wheelDelta));
+    }, { passive: true });
+
+    let swipe = null;
+    shellEl.addEventListener('touchstart', e => {
+      swipe = e.touches.length === 1 && !activeTermKey && !spineBubbleOpen ? e.touches[0] : null;
+    }, { passive: true });
+    shellEl.addEventListener('touchcancel', () => { swipe = null; });
+    shellEl.addEventListener('touchend', e => {
+      const start = swipe;
+      swipe = null;
+      if (!start || e.touches.length || window.visualViewport?.scale > 1) return;
+      const dx = e.changedTouches[0].clientX - start.clientX;
+      const dy = e.changedTouches[0].clientY - start.clientY;
+      if (Math.abs(dx) > 55 && Math.abs(dx) > 1.6 * Math.abs(dy)) {
+        goToSlide(currentIdx + (dx < 0 ? 1 : -1));
+      }
     }, { passive: true });
 
     window.addEventListener('resize', fitPresentationStage);
