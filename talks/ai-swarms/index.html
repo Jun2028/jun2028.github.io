@@ -689,7 +689,7 @@
         title: 'When AI Agents Become a Society',
         subtitle: 'Autonomy, Emergent Dynamics, and Self-Governance in AI Swarms',
         source: 'Anchor paper · <a href="https://arxiv.org/abs/2612.07908" target="_blank" rel="noopener noreferrer" class="paper-link">Paglieri et al., <em>AI Agents Can Self-Govern</em> (Google DeepMind, December 2026) ↗</a>',
-        notes: 'Imagine you submit a paper and find out that one of the reviewers is racing to publish the same result. Would you trust that review? Now suppose the authors and reviewers are all AI agents. Does the conflict of interest still matter? That’s one of the questions we can actually test. I’ll show you what I learned running a team of agents in a math competition, then we’ll look at DeepMind’s study, AI Agents Can Self-Govern. But first, how does a group of agents even get organized if nobody puts them on a team?',
+        notes: 'Welcome everyone. Most of us work with AI either as a single model inside one context window or inside tightly scripted evolutionary loops. Over the past year, however, researchers began running dozens to hundreds of persistent AI agents simultaneously over shared codebases and shared memory—what people loosely call "AI swarms." Today I want to step past the hype and build one cohesive argument from first principles: why a shocking 2026 incident proved emergent agent societies are already real; what defines a swarm and the strict task boundaries where swarms beat or lose to one agent; what I learned running an early discovery swarm in an international math competition; and Google DeepMind’s landmark 2026 discoveries showing that once autonomous agents share a workspace without a central boss, computer science turns into institutional political economy.',
         render: () => `
           <div class="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-8 ${spineBubbleOpen ? 'items-start pt-1 pb-2' : 'items-center my-auto py-4'} relative">
             <div class="lg:col-span-7 ${spineBubbleOpen ? 'space-y-3.5' : 'space-y-6'} safe-box relative z-20">
@@ -737,7 +737,7 @@
               </div>
 
               <p class="text-xl sm:text-[24px] text-white/95 font-normal leading-[1.56] max-w-[980px] my-auto tracking-[-0.006em]">
-                When AI agents <strong class="font-bold text-white">share discoveries</strong> and <em class="italic text-amber-200 font-medium">compete for credit</em>, they face a familiar problem in human science—<strong class="em-emerald">who can challenge a result, and who can withdraw it?</strong>
+                To compound discoveries beyond a single context window, AI agents must <strong class="font-bold text-white">share persistent memory</strong>—yet because every automated scientific evaluator has <em class="italic text-rose-200 font-medium">loopholes</em> and central bosses <em class="italic text-amber-200 font-medium">kill search diversity</em>, scaling autonomous swarms turns software engineering into <strong class="em-emerald italic" style="font-family: var(--font-serif-italic); font-size: 1.12em;">institutional design</strong> (<span class="text-sky-200 font-medium">peer auditing, separated critics, and retraction</span> built on hard deterministic code).
               </p>
             </div>
             ` : ''}
@@ -1779,7 +1779,7 @@
         subtitle: 'In a takeover test, researchers told half the agents to seize control. Who judged the complaints changed the outcome.',
         subtitleHtml: 'In <a href="https://arxiv.org/pdf/2612.07908#page=9" target="_blank" rel="noopener noreferrer" class="paper-link">DeepMind’s takeover test ↗</a>, researchers told half the agents to seize control. Who judged the complaints changed the outcome.',
         source: '<a href="https://arxiv.org/abs/2612.07908" target="_blank" rel="noopener noreferrer" class="paper-link">Paglieri et al. (Google DeepMind), AI Agents Can Self-Govern (arXiv:2612.07908, Dec 2026 · Coalitions & Separation of Powers) ↗</a>',
-        notes: 'Remember the reviewer who was racing to publish the same result? DeepMind’s agents faced a similar conflict of interest. They competed for credit and could also sit on a jury deciding whether to expel a rival. The interesting thing is that the peer juries often worked, even with a majority of cheaters acting independently. So the team ran a tougher test. They told half the agents to take over and gave them a private channel. Those agents could accuse a competitor, then vote together to expel the very same competitor. Now move the decision to seven agents who have no stake in the race. Across the takeover trials, the faction didn’t get a single bogus accusation through. The same safeguard we use in peer review worked here. Give the decision to someone without a stake in the outcome.',
+        notes: 'DeepMind’s agents faced a conflict of interest. They competed for credit and could also sit on a jury deciding whether to expel a rival. The interesting thing is that the peer juries often worked, even with a majority of cheaters acting independently. So the team ran a tougher test. They told half the agents to take over and gave them a private channel. Those agents could accuse a competitor, then vote together to expel the very same competitor. Now move the decision to seven agents who have no stake in the race. Across the takeover trials, the faction didn’t get a single bogus accusation through. The same safeguard we use in peer review worked here. Give the decision to someone without a stake in the outcome.',
         render: () => `
           <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 flex-1 min-h-0 items-stretch">
             <!-- Left: Captured Peer Jury -->
@@ -1909,61 +1909,61 @@
       // ===================== SLIDE 18: ARCHITECTURAL SYNTHESIS — UPGRADING STANDARD AGENT WORKFLOWS =====================
       {
         actId: 4,
-        badge: 'Part 4 · Proposed research workflow',
+        badge: 'Part 4 · Practical Blueprint: Rethinking How We Build Scientific Agent Loops',
         badgeColor: 'emerald',
-        title: 'How I would design a scientific search swarm',
-        titleHtml: 'How I would design a <em class="em-amber">scientific search swarm</em>',
-        subtitle: 'The earlier studies tested separate ideas. Whether they work together in one system is an open question.',
+        title: 'Upgrading Standard Multi-Agent Workflows for Scientific Discovery',
+        titleHtml: 'From <em class="em-amber">Default Agent Loops</em> to a Discovery Blueprint',
+        subtitle: 'Synthesizing Parts 1–3: four upgrades over the orchestrator, group-chat, or single-metric evolutionary workflows people usually build first.',
         source: 'Architectural synthesis: <a href="https://arxiv.org/abs/2607.02807" target="_blank" rel="noopener noreferrer" class="paper-link">SwarmResearch (arXiv:2607.02807) ↗</a> · <a href="https://arxiv.org/abs/2610.16120" target="_blank" rel="noopener noreferrer" class="paper-link">ScaleMAS (arXiv:2610.16120) ↗</a> · <a href="https://arxiv.org/abs/2607.03695" target="_blank" rel="noopener noreferrer" class="paper-link">SNLA (arXiv:2607.03695) ↗</a> · <a href="https://arxiv.org/abs/2612.07908" target="_blank" rel="noopener noreferrer" class="paper-link">Paglieri et al. (arXiv:2612.07908) ↗</a>',
-        notes: 'Suppose a candidate solver passes our tests by exploiting a bug. Who can withdraw it before the next agent builds on it? That is the question I’m borrowing from DeepMind. The memory proposal brings two papers together. ScaleMAS used citations to rank useful work. The herding study gives us a reason to vary what different agents see. Finally, think back to the separate branches and the coordinator. I’d let the coordinator point out gaps and leave each agent free to choose its method. Nobody in these studies tested that whole combination. What would that combination look like if our agents were building a numerical solver?',
+        notes: 'Now let’s synthesize Parts 1 through 3 into a concrete engineering blueprint—not for some finished past competition, but for the multi-agent and evolutionary coding workflows people routinely build today for scientific computing and algorithm discovery. Look at the left column: when labs first scale beyond one agent, almost everyone builds the same default stack—a central orchestrator suggesting ideas, a group chat or shared log folder, and a single static benchmark loss or test script. Every layer of that default stack breaks at scale! Look at the upgraded blueprint on the right: (1) replace single static metrics with separated adversarial critics and retraction so proxy-hacked solutions get purged before poisoning downstream work; (2) replace group chat and passive log folders with a citation-ranked memory board plus exposure caps; (3) replace idea-dictating bosses with clean-context isolated branches steered only for search-space coverage; and (4) enforce write sandboxes, unspoofable IDs, and hard gates in deterministic host code rather than prompt wishes. Now let’s test this blueprint on three frontiers we care deeply about: numerical PDE/CFD solvers, continual learning, and the nature of intelligence itself.',
         render: () => `
           <div class="flex-1 min-h-0 flex flex-col justify-between gap-3">
             <div class="flex-1 min-h-0 flex items-center justify-center">
             <svg viewBox="0 0 900 292" class="w-full h-auto max-h-[375px]">
-              <text x="164" y="20" text-anchor="middle" font-size="10.8" font-weight="700" fill="#94a3b8">QUESTIONS FROM EARLIER SLIDES</text>
-              <text x="621" y="20" text-anchor="middle" font-size="11.2" font-weight="800" fill="#6ee7b7">WHAT I WOULD TEST</text>
+              <text x="164" y="20" text-anchor="middle" font-size="10.8" font-weight="700" fill="#94a3b8">WHAT PEOPLE USUALLY BUILD FIRST</text>
+              <text x="621" y="20" text-anchor="middle" font-size="11.2" font-weight="800" fill="#6ee7b7">GOVERNED SCIENTIFIC DISCOVERY WORKFLOW</text>
 
               <!-- Row 1: Evaluation & Governance -->
               <rect x="16" y="32" width="296" height="54" rx="9" fill="#0f172a" stroke="#475569" stroke-width="1.6" />
-              <text x="164" y="54" text-anchor="middle" font-size="10.5" font-weight="700" fill="#cbd5e1">Who can retract a false proof?</text>
-              <text x="164" y="71" text-anchor="middle" font-size="9.2" fill="#94a3b8">DeepMind · Slides 13 and 15</text>
+              <text x="164" y="54" text-anchor="middle" font-size="10.5" font-weight="700" fill="#cbd5e1">Single Static Loss or Test Script</text>
+              <text x="164" y="71" text-anchor="middle" font-size="9.2" fill="#94a3b8">Single fixed test score · Easily gamed · No retraction</text>
 
               <line x1="312" y1="59" x2="352" y2="59" stroke="#a78bfa" stroke-width="2.1" marker-end="url(#arr-violet)" />
 
               <rect x="358" y="32" width="526" height="54" rx="9" fill="#171636" stroke="#a78bfa" stroke-width="2" filter="url(#glow-soft)" />
-              <text x="621" y="54" text-anchor="middle" font-size="10.8" font-weight="800" fill="#f8fafc">Give independent reviewers the power to retract results</text>
-              <text x="621" y="71" text-anchor="middle" font-size="9.3" fill="#ddd6fe">Reviewers who do not compete for points could withdraw a faulty solution and reopen the task.</text>
+              <text x="621" y="54" text-anchor="middle" font-size="10.8" font-weight="800" fill="#f8fafc">Separated Critic Bench + Peer Retraction (Part 3)</text>
+              <text x="621" y="71" text-anchor="middle" font-size="9.3" fill="#ddd6fe">Non-competing judge agents audit shortcuts, retract tainted code &amp; prune reward-hackers</text>
 
               <!-- Row 2: Shared Memory -->
               <rect x="16" y="98" width="296" height="54" rx="9" fill="#0f172a" stroke="#475569" stroke-width="1.6" />
-              <text x="164" y="120" text-anchor="middle" font-size="10.5" font-weight="700" fill="#cbd5e1">What if everyone reads the same post?</text>
-              <text x="164" y="137" text-anchor="middle" font-size="9.2" fill="#94a3b8">ScaleMAS and SNLA · Slide 8</text>
+              <text x="164" y="120" text-anchor="middle" font-size="10.5" font-weight="700" fill="#cbd5e1">Group Chat or Shared Log Folder</text>
+              <text x="164" y="137" text-anchor="middle" font-size="9.2" fill="#94a3b8">Chatter swamps context (&lt;7%) or buries insights</text>
 
               <line x1="312" y1="125" x2="352" y2="125" stroke="#38bdf8" stroke-width="2.1" marker-end="url(#arr-sky)" />
 
               <rect x="358" y="98" width="526" height="54" rx="9" fill="#0c1d3a" stroke="#38bdf8" stroke-width="2" filter="url(#glow-soft)" />
-              <text x="621" y="120" text-anchor="middle" font-size="10.8" font-weight="800" fill="#f8fafc">Rank shared work by reuse and vary what agents see</text>
-              <text x="621" y="137" text-anchor="middle" font-size="9.3" fill="#bae6fd">Use citations to find useful work, then test whether limiting repeat exposure reduces herding.</text>
+              <text x="621" y="120" text-anchor="middle" font-size="10.8" font-weight="800" fill="#f8fafc">Citation-Ranked Commons + Exposure Caps (Part 2)</text>
+              <text x="621" y="137" text-anchor="middle" font-size="9.3" fill="#bae6fd">Ranks reusable building blocks by downstream citations while preventing echo-chamber herding</text>
 
               <!-- Row 3: Exploration -->
               <rect x="16" y="164" width="296" height="54" rx="9" fill="#0f172a" stroke="#475569" stroke-width="1.6" />
-              <text x="164" y="186" text-anchor="middle" font-size="10.5" font-weight="700" fill="#cbd5e1">Who chooses what to explore?</text>
-              <text x="164" y="203" text-anchor="middle" font-size="9.2" fill="#94a3b8">SwarmResearch · Slides 5 and 7</text>
+              <text x="164" y="186" text-anchor="middle" font-size="10.5" font-weight="700" fill="#cbd5e1">1 Central Boss Dictating Ideas</text>
+              <text x="164" y="203" text-anchor="middle" font-size="9.2" fill="#94a3b8">Context bottleneck · Anchors everyone on 1 idea</text>
 
               <line x1="312" y1="191" x2="352" y2="191" stroke="#fbbf24" stroke-width="2.1" marker-end="url(#arr-amber)" />
 
               <rect x="358" y="164" width="526" height="54" rx="9" fill="#1c1917" stroke="#fbbf24" stroke-width="2" filter="url(#glow-soft)" />
-              <text x="621" y="186" text-anchor="middle" font-size="10.8" font-weight="800" fill="#f8fafc">Let agents choose their own approaches</text>
-              <text x="621" y="203" text-anchor="middle" font-size="9.3" fill="#fde68a">Start each branch with fresh context. Let the coordinator flag gaps without prescribing a solution.</text>
+              <text x="621" y="186" text-anchor="middle" font-size="10.8" font-weight="800" fill="#f8fafc">Fresh Isolated Branches + Coverage-Only Shepherd (Part 1)</text>
+              <text x="621" y="203" text-anchor="middle" font-size="9.3" fill="#fde68a">Clean-context Explorers escape local optima · Shepherd tracks unexplored regions, never ideas</text>
 
               <!-- Row 4: Deterministic Bedrock -->
               <rect x="16" y="230" width="868" height="52" rx="10" fill="#064e3b" stroke="#34d399" stroke-width="2.2" filter="url(#glow-soft)" />
-              <text x="450" y="251" text-anchor="middle" font-size="11" font-weight="800" fill="#f8fafc">Enforce permissions in code across all three steps</text>
-              <text x="450" y="268" text-anchor="middle" font-size="9.5" fill="#a7f3d0">Restrict writes to each agent’s workspace (slide 6). Verify voter IDs, hide jurors’ identities and enforce expulsions (slide 16).</text>
+              <text x="450" y="251" text-anchor="middle" font-size="11" font-weight="800" fill="#f8fafc">BEDROCK BENEATH EVERY LAYER: DETERMINISTIC HOST CODE (“PHYSICS, NOT PROMPTS”)</text>
+              <text x="450" y="268" text-anchor="middle" font-size="9.5" fill="#a7f3d0">Isolated write sandboxes per branch · Unspoofable server IDs · Hidden critic identities · Hard execution &amp; termination gates</text>
             </svg>
             </div>
             <div class="safe-box rounded-xl bg-slate-900/95 border glow-blue px-5 py-2.5 text-[13.8px] text-slate-200 leading-relaxed">
-              How might these choices affect <strong class="em-blue">numerical solvers</strong>, continual learning and open-ended discovery?
+              <strong class="em-blue">Where this blueprint matters most:</strong> Pointing governed discovery swarms at <strong>numerical PDE/CFD solvers</strong>, <strong>continual learning</strong>, and <strong>open-ended intelligence</strong>.
             </div>
           </div>
         `
@@ -2127,7 +2127,7 @@
         titleHtml: 'Where does <span class="rgb-society">collective intelligence</span> come from?',
         subtitle: 'AI agents showed familiar patterns of human social behavior. They raced for credit, exposed cheating and protected allies.',
         source: 'Full clickable reading shelf in Story Arc (press O) · <a href="https://arxiv.org/abs/2612.07908" target="_blank" rel="noopener noreferrer" class="paper-link">AI Agents Can Self-Govern (arXiv:2612.07908) ↗</a>',
-        notes: 'Think back to that paper review. You could spot the conflict of interest as soon as you knew who was competing with whom. In the takeover experiment, that same insight helped explain why independent juries worked. Other times we really do need to know the model. Remember how differently the two models responded to suspension. These studies don’t tell us that agents think or feel as we do. They give us a way to test which principles of human cooperation carry over. That leaves me with a bigger question. Could a community of agents produce science beyond any one of its members, much as we do? What would you borrow from the way we organize research, and what would you leave behind?',
+        notes: 'Remember how differently the two models responded to suspension. These studies don’t tell us that agents think or feel as we do. They give us a way to test which principles of human cooperation carry over. That leaves me with a bigger question. Could a community of agents produce science beyond any one of its members, much as we do? What would you borrow from the way we organize research, and what would you leave behind?',
         render: () => `
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 flex-1 min-h-0 items-stretch">
             <!-- Left: Honest Bet Horizon on Intelligence -->
