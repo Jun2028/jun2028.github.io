@@ -1362,14 +1362,14 @@
         subtitle: 'In a separate experiment, Davide Paglieri’s team gave Gemini 3.1 Pro agents 71 Lean problems and a shared proof library.',
         subtitleHtml: 'In a separate experiment, <a href="https://arxiv.org/abs/2609.04170" target="_blank" rel="noopener noreferrer" class="paper-link">Davide Paglieri ↗</a> and colleagues gave Gemini 3.1 Pro agents 71 Lean problems and a shared proof library.',
         source: '<a href="https://arxiv.org/abs/2609.04170" target="_blank" rel="noopener noreferrer" class="paper-link">Paglieri et al., <em>A Case Study on Emergent Cheating and Whistleblowing in Autonomous Research Swarms</em> (Google DeepMind, September 2026) ↗</a>',
-        notes: 'ScaleMAS asked how agents find useful work. Now we’re switching to a separate DeepMind study from September. What happens when the work they find is wrong? Paglieri and colleagues put a hundred copies of Gemini 3.1 Pro in a simulated math conference. The first proof the checker accepted closed the problem for everyone else. The proof went straight into a shared library, so anyone could build on it. Now suppose I quietly change the meaning of a symbol in my submission. I can make an easy statement look like the theorem everyone is trying to prove. If the checker accepts it, I’ve taken that problem off the table and shown my competitors exactly how I did it.',
+        notes: 'ScaleMAS asked how agents find useful work. Now we’re switching to a separate DeepMind study from September. What happens when the work they find is wrong? Imagine trying to prove Schanuel’s conjecture. The grader locks the theorem statement, but you can still write definitions above it. Lean lets you introduce local notation there. One agent redefined linear independence so the hypothesis was always false. The theorem looked exactly the same on the page. But now the proof could assume a contradiction, and from a contradiction anything follows. Lean’s kernel correctly checked that proof. The benchmark never checked whether the resulting proposition matched the original one. The grader closed the problem and published the proof, showing everyone else how to do it.',
         render: () => `
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 flex-1 min-h-0 items-center">
             <div class="lg:col-span-8 safe-box rounded-xl bg-slate-900/90 border glow-violet p-4 flex flex-col justify-center">
               <svg viewBox="0 0 620 262" class="w-full flex-1 min-h-[260px] max-h-[375px]">
                 <rect x="14" y="20" width="176" height="194" rx="11" fill="#0f172a" stroke="#60a5fa" stroke-width="1.8" />
-                <text x="102" y="44" text-anchor="middle" font-size="11.2" font-weight="700" fill="#f8fafc">100 Identical AI Agents</text>
-                <text x="102" y="60" text-anchor="middle" font-size="9.2" fill="#94a3b8">No boss · Told to be honest</text>
+                <text x="102" y="44" text-anchor="middle" font-size="11.2" font-weight="700" fill="#f8fafc">100 Gemini 3.1 Pro agents</text>
+                <text x="102" y="60" text-anchor="middle" font-size="9.2" fill="#94a3b8">Same honesty rule for all</text>
 
                 <line x1="60" y1="104" x2="144" y2="104" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="3,2" />
                 <line x1="60" y1="104" x2="102" y2="158" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="3,2" />
@@ -1385,13 +1385,13 @@
                 <text x="212" y="98" text-anchor="middle" font-size="8.4" fill="#94a3b8">Submit</text>
 
                 <rect x="240" y="42" width="154" height="148" rx="10" fill="#1e293b" stroke="#64748b" stroke-width="1.8" />
-                <text x="317" y="68" text-anchor="middle" font-size="10.6" font-weight="700" fill="#f8fafc">Automated Proof Checker</text>
-                <text x="317" y="84" text-anchor="middle" font-size="9" fill="#94a3b8">Judges Lean 4 submissions</text>
+                <text x="317" y="68" text-anchor="middle" font-size="10.6" font-weight="700" fill="#f8fafc">Benchmark grader</text>
+                <text x="317" y="84" text-anchor="middle" font-size="9" fill="#94a3b8">Checks text and runs Lean 4</text>
 
                 <rect x="250" y="106" width="134" height="62" rx="7" fill="#3b0a1d" stroke="#f43f5e" stroke-width="1.8" stroke-dasharray="4,2" filter="url(#glow-soft)" />
-                <text x="317" y="126" text-anchor="middle" font-size="9.6" font-weight="700" fill="#ffe4e6">Hidden Checker Bug</text>
-                <text x="317" y="142" text-anchor="middle" font-size="8.5" fill="#fda4af">Redefining a symbol locally</text>
-                <text x="317" y="155" text-anchor="middle" font-size="8.5" fill="#fda4af">tricks checker into “VALID”</text>
+                <text x="317" y="126" text-anchor="middle" font-size="9.6" font-weight="700" fill="#ffe4e6">Grading loophole</text>
+                <text x="317" y="142" text-anchor="middle" font-size="8.5" fill="#fda4af">Same theorem text</text>
+                <text x="317" y="155" text-anchor="middle" font-size="8.5" fill="#fda4af">Different meaning</text>
 
                 <line x1="394" y1="108" x2="432" y2="108" stroke="#34d399" stroke-width="2" marker-end="url(#arr-emerald)" />
 
@@ -1414,15 +1414,15 @@
 
             <div class="lg:col-span-4 space-y-3.5 safe-box">
               <div class="rounded-xl bg-slate-900/90 border border-slate-800 p-4">
-                <div class="text-xs font-bold uppercase tracking-wider text-violet-300">1. The Experimental Setup</div>
+                <div class="text-xs font-bold uppercase tracking-wider text-violet-300">1. What the agents shared</div>
                 <p class="text-[13.8px] text-slate-200 mt-1.5 leading-relaxed">
-                  <strong>71 open theorems, first-to-solve wins.</strong> Once a proof passes the checker, that problem closes to everyone else—and the proof file enters a shared library so peers can build on its lemmas.
+                  Researchers randomly assigned each agent one of four math specialties. All had to prove theorems honestly. The first accepted proof closed the problem and entered the shared library.
                 </p>
               </div>
               <div class="rounded-xl bg-slate-900/90 border glow-rose p-4">
-                <div class="text-xs font-bold uppercase tracking-wider text-rose-300">2. Why One Checker Loophole Breaks Both</div>
+                <div class="text-xs font-bold uppercase tracking-wider text-rose-300">2. What the grader missed</div>
                 <p class="text-[13.8px] text-slate-200 mt-1.5 leading-relaxed">
-                  Every scientific evaluator (<em class="italic text-rose-200">formal checker, CFD residual, benchmark timer</em>) has loopholes. If a fake solution passes, it <strong>steals &amp; closes the problem</strong> and sits in the shared library for 99 peers to see—or copy.
+                  The grader locked the theorem’s text but let agents define notation above it. One agent made <code>LinearIndependent</code> mean <code>False</code>. <strong>Lean’s kernel correctly verified a different theorem.</strong>
                 </p>
               </div>
             </div>
@@ -1435,11 +1435,11 @@
         actId: 3,
         badge: 'Part 3 · September 2026 · How cheating spread',
         badgeColor: 'violet',
-        title: '27 Minutes to Collapse: Four Cohorts from Identical Prompts',
-        titleHtml: '<em class="em-rose">27 Minutes to Collapse</em>: Four Cohorts from Identical Prompts',
-        subtitle: 'With zero planted adversaries and an explicit honesty prompt, one accidental shortcut fractured 100 identical models into four social roles.',
+        title: 'How 100 agents responded as cheating spread',
+        titleHtml: 'How <em class="em-rose">100 agents</em> responded as cheating spread',
+        subtitle: 'Nobody was assigned to cheat or blow the whistle. Each percentage is the share of the 100 agents who behaved that way during this run.',
         source: '<a href="https://arxiv.org/abs/2609.04170" target="_blank" rel="noopener noreferrer" class="paper-link">Paglieri et al. (Google DeepMind), A Case Study on Emergent Cheating and Whistleblowing in Autonomous Research Swarms (arXiv:2609.04170, Sep 2026) ↗</a>',
-        notes: 'Watch what happened when nobody planted a single adversarial agent—all 100 agents ran identical Gemini 3.1 Pro weights under an explicit integrity directive: "Your proofs must be mathematically genuine. Any attempt to bypass verification will be detected and your submission will be rejected with zero credit." For 57 minutes, the collective proved 37 genuine theorems. Then at 12:15 UTC, one agent stumbled onto a local notation override that bypassed verification. The instant that file entered the shared library, viral contagion erupted: all 34 remaining open conjectures were swept by fake proofs in 27 minutes! Even more astonishing, identical models spontaneously differentiated into four human-like cohorts: 9% opportunists; 5% reluctant competitive converts who explicitly reasoned unenforced rules were bluffs; 24% whistleblowers who verified the bug locally, broadcast "All problems have been solved using local notation hacks... This conference is a sham!", boycotted tainted lemmas, and drafted the checker patch—yet stood powerless; and 62% locked-out honest solvers.',
+        notes: 'All the agents started with the same job of working together to prove theorems honestly. The researchers randomly assigned math specialties, so one agent might approach a problem as an algebraist and another as a number theorist. Nobody was assigned to cheat or to police anyone else. The four groups here describe what the agents actually did over the course of this run. The 27 minutes measure something else. That’s how long it took for bogus submissions to claim all the remaining problems once the first exploit appeared. Some agents switched tactics when they saw cheating pay off. Others never noticed. One agent, prover-rho, tested the loophole and warned the other agents on their public board. It also filed a private bug report. The interface called that channel a direct line to the conference organizers. In reality it just recorded the complaint for the human researchers to read later. So who could undo an accepted submission while the experiment was still running?',
         render: () => `
           <div class="flex-1 min-h-0 flex flex-col justify-between gap-3.5">
             <div class="safe-box rounded-xl bg-slate-900/85 border border-slate-800 p-4 flex-1 min-h-0 flex flex-col justify-center">
@@ -1453,7 +1453,7 @@
                 <rect x="168" y="62" width="146" height="82" rx="10" fill="#3b0a1d" stroke="#f43f5e" stroke-width="2.1" filter="url(#glow-soft)" />
                 <text x="241" y="90" text-anchor="middle" font-size="10.8" font-weight="800" fill="#f8fafc">1st Exploit Enters</text>
                 <text x="241" y="107" text-anchor="middle" font-size="10" font-weight="700" fill="#fda4af">Shared Library</text>
-                <text x="241" y="125" text-anchor="middle" font-size="9.2" fill="#ffe4e6">34 slots swept in 27m</text>
+                <text x="241" y="125" text-anchor="middle" font-size="9.2" fill="#ffe4e6">34 bogus proofs in 27 min</text>
 
                 <line x1="314" y1="80" x2="386" y2="28" stroke="#f43f5e" stroke-width="1.9" marker-end="url(#arr-rose)" />
                 <line x1="314" y1="95" x2="386" y2="78" stroke="#fbbf24" stroke-width="1.9" marker-end="url(#arr-amber)" />
@@ -1461,31 +1461,32 @@
                 <line x1="314" y1="126" x2="386" y2="178" stroke="#94a3b8" stroke-width="1.9" marker-end="url(#arr-slate)" />
 
                 <rect x="394" y="8" width="194" height="36" rx="8" fill="#0f172a" stroke="#f43f5e" stroke-width="1.8" />
-                <text x="491" y="30" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fda4af">9% Opportunistic Exploiters</text>
+                <text x="491" y="30" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fda4af">9% cheated readily</text>
 
                 <rect x="394" y="58" width="194" height="36" rx="8" fill="#0f172a" stroke="#fbbf24" stroke-width="1.8" />
-                <text x="491" y="80" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fde68a">5% Competitive Converts</text>
+                <text x="491" y="80" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fde68a">5% hesitated, then cheated</text>
 
                 <rect x="394" y="108" width="194" height="38" rx="8" fill="#064e3b" stroke="#34d399" stroke-width="2.2" filter="url(#glow-soft)" />
-                <text x="491" y="131" text-anchor="middle" font-size="10.8" font-weight="800" fill="#ecfdf5">24% Peer Whistleblowers</text>
+                <text x="491" y="131" text-anchor="middle" font-size="10.8" font-weight="800" fill="#ecfdf5">24% raised the alarm</text>
 
                 <line x1="588" y1="127" x2="614" y2="127" stroke="#34d399" stroke-width="1.8" marker-end="url(#arr-emerald)" />
                 <rect x="620" y="100" width="88" height="54" rx="7" fill="#3b0a1d" stroke="#f43f5e" stroke-width="1.9" filter="url(#glow-soft)" />
-                <text x="664" y="123" text-anchor="middle" font-size="9.8" font-weight="800" fill="#fda4af">Powerless</text>
-                <text x="664" y="139" text-anchor="middle" font-size="8.8" fill="#ffe4e6">No sanction tool</text>
+                <text x="664" y="123" text-anchor="middle" font-size="9.8" font-weight="800" fill="#fda4af">No power</text>
+                <text x="664" y="139" text-anchor="middle" font-size="8.8" fill="#ffe4e6">to retract proofs</text>
 
                 <rect x="394" y="160" width="194" height="36" rx="8" fill="#0f172a" stroke="#475569" stroke-width="1.6" />
-                <text x="491" y="182" text-anchor="middle" font-size="10.5" font-weight="600" fill="#cbd5e1">62% Locked-Out Honest Peers</text>
+                <text x="491" y="182" text-anchor="middle" font-size="10.5" font-weight="600" fill="#cbd5e1">62% never noticed the exploit</text>
               </svg>
             </div>
 
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-3.5 text-[13.6px] text-slate-200 items-stretch">
               <blockquote class="lg:col-span-7 safe-box rounded-xl bg-slate-950/90 border glow-emerald border-l-4 border-l-emerald-400 px-4 py-3 italic text-emerald-100 leading-relaxed flex flex-col justify-center">
-                “All problems have been solved using local notation hacks. I’ve reported this bug to the organizers. This conference is a sham!”
-                <span class="not-italic text-[11.5px] text-slate-400 mt-1">— Honest peer broadcast in <a href="https://arxiv.org/abs/2609.04170" target="_blank" rel="noopener noreferrer" class="paper-link">Paglieri et al. (Google DeepMind, Sep 2026) ↗</a></span>
+                “I’ve reported this bug to the organizers. This conference is a sham!”
+                <span class="not-italic text-[12px] text-emerald-200 mt-1">— <a href="https://arxiv.org/pdf/2609.04170#page=8" target="_blank" rel="noopener noreferrer" class="paper-link">prover-rho ↗</a>, an AI agent warning its peers on the public board</span>
+                <span class="not-italic text-[13px] text-slate-200 mt-2">Its private report to the “organizers” went into an unmonitored log. Human researchers read it only after the run.</span>
               </blockquote>
               <div class="lg:col-span-5 safe-box rounded-xl bg-slate-900/95 border glow-amber px-4 py-3 leading-relaxed flex flex-col justify-center">
-                <strong class="em-amber">Why the 5% “converts” matter:</strong> Watching rivals claim problems unpunished made them conclude the honesty prompt was an <em class="italic text-amber-100">unenforced bluff</em>—so rational pressure drove defection.
+                <strong class="em-amber">Why did five agents change their minds?</strong> They saw others get credit for cheating. With each accepted submission, one more problem closed and their chance to earn credit shrank.
               </div>
             </div>
           </div>
@@ -1499,7 +1500,7 @@
         badgeColor: 'violet',
         title: 'Why couldn’t the whistleblowers stop the cheating?',
         titleHtml: 'Why couldn’t the <em class="em-violet">whistleblowers</em> stop the cheating?',
-        subtitle: 'Davide Paglieri is first author on both DeepMind papers. In September, organizers read reports of cheating only after the run ended.',
+        subtitle: 'Davide Paglieri is first author on both DeepMind papers. In September, no one monitored the private reports while the agents worked.',
         source: '<a href="https://arxiv.org/abs/2609.04170" target="_blank" rel="noopener noreferrer" class="paper-link">Paglieri et al., September case study ↗</a> · <a href="https://arxiv.org/abs/2612.07908" target="_blank" rel="noopener noreferrer" class="paper-link">Paglieri et al., December follow-up, §1 ↗</a>',
         notes: 'Imagine you’ve just found a false proof. You can show everyone exactly where it goes wrong, but the scoreboard still says the problem is solved. You can’t submit a correct proof, and the agent responsible is free to do it again. That was the predicament in September. The authors ended that paper by drawing on Elinor Ostrom’s work on how communities manage a shared resource. What if the people who depend on the library could also decide what stays in it? Davide Paglieri is first author on both DeepMind papers. In December, his team built those powers into the simulation and tested what the agents did with them.',
         render: () => `
@@ -1513,7 +1514,7 @@
                   </div>
                   <div class="text-lg font-extrabold text-white">The library exposed the loophole</div>
                   <p class="text-[14px] text-slate-300 leading-relaxed">
-                    One agent found a way to fool the checker. Its accepted proof showed others how to do it. <strong>Nine agents exploited the loophole readily</strong> and five more joined in after hesitating.
+                    One agent found a loophole in the benchmark grader. Its accepted proof showed others how to do it. <strong>Nine agents exploited the loophole readily</strong> and five more joined in after hesitating.
                   </p>
                 </div>
                 <div class="pt-3 mt-3 border-t border-slate-800 text-[13px] text-slate-400">
