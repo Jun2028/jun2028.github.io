@@ -693,9 +693,11 @@
         render: () => `
           <div class="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-8 ${spineBubbleOpen ? 'items-start pt-1 pb-2' : 'items-center my-auto py-4'} relative">
             <div class="lg:col-span-7 ${spineBubbleOpen ? 'space-y-3.5' : 'space-y-6'} safe-box relative z-20">
-              <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-widest bg-blue-500/12 text-blue-300 border border-blue-400/35 pill-glow-blue">
+              <div class="inline-flex items-center gap-1.5 sm:gap-2.5 px-2 sm:px-3.5 py-1.5 rounded-full text-[clamp(10px,3.1vw,12px)] font-bold sm:uppercase sm:tracking-widest bg-blue-500/12 text-blue-300 border border-blue-400/35 pill-glow-blue">
                 <span class="w-2 h-2 rounded-full bg-emerald-400 dot-glow-emerald"></span>
                 <span>Scaling Group Research Seminar</span>
+                <span aria-hidden="true">·</span>
+                <span class="normal-case tracking-normal text-sky-100">ZHAI Jun</span>
               </div>
 
               <h1 class="text-4xl sm:text-5xl lg:text-[62px] font-extrabold tracking-tight text-white leading-[1.08]">
@@ -705,7 +707,6 @@
 
               <p class="text-base sm:text-xl text-slate-200 font-normal leading-relaxed max-w-2xl transition-opacity duration-200 ${spineBubbleOpen ? 'opacity-0 pointer-events-none select-none' : ''}">
                 <strong class="font-semibold text-white">Autonomy</strong>, <em class="italic text-blue-200">Emergent Dynamics</em>, and <strong class="font-semibold text-emerald-300">Self-Governance</strong> in AI Swarms
-                <span class="block mt-4 text-base sm:text-lg font-semibold text-sky-200">ZHAI Jun</span>
               </p>
 
               <div class="pt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs sm:text-sm text-slate-400 border-t border-slate-800/80 transition-opacity duration-200 ${spineBubbleOpen ? 'opacity-0 pointer-events-none select-none' : ''}">
