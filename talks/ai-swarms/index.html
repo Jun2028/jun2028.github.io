@@ -1175,7 +1175,7 @@ and scientific discovery workflows.</p>
         subtitle: 'Kim et al. tested 260 configurations across three model families. The overall mean was −0.3% relative to a single agent.',
         subtitleHtml: '<a href="https://arxiv.org/pdf/2512.08296#page=13" target="_blank" rel="noopener noreferrer" class="paper-link font-semibold">Kim et al. ↗</a> tested 260 configurations across three model families. The overall mean was <strong class="text-amber-200">−0.3%</strong> relative to a single agent.',
         source: '<a href="https://arxiv.org/abs/2512.08296" target="_blank" rel="noopener noreferrer" class="paper-link">Kim et al. (Google Research, DeepMind & MIT), Towards a Science of Scaling Agent Systems (arXiv:2512.08296, 2026) ↗</a>',
-        notes: 'The average was almost zero. You’d miss the main result if you stopped there. On the finance benchmark, a manager combining several agents’ findings raised the average score from about 35 to 63 out of 100. The green bar shows the relative gain over the solo score. On web research, agents talking directly to each other gained much less. And on the crafting tasks, every team setup lost to a single agent. Independent agents did worst. Even the best team scored about 39 percent below the solo baseline. These bars describe whole benchmarks. The merger and the wall were examples of what the agents did. For a research workflow, ask which pieces we can work on at the same time and which need the result of the previous step. That tells us where a handoff might cost more than it buys.',
+        notes: 'The average was almost zero. You’d miss the main result if you stopped there. On the finance benchmark, a manager combining several agents’ findings raised the average score from about 35 to 63 out of 100. The green bar shows the relative gain over the solo score. On web research, agents talking directly to each other gained much less. And on the crafting tasks, every team setup lost to a single agent. Independent agents did worst. Even the best team scored about 39 percent below the solo baseline. These bars describe whole benchmarks. The merger and the wall were examples of what the agents did. Imagine an agent misreads a figure in a filing. How much work goes into calculations that depend on that figure before someone catches it? The researchers estimated that extra work from the logs. That’s what the 17.2 multiplier measures. The actual failure rate rose much less, from 53.4 percent for one agent to 63 percent for independent agents. Kim and colleagues then asked whether they could predict which setup to use. They fitted a statistical model on part of the data and tested it on the rest. The 87 percent tells us how often it picked the highest scorer among one solo setup and four team designs. The test covered the same six benchmarks, so we don’t know how well it would choose for a new domain. For a research workflow, ask which pieces we can work on at the same time and which need the result of the previous step. That tells us where a handoff might cost more than it buys.',
         render: () => `
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 flex-1 min-h-0 items-stretch">
             <!-- Left SVG Chart (Centered Vertically & Horizontally) -->
@@ -1245,21 +1245,21 @@ and scientific discovery workflows.</p>
 
               <div class="rounded-xl bg-slate-900/90 border glow-rose p-4">
                 <div class="flex items-baseline justify-between gap-2">
-                  <span class="text-xs font-bold uppercase tracking-wider text-rose-300">Error amplification</span>
+                  <span class="text-xs font-bold uppercase tracking-wider text-rose-300">Extra work from errors</span>
                   <span class="stat-hero em-rose">17.2×</span>
                 </div>
                 <p class="text-[13.6px] text-slate-200 mt-1.5 leading-relaxed">
-                  Errors spread further when agents worked independently. The measured amplification was <strong>17.2×</strong> the solo baseline, compared with <strong class="text-emerald-300">4.4×</strong> under a manager.
+                  Kim et al. used execution logs to estimate how much extra work errors caused. With one agent as the baseline, the estimate was <strong>17.2×</strong> for independent agents and <strong class="text-emerald-300">4.4×</strong> for a managed team.
                 </p>
               </div>
 
               <div class="rounded-xl bg-slate-900/90 border border-slate-800 p-4">
                 <div class="flex items-baseline justify-between gap-2">
-                  <span class="text-xs font-bold uppercase tracking-wider text-emerald-300">Predicting the best setup</span>
+                  <span class="text-xs font-bold uppercase tracking-wider text-emerald-300">Choosing among five setups</span>
                   <span class="stat-hero em-emerald">87%</span>
                 </div>
                 <p class="text-[13.6px] text-slate-200 mt-1.5 leading-relaxed">
-                  The model picked the best setup in <strong>87% of test configurations</strong> drawn from these six benchmarks. New domains were outside this test.
+                  Kim et al. fitted a statistical model to predict which setup would score highest. It chose correctly in <strong>87% of held-out configurations</strong> from the same six benchmarks.
                 </p>
               </div>
             </div>
@@ -1276,12 +1276,12 @@ and scientific discovery workflows.</p>
         titleHtml: 'Isolate Writes, Share Reads: <em class="em-emerald">Escaping the Solo Trap</em>',
         subtitle: 'Coupled edits clash across lossy handoffs, whereas isolated exploration branches (+90.2% read breadth) break out of local optima.',
         source: '<a href="https://arxiv.org/abs/2503.13657" target="_blank" rel="noopener noreferrer" class="paper-link">Cemri et al. (arXiv:2503.13657) ↗</a> · <a href="https://www.anthropic.com/engineering/multi-agent-research-system" target="_blank" rel="noopener noreferrer" class="paper-link">Anthropic (2025) ↗</a> · <a href="https://cognition.ai/blog/dont-build-multi-agents" target="_blank" rel="noopener noreferrer" class="paper-link">Cognition (2025) ↗</a> · <a href="https://arxiv.org/abs/2607.02807" target="_blank" rel="noopener noreferrer" class="paper-link">Virk et al. (arXiv:2607.02807) ↗</a>',
-        notes: 'What cognitive mechanism explains that huge split between -70% and +80%—and sets up the rest of our talk? Look at the left panel: when agents take sequential steps or co-edit one live workspace, compressing full reasoning into short handoffs strips hidden assumptions—causing 41% to 86.7% failure rates across 1,642 multi-agent traces audited at UC Berkeley. Now look at the non-convex search landscape on the right: on hard (<45%) open discovery, a single agent’s long chat history contextually anchors it onto micro-tweaking its first plausible idea (Approach A) and refuses to cross a lower-scoring valley into Approach B. Spawning isolated write branches with clean context (+90.2% parallel search gain at ~15× token cost) lets fresh agents land directly on Approach B—AND sharing verified read-only findings lets the whole collective build on that breakthrough without colliding. That exact architecture brings me to an early swarm I ran during the IGP24 math competition.',
+        notes: 'Suppose one agent changes the units in a dataset and hands the file to another without mentioning the conversion. The second agent can follow its instructions perfectly and still get the wrong answer. That’s one way a handoff can fail. In a separate study, Cemri and colleagues counted how often each system missed its task goal. For example, AG2 solved 59 percent of its math problems, leaving 41 percent unsolved. AppWorld faced a different test, so we can’t rank those systems directly. The team also examined 1,642 execution traces to study what went wrong. The overall failure rates alone can’t tell us how many failures a better handoff would have prevented. Now look at the non-convex search landscape on the right: on hard (<45%) open discovery, a single agent’s long chat history contextually anchors it onto micro-tweaking its first plausible idea (Approach A) and refuses to cross a lower-scoring valley into Approach B. Spawning isolated write branches with clean context (+90.2% parallel search gain at ~15× token cost) lets fresh agents land directly on Approach B—AND sharing verified read-only findings lets the whole collective build on that breakthrough without colliding. That exact architecture brings me to an early swarm I ran during the IGP24 math competition.',
         render: () => `
           <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 flex-1 min-h-0 items-stretch">
             <!-- Left: Coupled Handoffs & Co-Writing Clash -->
             <div class="safe-box rounded-xl bg-slate-900/85 border border-slate-800 p-4 flex flex-col justify-between gap-2">
-              <div class="text-xs font-bold uppercase tracking-wider text-rose-300">1. Why Linear Chains &amp; Shared Co-Writing Collapse</div>
+              <div class="text-xs font-bold uppercase tracking-wider text-rose-300">1. How a handoff can lose context</div>
               <svg viewBox="0 0 390 182" class="w-full my-auto min-h-[195px] max-h-[265px]">
                 <rect x="18" y="24" width="124" height="62" rx="9" fill="#0f172a" stroke="#60a5fa" stroke-width="1.8" />
                 <text x="80" y="49" text-anchor="middle" font-size="10.2" font-weight="700" fill="#f8fafc">Agent A Context</text>
@@ -1295,11 +1295,12 @@ and scientific discovery workflows.</p>
                 <text x="303" y="66" text-anchor="middle" font-size="8.8" fill="#fda4af">Overwrites &amp; clashes</text>
 
                 <rect x="22" y="108" width="346" height="56" rx="9" fill="#1e293b" stroke="#475569" stroke-width="1.4" />
-                <text x="195" y="129" text-anchor="middle" font-size="10" font-weight="700" fill="#f8fafc">UC Berkeley Failure Audit (1,642 Multi-Agent Traces)</text>
-                <text x="195" y="147" text-anchor="middle" font-size="9" fill="#fda4af" font-weight="600">41%–86.7% fail — clear roles &amp; checks matter more than bigger models</text>
+                <text x="195" y="129" text-anchor="middle" font-size="10" font-weight="700" fill="#f8fafc">Share of tasks that failed for any reason</text>
+                <text x="195" y="147" text-anchor="middle" font-size="9" fill="#fda4af" font-weight="600">AG2 on OlympiadBench: 41%   ·   AppWorld on Test-C: 86.7%</text>
               </svg>
               <p class="text-[13.4px] text-slate-300 leading-relaxed border-t border-slate-800 pt-2.5">
-                Lossy handoffs cause <strong>41%–86.7%</strong> failures <a href="https://arxiv.org/abs/2503.13657" target="_blank" rel="noopener noreferrer" class="cite-chip">Cemri et al., UC Berkeley ’25 ↗</a> and concurrent edits clash <a href="https://cognition.ai/blog/dont-build-multi-agents" target="_blank" rel="noopener noreferrer" class="cite-chip">Cognition ’25 ↗</a>—<strong>isolate every writer in its own branch</strong>.
+                <a href="https://arxiv.org/pdf/2503.13657#page=19" target="_blank" rel="noopener noreferrer" class="cite-chip">Cemri et al., Fig. 5 ↗</a> divided failed tasks by all tasks attempted on each benchmark. The resulting <strong style="white-space:nowrap">41%–86.7%</strong> range includes every cause of failure. The chart does not isolate handoff errors.<br>
+                To avoid conflicting edits, <strong>give each writer its own branch</strong> <a href="https://cognition.ai/blog/dont-build-multi-agents" target="_blank" rel="noopener noreferrer" class="cite-chip">Cognition ’25 ↗</a>.
               </p>
             </div>
 
